@@ -4,91 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GAIN – The Commerce Institute | Structured Commerce E-Learning Platform</title>
-  <meta name="description" content="Structured commerce courses, expert-led recorded lessons and exam-oriented resources for +1, +2, B.Com & BBA students — all accessible through one learning platform.">
+  <meta name="description" content="Structured commerce courses, expert-led recorded lessons and exam-oriented resources for +1, +2, B.Com &amp; BBA students — all accessible through one learning platform.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'brand-navy': '#0B2545',
-            'brand-navy-mid': '#13315C',
-            'brand-blue': '#0B63A3',
-            'brand-blue-bright': '#1E88E5',
-            'brand-blue-hover': '#095287',
-            'sky-blue': '#38BDF8',
-            'ice-blue': '#EAF3FB',
-            'slate-surface': '#F8FAFC',
-            'slate-body': '#4A5568',
-            'muted-border': '#D8E3EE',
-            'divider-slate': '#E2E8F0',
-            'footer-muted': '#CBD5E1',
-            'gold-badge': '#FACC15',
-            'amber-accent': '#F59E0B',
-            'urgency-red': '#DC2626',
-            'wa-green': '#16A34A',
-            'wa-green-hover': '#15803D',
-          },
-          fontFamily: {
-            display: ['"Instrument Sans"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'sans-serif'],
-            ml: ['"Noto Sans Malayalam"', '"Plus Jakarta Sans"', 'sans-serif'],
-            script: ['"Dancing Script"', 'cursive'],
-          },
-          boxShadow: {
-            card: '0 4px 16px rgba(11, 37, 69, 0.05)',
-            'card-hover': '0 14px 32px rgba(11, 37, 69, 0.1)',
-            header: '0 2px 10px rgba(11, 37, 69, 0.05)',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    .hero-full-screen {
-      min-height: calc(100vh - 110px);
-      min-height: calc(100svh - 110px);
-    }
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .skeleton-shimmer {
-      background: linear-gradient(90deg, #EBF3FA 25%, #F6FAFD 50%, #EBF3FA 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s infinite linear;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="min-h-screen bg-white text-brand-navy font-sans antialiased flex flex-col">
+<body>
 
   <!-- 1. OPTIONAL ANNOUNCEMENT BAR (Approved Platform Announcements) -->
-  <div id="announcement-bar" class="w-full bg-brand-navy text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[12.5px] sm:text-[13px]">
-      <span class="inline-flex items-center px-2 py-0.5 rounded bg-gold-badge text-brand-navy font-bold text-[11px] uppercase tracking-wider shrink-0">
-        New Batches
-      </span>
-      <span class="text-white/95 font-medium">
+  <div id="announcement-bar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">New Batches</span>
+      <span class="announcement-text">
         Structured B.Com (Kerala University FYUGP) &amp; +1 / +2 Commerce Courses Available &mdash;
-        <a href="/courses" class="underline decoration-gold-badge underline-offset-2 font-semibold text-gold-badge hover:text-white transition-colors">
-          Explore Courses
-        </a>
+        <a href="/courses" class="announcement-link">Explore Courses</a>
       </span>
     </div>
   </div>
 
   <!-- 2. SHARED PUBLIC NAVIGATION (Normal, Non-Sticky Header) -->
-  <header class="w-full bg-white border-b border-divider-slate shadow-header relative z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between gap-4">
+  <header class="site-header">
+    <div class="container header-inner">
       <!-- Left: GAIN Brand Lockup -->
-      <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="GAIN – The Commerce Institute Home">
-        <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+      <a href="/" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#1E88E5"/>
           <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#0B63A3"/>
           <rect x="20" y="11" width="4.5" height="20" rx="1" fill="#38BDF8"/>
@@ -96,188 +37,149 @@
           <path d="M3.5 29C12.5 32 27 24 37.5 8" stroke="#0B2545" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M32.8 9.4L38.3 6.7L38.9 12.6" stroke="#0B2545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div class="flex flex-col">
-          <span class="font-display text-[21px] font-bold tracking-tight text-brand-navy leading-none">GAIN</span>
-          <span class="text-[9px] font-bold tracking-[0.12em] uppercase text-brand-navy mt-0.5 leading-none">THE COMMERCE INSTITUTE</span>
-          <span class="font-script text-[12.5px] font-semibold text-slate-body mt-0.5 leading-none">Your Path to Commerce Excellence</span>
+        <div class="brand-text">
+          <span class="brand-name">GAIN</span>
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
         </div>
       </a>
 
       <!-- Center: Shared Public Routes -->
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center lg:gap-6 xl:gap-8 shrink-0">
-        <a href="/" aria-current="page" class="relative py-2 whitespace-nowrap text-[14.5px] font-semibold text-brand-blue after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
-          Home
-        </a>
-        <a href="/about" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
-          About
-        </a>
-        <a href="/courses" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
-          Courses
-        </a>
-        <a href="/contact" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
-          Contact
-        </a>
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="/" aria-current="page" class="nav-link nav-link--active">Home</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/courses" class="nav-link">Courses</a>
+        <a href="/contact" class="nav-link">Contact</a>
       </nav>
 
       <!-- Right: Explore Courses + Auth Actions -->
-      <div class="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
-        <a href="/courses" class="group inline-flex items-center justify-center gap-1.5 h-10 px-3.5 xl:px-4 whitespace-nowrap rounded-lg bg-ice-blue text-brand-blue text-[14px] font-semibold transition-colors hover:bg-[#DCEBFA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+      <div class="desktop-actions">
+        <a href="/courses" class="btn btn-header btn-header-soft">
           <span>Explore Courses</span>
-          <svg class="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 10h12M11 5l5 5-5 5"/>
           </svg>
         </a>
-
-        <a href="/login" class="inline-flex items-center justify-center h-10 px-4 xl:px-5 whitespace-nowrap rounded-lg border-[1.5px] border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-          Login
-        </a>
-
-        <a href="/register" class="inline-flex items-center justify-center h-10 px-4 xl:px-5 whitespace-nowrap rounded-lg bg-brand-blue text-white text-[14px] font-semibold shadow-sm transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-          Sign Up
-        </a>
+        <a href="/login" class="btn btn-header btn-header-outline">Login</a>
+        <a href="/register" class="btn btn-header btn-header-solid">Sign Up</a>
       </div>
 
       <!-- Mobile / Tablet Menu Toggle -->
-      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-muted-border bg-white text-brand-navy transition-colors hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-        <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
-        <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
     </div>
 
     <!-- Mobile / Tablet Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-divider-slate bg-white px-4 sm:px-8 py-4">
-      <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-        <a href="/" aria-current="page" class="px-3 py-2.5 rounded-lg bg-ice-blue/70 text-[15px] font-semibold text-brand-blue">Home</a>
-        <a href="/about" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">About</a>
-        <a href="/courses" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">Courses</a>
-        <a href="/contact" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">Contact</a>
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="/" aria-current="page" class="mobile-nav-item mobile-nav-item--active">Home</a>
+        <a href="/about" class="mobile-nav-item">About</a>
+        <a href="/courses" class="mobile-nav-item">Courses</a>
+        <a href="/contact" class="mobile-nav-item">Contact</a>
 
-        <div class="mt-3 pt-4 border-t border-divider-slate flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <a href="/courses" class="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-lg bg-ice-blue text-brand-blue text-[14px] font-semibold">
+        <div class="mobile-drawer-actions">
+          <a href="/courses" class="btn btn-md btn-header-soft">
             <span>Explore Courses</span>
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5"/>
             </svg>
           </a>
-          <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:ml-auto">
-            <a href="/login" class="inline-flex items-center justify-center h-11 px-5 rounded-lg border-[1.5px] border-brand-navy bg-white text-brand-navy text-[14px] font-semibold">Login</a>
-            <a href="/register" class="inline-flex items-center justify-center h-11 px-5 rounded-lg bg-brand-blue text-white text-[14px] font-semibold">Sign Up</a>
+          <div class="mobile-auth-pair">
+            <a href="/login" class="btn btn-md btn-header-outline">Login</a>
+            <a href="/register" class="btn btn-md btn-header-solid">Sign Up</a>
           </div>
         </div>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1">
+  <main>
 
     <!-- 3. FULL-SCREEN HERO SECTION (Commerce E-Learning Platform) -->
-    <section class="hero-full-screen relative w-full flex items-center overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FC] to-[#E3EFFA]">
-      <!-- Subtle ambient radial light -->
-      <div class="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-sky-blue/[0.12] blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-24 right-0 w-[460px] h-[460px] rounded-full bg-brand-blue/[0.08] blur-3xl" aria-hidden="true"></div>
+    <section class="hero-section">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow-right" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+      <div class="container hero-container">
+        <div class="hero-grid">
 
-          <!-- Left: Large Bilingual Hero Copy & Platform CTAs -->
-          <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-navy text-white text-[11px] sm:text-[11.5px] font-bold tracking-[0.09em] uppercase">
-                <span class="w-2 h-2 rounded-full bg-sky-blue"></span>
-                Commerce E-Learning Platform
+          <!-- Left: Large Bilingual Hero Copy & Platform CTA -->
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-title-en">
+                <span class="hero-title-highlight">Accounting<span class="hero-title-underline" aria-hidden="true"></span></span>
               </span>
-              <span class="hidden sm:inline-block h-[2px] w-9 bg-brand-blue/60 rounded-full" aria-hidden="true"></span>
-            </div>
-
-            <h1 class="font-display font-bold tracking-[-0.035em] text-brand-navy">
-              <span class="block text-[52px] sm:text-[72px] lg:text-[84px] xl:text-[94px] leading-[1.02]">
-                <span class="relative inline-block isolate">Accounting<span class="absolute left-0 right-0 bottom-0.5 sm:bottom-1.5 h-[8px] sm:h-[11px] rounded-full bg-gold-badge/90 -z-10" aria-hidden="true"></span></span>
-              </span>
-              <span class="block font-ml font-bold text-[40px] sm:text-[58px] lg:text-[68px] xl:text-[76px] leading-[1.2] text-brand-blue mt-1.5">
-                ഇനി എളുപ്പം!
-              </span>
+              <span class="hero-title-ml">ഇനി എളുപ്പം!</span>
             </h1>
 
-            <p class="font-display text-[18px] sm:text-[21px] lg:text-[23px] font-semibold leading-[1.35] text-brand-navy/90 max-w-[560px] pt-1">
+            <p class="hero-subheading">
               Build Your Commerce Knowledge. Learn Beyond the Classroom.
             </p>
 
-            <p class="text-[15px] sm:text-[16.5px] leading-[1.6] text-slate-body max-w-[530px]">
+            <p class="hero-description">
               Structured commerce courses, expert-led recorded lessons and exam-oriented resources &mdash; all accessible through one learning platform.
             </p>
 
-            <!-- Primary & Secondary Platform CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <a href="/courses" class="group inline-flex items-center justify-center gap-2 h-[52px] sm:h-[54px] px-7 rounded-xl bg-brand-blue text-white text-[15.5px] font-semibold shadow-[0_10px_24px_rgba(11,99,163,0.24)] transition-all duration-150 hover:bg-brand-blue-hover hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <!-- Primary Platform CTA -->
+            <div class="hero-cta-group">
+              <a href="/courses" class="btn btn-primary btn-hero">
                 <span>Explore Courses</span>
-                <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12M11 5l5 5-5 5"/>
                 </svg>
-              </a>
-
-              <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 h-[52px] sm:h-[54px] px-7 rounded-xl border-[1.5px] border-brand-navy/80 bg-white text-brand-navy text-[15.5px] font-semibold shadow-sm transition-all duration-150 hover:bg-ice-blue hover:border-brand-navy hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-                <span>How It Works</span>
               </a>
             </div>
 
             <!-- Micro Audience Strip -->
-            <div class="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] sm:text-[13px] font-medium text-slate-body">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+            <div class="hero-audience-strip">
+              <span class="audience-item">
+                <span class="dot-blue"></span>
                 +1 &amp; +2 Commerce (Kerala State &amp; CBSE)
               </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+              <span class="audience-item">
+                <span class="dot-blue"></span>
                 B.Com &amp; BBA (Kerala FYUGP, Calicut &amp; MG)
-              </span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-brand-navy">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-accent"></span>
-                &ldquo;Future Beyond Books&rdquo;
               </span>
             </div>
           </div>
 
           <!-- Right: Approved Educator Visual Card -->
-          <div class="lg:col-span-5">
-            <div class="relative mx-auto max-w-[440px] lg:max-w-none">
-              <div class="relative rounded-3xl border-2 border-white bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue p-6 sm:p-7 text-white shadow-[0_24px_56px_rgba(11,37,69,0.18)] overflow-hidden">
-                <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-blue/15" aria-hidden="true"></div>
-                <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-white/5" aria-hidden="true"></div>
+          <div class="hero-visual-wrap">
+            <div class="educator-hero-card">
+              <div class="card-orb-top" aria-hidden="true"></div>
+              <div class="card-orb-bottom" aria-hidden="true"></div>
 
-                <!-- Approved Educator Portrait Slot -->
-                <div class="relative aspect-[4/4.2] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-white/10 to-white/5 border border-white/15 flex flex-col items-center justify-center text-center p-6">
-                  <!-- Drop approved educator photo at assets/sreedevi-siddarth.jpg when available
-                  <img src="assets/sreedevi-siddarth.jpg" alt="Sreedevi Siddarth, Commerce Faculty (CA Inter) at GAIN" class="absolute inset-0 w-full h-full object-cover object-top">
-                  -->
-                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border-2 border-sky-blue/60 flex items-center justify-center mb-4">
-                    <span class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">SS</span>
-                  </div>
-                  <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-sky-blue mb-1">Lead Educator &amp; Course Author</p>
-                  <h2 class="font-display text-[22px] sm:text-[24px] font-bold text-white leading-tight">Sreedevi Siddarth</h2>
-                  <p class="text-[14px] font-medium text-white/85 mt-1">Commerce Faculty &mdash; CA Inter</p>
-                  <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] text-white/90">
-                    <span>Approved Educator Photo Slot</span>
-                  </div>
+              <!-- Approved Educator Portrait Slot -->
+              <div class="portrait-frame">
+                <!-- Drop approved educator photo at assets/sreedevi-siddarth.jpg when available
+                <img src="assets/sreedevi-siddarth.jpg" alt="Sreedevi Siddarth, Commerce Faculty (CA Inter) at GAIN" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;">
+                -->
+                <div class="portrait-avatar">SS</div>
+                <p class="portrait-kicker">Lead Educator &amp; Course Author</p>
+                <h2 class="portrait-name">Sreedevi Siddarth</h2>
+                <p class="portrait-role">Commerce Faculty &mdash; CA Inter</p>
+                <div class="portrait-slot-badge">Approved Educator Photo Slot</div>
+              </div>
+
+              <!-- Platform Highlights inside Hero Visual -->
+              <div class="hero-highlights">
+                <div class="hero-highlight-chip">
+                  <p class="chip-title chip-title--gold">Structured</p>
+                  <p class="chip-sub">Commerce Courses</p>
                 </div>
-
-                <!-- Platform Highlights inside Hero Visual -->
-                <div class="relative mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                    <p class="text-[12px] font-bold text-gold-badge">Structured</p>
-                    <p class="text-[11px] text-white/85">Commerce Courses</p>
-                  </div>
-                  <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                    <p class="text-[12px] font-bold text-sky-blue">CA Inter</p>
-                    <p class="text-[11px] text-white/85">Qualified Faculty</p>
-                  </div>
-                  <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                    <p class="text-[12px] font-bold text-white">Self-Paced</p>
-                    <p class="text-[11px] text-white/85">Lessons &amp; Notes</p>
-                  </div>
+                <div class="hero-highlight-chip">
+                  <p class="chip-title chip-title--sky">CA Inter</p>
+                  <p class="chip-sub">Qualified Faculty</p>
+                </div>
+                <div class="hero-highlight-chip">
+                  <p class="chip-title chip-title--white">Self-Paced</p>
+                  <p class="chip-sub">Lessons &amp; Notes</p>
                 </div>
               </div>
             </div>
@@ -288,27 +190,28 @@
     </section>
 
     <!-- 4. HOW GAIN WORKS (Discover → Enrol → Learn) -->
-    <section id="how-it-works" class="w-full bg-white border-b border-divider-slate scroll-mt-10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-10 mb-10">
-          <div class="md:col-span-5 md:border-r md:border-divider-slate md:pr-8 lg:pr-12">
-            <div class="flex items-stretch gap-4">
-              <span class="w-[3.5px] shrink-0 rounded-full bg-brand-blue" aria-hidden="true"></span>
+    <section id="how-it-works" class="how-section">
+      <div class="container section-pad">
+        <div class="intro-split">
+          <div class="intro-left-wrap">
+            <div class="intro-left">
+              <span class="accent-bar" aria-hidden="true"></span>
               <div>
-                <span class="block text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue mb-1.5">HOW GAIN WORKS</span>
-                <h2 class="font-display text-[26px] sm:text-[32px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-                  From discovery to structured <span class="text-brand-blue">learning.</span>
+                <span class="eyebrow">HOW GAIN WORKS</span>
+                <h2 class="intro-title">
+                  From discovery to structured <span class="text-accent">learning.</span>
                 </h2>
               </div>
             </div>
           </div>
-          <div class="md:col-span-7 flex flex-col items-start gap-3">
-            <p class="text-[15.5px] leading-[1.65] text-slate-body">
+
+          <div class="intro-right">
+            <p class="intro-copy">
               GAIN gives commerce students a clear, end-to-end learning platform &mdash; explore syllabus-aligned courses, enrol securely online, and access recorded lessons and study documents directly inside your student dashboard.
             </p>
-            <a href="/courses" class="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue hover:text-brand-blue-hover transition-colors">
+            <a href="/courses" class="link-arrow">
               <span>Browse the Course Catalogue</span>
-              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5"/>
               </svg>
             </a>
@@ -316,36 +219,36 @@
         </div>
 
         <!-- 3-Step Platform Journey Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-navy text-white font-display text-[15px] font-bold">01</span>
-              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 1</span>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-num step-num--navy">01</span>
+              <span class="step-label">Step 1</span>
             </div>
-            <h3 class="font-display text-[20px] font-bold text-brand-navy">Discover</h3>
-            <p class="text-[14.5px] leading-[1.6] text-slate-body">
-              Browse structured +1, +2, B.Com and BBA courses in the <a href="/courses" class="text-brand-blue font-semibold hover:underline">Course Catalogue</a>, review module breakdowns, and watch a free public sample lesson.
+            <h3 class="step-title">Discover</h3>
+            <p class="step-copy">
+              Browse structured +1, +2, B.Com and BBA courses in the <a href="/courses" class="inline-link">Course Catalogue</a>, review module breakdowns, and watch a free public sample lesson.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-blue text-white font-display text-[15px] font-bold">02</span>
-              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 2</span>
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-num step-num--blue">02</span>
+              <span class="step-label">Step 2</span>
             </div>
-            <h3 class="font-display text-[20px] font-bold text-brand-navy">Enrol</h3>
-            <p class="text-[14.5px] leading-[1.6] text-slate-body">
-              Create your student account (<a href="/register" class="text-brand-blue font-semibold hover:underline">Sign Up</a> or <a href="/login" class="text-brand-blue font-semibold hover:underline">Login</a>), choose your course or subject, and complete verified checkout directly via Razorpay.
+            <h3 class="step-title">Enrol</h3>
+            <p class="step-copy">
+              Create your student account (<a href="/register" class="inline-link">Sign Up</a> or <a href="/login" class="inline-link">Login</a>), choose your course or subject, and complete verified checkout directly via Razorpay.
             </p>
           </article>
 
-          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-navy-mid text-white font-display text-[15px] font-bold">03</span>
-              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 3</span>
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-num step-num--mid">03</span>
+              <span class="step-label">Step 3</span>
             </div>
-            <h3 class="font-display text-[20px] font-bold text-brand-navy">Learn</h3>
-            <p class="text-[14.5px] leading-[1.6] text-slate-body">
+            <h3 class="step-title">Learn</h3>
+            <p class="step-copy">
               Unlock your enrolled courses inside the Student Dashboard &mdash; watch structured recorded video lessons and download study documents anytime.
             </p>
           </article>
@@ -354,22 +257,20 @@
     </section>
 
     <!-- 5. FEATURED COURSES SECTION (Dynamically Loaded from Published + Featured Records) -->
-    <section id="featured-courses" class="w-full bg-slate-surface" aria-labelledby="featured-courses-heading">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
-          <div class="flex flex-col gap-1.5">
-            <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">FEATURED COURSES</span>
-            <h2 id="featured-courses-heading" class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-              Explore featured courses
-            </h2>
-            <p class="text-[15.5px] leading-[1.6] text-slate-body">
+    <section id="featured-courses" class="courses-section" aria-labelledby="featured-courses-heading">
+      <div class="container section-pad">
+        <div class="section-header-row">
+          <div class="section-header-stack">
+            <span class="eyebrow">FEATURED COURSES</span>
+            <h2 id="featured-courses-heading" class="section-heading">Explore featured courses</h2>
+            <p class="section-subtitle">
               Selected published courses from the GAIN catalogue. View details or browse all courses to enrol.
             </p>
           </div>
 
-          <a href="/courses" class="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue transition-colors hover:text-brand-blue-hover shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue rounded-sm">
+          <a href="/courses" class="link-arrow">
             <span>Browse all courses</span>
-            <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5"/>
             </svg>
           </a>
@@ -377,78 +278,75 @@
 
         <!-- Dynamic Featured Courses Container (Ready / Loading / Empty / Error States) -->
         <div id="featured-courses-region" aria-live="polite">
-          <!-- Populated dynamically via platform course records (published, featured, ordered by display_order) -->
-          <div id="featured-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+          <div id="featured-courses-grid" class="courses-grid"></div>
 
           <!-- Loading Skeleton State -->
-          <div id="featured-courses-loading" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading featured courses">
-            <div class="rounded-2xl border border-muted-border bg-white p-4 flex flex-col gap-4">
-              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
-              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
-              <div class="h-4 w-full rounded skeleton-shimmer"></div>
-              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
-              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
-                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
-                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+          <div id="featured-courses-loading" class="courses-grid is-hidden" aria-label="Loading featured courses">
+            <div class="skeleton-card">
+              <div class="skeleton-thumb skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--title skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--full skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--short skeleton-shimmer"></div>
+              <div class="skeleton-footer">
+                <div class="skeleton-line skeleton-line--price skeleton-shimmer"></div>
+                <div class="skeleton-line skeleton-line--cta skeleton-shimmer"></div>
               </div>
             </div>
-            <div class="rounded-2xl border border-muted-border bg-white p-4 flex flex-col gap-4">
-              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
-              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
-              <div class="h-4 w-full rounded skeleton-shimmer"></div>
-              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
-              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
-                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
-                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+            <div class="skeleton-card">
+              <div class="skeleton-thumb skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--title skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--full skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--short skeleton-shimmer"></div>
+              <div class="skeleton-footer">
+                <div class="skeleton-line skeleton-line--price skeleton-shimmer"></div>
+                <div class="skeleton-line skeleton-line--cta skeleton-shimmer"></div>
               </div>
             </div>
-            <div class="hidden lg:flex rounded-2xl border border-muted-border bg-white p-4 flex-col gap-4">
-              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
-              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
-              <div class="h-4 w-full rounded skeleton-shimmer"></div>
-              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
-              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
-                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
-                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+            <div class="skeleton-card skeleton-card--desktop-only">
+              <div class="skeleton-thumb skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--title skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--full skeleton-shimmer"></div>
+              <div class="skeleton-line skeleton-line--short skeleton-shimmer"></div>
+              <div class="skeleton-footer">
+                <div class="skeleton-line skeleton-line--price skeleton-shimmer"></div>
+                <div class="skeleton-line skeleton-line--cta skeleton-shimmer"></div>
               </div>
             </div>
           </div>
 
           <!-- Empty State (0 published featured courses) -->
-          <div id="featured-courses-empty" class="hidden rounded-2xl border border-muted-border bg-white px-6 py-12 text-center shadow-card">
-            <div class="max-w-md mx-auto flex flex-col items-center gap-3">
-              <div class="w-12 h-12 rounded-xl bg-ice-blue text-brand-blue flex items-center justify-center" aria-hidden="true">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <div id="featured-courses-empty" class="state-box state-box--empty is-hidden">
+            <div class="state-inner">
+              <div class="state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
                 </svg>
               </div>
-              <h3 class="text-[18px] font-bold text-brand-navy">No featured courses selected right now</h3>
-              <p class="text-[14.5px] text-slate-body">
+              <h3 class="state-title">No featured courses selected right now</h3>
+              <p class="state-copy">
                 Visit the full course catalogue to view all available commerce programmes and subjects.
               </p>
-              <a href="/courses" class="mt-2 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
-                <span>Browse All Courses</span>
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 10h12M11 5l5 5-5 5"/>
-                </svg>
-              </a>
+              <div class="state-actions">
+                <a href="/courses" class="btn btn-primary btn-md">
+                  <span>Browse All Courses</span>
+                  <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
 
           <!-- Error Fallback State -->
-          <div id="featured-courses-error" class="hidden rounded-2xl border border-red-200 bg-red-50/80 px-6 py-10 text-center" role="alert">
-            <div class="max-w-md mx-auto flex flex-col items-center gap-2.5">
-              <h3 class="text-[17px] font-bold text-brand-navy">Unable to load featured courses right now</h3>
-              <p class="text-[14px] text-slate-body">
+          <div id="featured-courses-error" class="state-box state-box--error is-hidden" role="alert">
+            <div class="state-inner">
+              <h3 class="state-title">Unable to load featured courses right now</h3>
+              <p class="state-copy">
                 Please retry loading or browse the complete course catalogue directly.
               </p>
-              <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
-                <button type="button" id="retry-courses-btn" class="inline-flex items-center justify-center h-10 px-4 rounded-lg border border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue">
-                  Retry
-                </button>
-                <a href="/courses" class="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
-                  Open Course Catalogue
-                </a>
+              <div class="state-actions">
+                <button type="button" id="retry-courses-btn" class="btn btn-secondary btn-md">Retry</button>
+                <a href="/courses" class="btn btn-primary btn-md">Open Course Catalogue</a>
               </div>
             </div>
           </div>
@@ -457,90 +355,87 @@
     </section>
 
     <!-- 6. WHY CHOOSE GAIN SECTION (Approved Educational Benefits) -->
-    <section id="why-gain" class="w-full bg-ice-blue">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="max-w-2xl mb-10 flex flex-col gap-2">
-          <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">WHY CHOOSE GAIN</span>
-          <h2 class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-            Built for conceptual clarity and exam confidence.
-          </h2>
-          <p class="text-[15.5px] leading-[1.6] text-slate-body">
+    <section id="why-gain" class="why-section">
+      <div class="container section-pad">
+        <div class="why-header">
+          <span class="eyebrow">WHY CHOOSE GAIN</span>
+          <h2 class="section-heading">Built for conceptual clarity and exam confidence.</h2>
+          <p class="section-subtitle">
             Every course on GAIN is structured to help commerce students master fundamentals, solve problems step by step, and revise effectively.
           </p>
         </div>
 
-        <!-- Balanced 6-column grid (3 cards top row + 2 wider cards bottom row) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch">
-          <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="why-grid">
+          <article class="why-card why-card--third">
+            <div class="why-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H12v16H4.5A2.5 2.5 0 0 0 2 22V6.5Z"/>
                 <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H12v16h7.5a2.5 2.5 0 0 1 2.5 2V6.5Z"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Class from the Base</h3>
-              <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
+              <h3 class="why-title">Class from the Base</h3>
+              <p class="why-copy">
                 Strong foundation in basic accounting concepts, principles, and journal entries before moving to advanced topics.
               </p>
             </div>
           </article>
 
-          <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="why-card why-card--third">
+            <div class="why-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="2" width="16" height="20" rx="2"/>
                 <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Step-by-Step Problem Solving</h3>
-              <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
+              <h3 class="why-title">Step-by-Step Problem Solving</h3>
+              <p class="why-copy">
                 Exam-oriented numerical walkthroughs explained line by line in recorded modules for clear understanding.
               </p>
             </div>
           </article>
 
-          <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="why-card why-card--third">
+            <div class="why-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="12" rx="2"/>
                 <path d="M2 20h20"/>
                 <path d="m10.5 8 4 2.5-4 2.5V8Z" fill="currentColor" stroke="none"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Recorded Lessons &amp; Study Materials</h3>
-              <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
+              <h3 class="why-title">Recorded Lessons &amp; Study Materials</h3>
+              <p class="why-copy">
                 Structured video lectures and private PDF study documents delivered securely inside your student portal.
               </p>
             </div>
           </article>
 
-          <article class="lg:col-span-3 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="why-card why-card--half">
+            <div class="why-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <path d="M14 2v6h6M9 15l2 2 4-4"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Previous Year Question Discussions</h3>
-              <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
+              <h3 class="why-title">Previous Year Question Discussions</h3>
+              <p class="why-copy">
                 University and board exam pattern guidance, repeated question analysis, and structured revision resources.
               </p>
             </div>
           </article>
 
-          <article class="lg:col-span-3 md:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="why-card why-card--half why-card--span-tablet">
+            <div class="why-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Academic Clarity &amp; Student Support</h3>
-              <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
+              <h3 class="why-title">Academic Clarity &amp; Student Support</h3>
+              <p class="why-copy">
                 Clear module-by-module progression across +1, +2, B.Com and BBA syllabi with support channels for enquiries.
               </p>
             </div>
@@ -550,82 +445,73 @@
     </section>
 
     <!-- 7. FREE SAMPLE LESSON & 8. EDUCATOR INTRODUCTION -->
-    <section id="sample-lesson" class="w-full bg-white scroll-mt-10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section id="sample-lesson" class="sample-section">
+      <div class="container section-pad">
+        <div class="sample-grid">
 
           <!-- Left: Functioning Public Sample Lesson (YouTube Embed) -->
-          <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="sample-left">
             <div>
-              <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">FREE SAMPLE LESSON</span>
-              <h2 class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy mt-1.5">
-                Preview a Public Sample Lesson
-              </h2>
-              <p class="text-[15.5px] leading-[1.6] text-slate-body mt-2">
+              <span class="eyebrow">FREE SAMPLE LESSON</span>
+              <h2 class="section-heading sample-heading">Preview a Public Sample Lesson</h2>
+              <p class="section-subtitle sample-desc">
                 Watch a free public sample lecture to experience our step-by-step teaching approach before enrolling in a full course.
               </p>
             </div>
 
-            <!-- Public YouTube Embed Container (Never exposes paid lessons) -->
-            <div class="rounded-2xl border border-muted-border bg-brand-navy overflow-hidden shadow-card">
-              <div id="sample-video-wrapper" class="relative aspect-video w-full bg-brand-navy">
-                <!-- Populated by JS from APPROVED_SAMPLE_LESSON config -->
+            <div class="video-card">
+              <div id="sample-video-wrapper" class="video-wrapper">
+                <!-- Populated by script.js from APPROVED_SAMPLE_LESSON -->
               </div>
-              <div class="bg-brand-navy px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/10">
+              <div class="video-footer">
                 <div>
-                  <h3 id="sample-lesson-title" class="text-[15.5px] font-bold text-white"></h3>
-                  <p id="sample-lesson-meta" class="text-[13px] text-footer-muted mt-0.5"></p>
+                  <h3 id="sample-lesson-title" class="video-title"></h3>
+                  <p id="sample-lesson-meta" class="video-meta"></p>
                 </div>
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-sky-blue text-[12px] font-semibold w-fit shrink-0">
-                  Public Preview
-                </span>
+                <span class="video-badge">Public Preview</span>
               </div>
             </div>
           </div>
 
           <!-- Right: 8. Educator Introduction (Sreedevi Siddarth) -->
-          <div id="about-educator" class="lg:col-span-5 scroll-mt-10">
-            <div class="rounded-2xl border border-muted-border bg-slate-surface p-6 sm:p-8 shadow-card flex flex-col gap-5">
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue text-white flex items-center justify-center font-display text-xl font-bold shrink-0 shadow-sm">
-                  SS
-                </div>
+          <div id="about-educator" class="educator-wrap">
+            <div class="educator-card">
+              <div class="educator-head">
+                <div class="educator-avatar">SS</div>
                 <div>
-                  <span class="text-[11.5px] font-bold uppercase tracking-[0.1em] text-brand-blue">Lead Educator</span>
-                  <h3 class="font-display text-[22px] font-bold text-brand-navy leading-tight">Sreedevi Siddarth</h3>
-                  <p class="text-[13.5px] font-semibold text-slate-body">Commerce Faculty &mdash; CA Inter</p>
+                  <span class="educator-kicker">Lead Educator</span>
+                  <h3 class="educator-name">Sreedevi Siddarth</h3>
+                  <p class="educator-role">Commerce Faculty &mdash; CA Inter</p>
                 </div>
               </div>
 
-              <p class="text-[15px] leading-[1.65] text-slate-body">
-                Known for her clear, student-friendly approach, <strong class="text-brand-navy font-semibold">Sreedevi Siddarth</strong> teaches Commerce from the absolute basics &mdash; guiding Higher Secondary (+1, +2) and Undergraduate (B.Com, BBA) students through Accounting, Corporate Law, and Income Tax with clarity and structured exam preparation.
+              <p class="educator-bio">
+                Known for her clear, student-friendly approach, <strong>Sreedevi Siddarth</strong> teaches Commerce from the absolute basics &mdash; guiding Higher Secondary (+1, +2) and Undergraduate (B.Com, BBA) students through Accounting, Corporate Law, and Income Tax with clarity and structured exam preparation.
               </p>
 
-              <ul class="flex flex-col gap-2 text-[14px] text-slate-body border-t border-divider-slate pt-4">
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+              <ul class="educator-list">
+                <li>
+                  <span class="dot-bullet"></span>
                   <span>Focus on foundational clarity (&ldquo;Class from the Base&rdquo;)</span>
                 </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+                <li>
+                  <span class="dot-bullet"></span>
                   <span>Kerala State, CBSE (+1/+2) &amp; Kerala, Calicut, MG University syllabi</span>
                 </li>
-                <li class="flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+                <li>
+                  <span class="dot-bullet"></span>
                   <span>Structured recorded lessons and curated study documents</span>
                 </li>
               </ul>
 
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="/courses" class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
+              <div class="educator-actions">
+                <a href="/courses" class="btn btn-primary btn-md">
                   <span>Explore Her Courses</span>
-                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 10h12M11 5l5 5-5 5"/>
                   </svg>
                 </a>
-                <a href="/about" class="inline-flex items-center justify-center h-11 px-5 rounded-xl border border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue">
-                  About GAIN
-                </a>
+                <a href="/about" class="btn btn-secondary btn-md">About GAIN</a>
               </div>
             </div>
           </div>
@@ -635,21 +521,19 @@
     </section>
 
     <!-- 9. STUDENT TESTIMONIALS (Conditional — Render ONLY when genuine client-approved feedback is available) -->
-    <section id="student-voices" data-conditional="approved-testimonials" class="hidden w-full bg-white pb-12 sm:pb-14">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="rounded-2xl bg-ice-blue px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-11">
-          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-            <div class="lg:col-span-5 lg:border-r lg:border-[#D2E2F1] lg:pr-8 flex flex-col gap-2">
-              <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">STUDENT VOICES</span>
-              <h2 class="font-display text-[26px] sm:text-[30px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-                Learning with GAIN
-              </h2>
-              <p class="text-[14.5px] leading-[1.6] text-slate-body">
+    <section id="student-voices" data-conditional="approved-testimonials" class="voices-section is-hidden">
+      <div class="container">
+        <div class="voices-box">
+          <div class="voices-grid">
+            <div class="voices-left">
+              <span class="eyebrow">STUDENT VOICES</span>
+              <h2 class="voices-title">Learning with GAIN</h2>
+              <p class="voices-sub">
                 Verified feedback from commerce students learning on the GAIN platform.
               </p>
             </div>
-            <div id="approved-testimonial-slot" class="lg:col-span-7 flex items-start gap-4 sm:gap-5 lg:pl-2">
-              <!-- Populated only when approved testimonial records exist -->
+            <div id="approved-testimonial-slot" class="voices-quote-wrap">
+              <!-- Populated by script.js only when approved testimonial records exist -->
             </div>
           </div>
         </div>
@@ -657,33 +541,29 @@
     </section>
 
     <!-- 10. FINAL EXPLORE COURSES CTA -->
-    <section class="w-full bg-white py-12 sm:py-14 lg:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue px-6 py-9 sm:px-10 sm:py-11 lg:px-12 lg:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <svg class="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta-banner">
+          <svg class="banner-waves" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 190 C320 95 660 235 1200 70 L1200 260 L0 260 Z" fill="#FFFFFF"/>
             <path d="M0 230 C440 150 820 250 1200 135 L1200 260 L0 260 Z" fill="#38BDF8"/>
           </svg>
 
-          <div class="relative flex flex-col gap-1.5">
-            <h2 class="font-display text-[26px] sm:text-[32px] font-bold leading-[1.2] tracking-[-0.015em] text-white">
-              Ready to find your course?
-            </h2>
-            <p class="text-[15.5px] leading-[1.55] text-[#DCEBFF]">
+          <div class="banner-copy">
+            <h2 class="banner-title">Ready to find your course?</h2>
+            <p class="banner-sub">
               Explore structured commerce courses, enrol online, and start learning at GAIN.
             </p>
           </div>
 
-          <div class="relative flex flex-wrap items-center gap-3 shrink-0">
-            <a href="/courses" class="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-brand-navy text-[15px] font-semibold shadow-sm transition-all hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <div class="banner-actions">
+            <a href="/courses" class="btn btn-banner-white focus-ring-white">
               <span>Explore Courses</span>
-              <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5"/>
               </svg>
             </a>
-            <a href="/register" class="inline-flex items-center justify-center h-12 px-6 rounded-xl border border-white/40 bg-white/10 text-white text-[15px] font-semibold transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Sign Up
-            </a>
+            <a href="/register" class="btn btn-banner-ghost focus-ring-white">Sign Up</a>
           </div>
         </div>
       </div>
@@ -692,13 +572,13 @@
   </main>
 
   <!-- 11. STANDARD PUBLIC WEBSITE FOOTER -->
-  <footer class="w-full bg-brand-navy text-footer-muted">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.85fr_1fr_0.9fr_1.1fr_1.5fr] gap-8 pb-10 border-b border-white/15">
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
         <!-- Brand Column -->
-        <div class="sm:col-span-2 lg:col-span-1 lg:border-r lg:border-white/15 lg:pr-8 flex flex-col gap-4">
-          <a href="/" class="inline-flex items-center gap-2.5 w-fit rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="GAIN – The Commerce Institute">
-            <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+        <div class="footer-brand-col">
+          <a href="/" class="brand-lockup brand-lockup--footer focus-ring-white" aria-label="GAIN – The Commerce Institute">
+            <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#38BDF8"/>
               <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#9DCAFF"/>
               <rect x="20" y="11" width="4.5" height="20" rx="1" fill="#38BDF8"/>
@@ -706,83 +586,79 @@
               <path d="M3.5 29C12.5 32 27 24 37.5 8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
               <path d="M32.8 9.4L38.3 6.7L38.9 12.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <div class="flex flex-col">
-              <span class="font-display text-[21px] font-bold tracking-tight text-white leading-none">GAIN</span>
-              <span class="text-[9.5px] font-bold tracking-[0.12em] uppercase text-white/95 mt-0.5 leading-none">THE COMMERCE INSTITUTE</span>
-              <span class="font-script text-[13px] font-semibold text-footer-muted mt-0.5 leading-none">Your Path to Commerce Excellence</span>
+            <div class="brand-text">
+              <span class="brand-name">GAIN</span>
+              <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+              <span class="brand-tagline">Your Path to Commerce Excellence</span>
             </div>
           </a>
-          <p class="text-[13.5px] leading-[1.6] text-footer-muted/90 max-w-xs">
+          <p class="footer-brand-desc">
             A structured commerce e-learning platform offering recorded video lessons and curated study materials. <em>&ldquo;Future Beyond Books.&rdquo;</em>
           </p>
         </div>
 
         <!-- Quick Links -->
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Quick Links</h3>
-          <ul class="flex flex-col gap-2 text-[13.5px]">
-            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-            <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-            <li><a href="/courses" class="hover:text-white transition-colors">Courses</a></li>
-            <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="/" class="focus-ring-white">Home</a></li>
+            <li><a href="/about" class="focus-ring-white">About</a></li>
+            <li><a href="/courses" class="focus-ring-white">Courses</a></li>
+            <li><a href="/contact" class="focus-ring-white">Contact</a></li>
           </ul>
         </div>
 
         <!-- Account -->
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Account</h3>
-          <ul class="flex flex-col gap-2 text-[13.5px]">
-            <li><a href="/login" class="hover:text-white transition-colors">Login</a></li>
-            <li><a href="/register" class="hover:text-white transition-colors">Sign Up</a></li>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links">
+            <li><a href="/login" class="focus-ring-white">Login</a></li>
+            <li><a href="/register" class="focus-ring-white">Sign Up</a></li>
           </ul>
         </div>
 
         <!-- Legal -->
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Legal</h3>
-          <ul class="flex flex-col gap-2 text-[13.5px]">
-            <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
-            <li><a href="/refund-policy" class="hover:text-white transition-colors">Refund Policy</a></li>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy-policy" class="focus-ring-white">Privacy Policy</a></li>
+            <li><a href="/terms" class="focus-ring-white">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy" class="focus-ring-white">Refund Policy</a></li>
           </ul>
         </div>
 
-        <!-- Support & General Enquiries (WhatsApp retained strictly for support/enquiries) -->
-        <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Support &amp; Enquiries</h3>
-          <ul class="flex flex-col gap-2.5 text-[13.5px]">
-            <li class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0 text-sky-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Support & General Enquiries -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support &amp; Enquiries</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
               </svg>
-              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+91 7306372226 (WhatsApp)</a>
+              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="focus-ring-white">+91 7306372226 (WhatsApp)</a>
             </li>
-            <li class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0 text-sky-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
               </svg>
-              <a href="tel:+919074350114" class="hover:text-white transition-colors">+91 9074350114</a>
+              <a href="tel:+919074350114" class="focus-ring-white">+91 9074350114</a>
             </li>
-            <li class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 shrink-0 text-sky-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"/>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
               </svg>
-              <a href="mailto:gainthecommerceinstitute@gmail.com" class="break-all hover:text-white transition-colors">gainthecommerceinstitute@gmail.com</a>
+              <a href="mailto:gainthecommerceinstitute@gmail.com" class="footer-email focus-ring-white">gainthecommerceinstitute@gmail.com</a>
             </li>
-            <li class="flex flex-wrap items-center gap-2 pt-1">
-              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 text-white text-[12px] font-medium hover:bg-white/20 transition-colors">
-                Instagram: @gain.tci
-              </a>
-              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 text-white text-[12px] font-medium hover:bg-white/20 transition-colors">
-                FB: gaintci_2025
-              </a>
+            <li class="footer-socials">
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">Instagram: @gain.tci</a>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">FB: gaintci_2025</a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12.5px] text-footer-muted/85">
+      <div class="footer-bottom">
         <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
         <p>Commerce E-Learning Platform</p>
       </div>
@@ -790,232 +666,11 @@
   </footer>
 
   <!-- FLOATING WHATSAPP SUPPORT WIDGET (Strictly for General Enquiries & Student Support) -->
-  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries & Student Support" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-wa-green text-white shadow-[0_8px_24px_rgba(22,163,74,0.35)] flex items-center justify-center transition-transform hover:scale-105 hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
-    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries &amp; Student Support" class="floating-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
     </svg>
   </a>
-
-  <script>
-    (function () {
-      // 1. Mobile Navigation Toggle
-      var toggle = document.getElementById('mobile-menu-toggle');
-      var drawer = document.getElementById('mobile-nav-drawer');
-      var openIcon = document.getElementById('icon-menu-open');
-      var closeIcon = document.getElementById('icon-menu-close');
-
-      if (toggle && drawer) {
-        toggle.addEventListener('click', function () {
-          var isOpen = !drawer.classList.contains('hidden');
-          drawer.classList.toggle('hidden');
-          toggle.setAttribute('aria-expanded', String(!isOpen));
-          if (openIcon && closeIcon) {
-            openIcon.classList.toggle('hidden', !isOpen);
-            closeIcon.classList.toggle('hidden', isOpen);
-          }
-        });
-      }
-
-      // 2. Featured Courses Data Loader (Supabase / Next.js Adapter Pattern)
-      // In Next.js + Supabase, replace fetchFeaturedCourses() with a public server/client query:
-      // supabase.from('courses').select('id, slug, title, short_description, thumbnail_url, price, is_published, is_featured, display_order')
-      //   .eq('is_published', true).eq('is_featured', true).order('display_order', { ascending: true })
-      var FEATURED_COURSE_PREVIEW_RECORDS = [
-        {
-          id: 'course-1',
-          slug: 'financial-accounting-fundamentals',
-          title: 'Financial Accounting Fundamentals',
-          short_description: 'Build strong fundamentals in double-entry bookkeeping, trial balances, and final accounts with recorded lessons and notes.',
-          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrC_xqaS0nHyBn9pHUpwFfP0Cmy-9I8i4Dl69AnHwHF6EKnnOAzCrGLew9h9d1kjlE-ZtwGMUOvpYEeVbSOG9UihIv1KbjBc2y9RPFBxc-Roxw_Tw3ummwVvoHk7Y8X1h4j2pQuhC38G1F--KTLqhIQVxO_PduZB0xKuPSwtHqLolBevGjZcl4Pd1IUbLj4zMfESPhCy-OxiAc6keoQpPOkddoofBsf9zEPakFCqjai6VXSMHGW0EkV2nO4',
-          thumbnail_alt: 'Commerce textbooks and calculator on a study desk',
-          price: '₹2,499',
-          is_published: true,
-          is_archived: false,
-          is_featured: true,
-          display_order: 1
-        },
-        {
-          id: 'course-2',
-          slug: 'corporate-and-business-law',
-          title: 'Corporate & Business Law',
-          short_description: 'Structured, module-by-module recorded lectures covering company law, contracts, and statutory frameworks.',
-          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDtPVR4C9dIL8RI7NjwklQA3LEyRiuKWdJ1wvLLzFjlX7dnbw1DRh5DVsAf0b1o1ErkST3RyZfgo9bg_aARdlzNtlv_hupprPeE-SpyFjK36yJyF6-3d3qRmek47JbLQkESV0UTPOBsBQh5bSjb0sceWBSeRkec9Ukm0iyU9BfX5Yz1eA7c9hxFTmMHcOuhJb85GCkrmS-pBy78KxfnkHfHQrHl3wr0tuZilHsNtOhZhrGSOn9S0zeTm2R-N5Q',
-          thumbnail_alt: 'Open business law textbook on a sunlit desk',
-          price: '₹1,999',
-          is_published: true,
-          is_archived: false,
-          is_featured: true,
-          display_order: 2
-        },
-        {
-          id: 'course-3',
-          slug: 'fundamentals-of-income-tax',
-          title: 'Fundamentals of Income Tax',
-          short_description: 'Step-by-step tax computation from the base, covering all five heads of income with exam-oriented practice materials.',
-          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDiwP398xkyetqx80zoVWmFQPhcs-Ffm3AJGd6c3iKsE8Ndpsu6_BsW5tWFDGOJ0aBmGQpYOcIHDzXm-9FMl3VLKyd5cRcwaK6iTb3b8gBmaRamnCIO64G4V44m7Fp0QRBlr1rgvinYJVCkcjaBjtGiux548V0snImKIiXDKYuTPiGCIObfgPnghRUE05M3CFX_JZD0QsL-WBIybdNBVTzLHXO0qwf5T44yb3B79BVcuuf39H2XeEw4x30GTtqOPA',
-          thumbnail_alt: 'Laptop with study notes on a commerce desk',
-          price: '₹2,999',
-          is_published: true,
-          is_archived: false,
-          is_featured: true,
-          display_order: 3
-        }
-      ];
-
-      var gridEl = document.getElementById('featured-courses-grid');
-      var loadingEl = document.getElementById('featured-courses-loading');
-      var emptyEl = document.getElementById('featured-courses-empty');
-      var errorEl = document.getElementById('featured-courses-error');
-      var retryBtn = document.getElementById('retry-courses-btn');
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function renderCourseCard(course) {
-        var priceMarkup = course.price
-          ? '<span class="text-[16.5px] font-bold tabular-nums text-brand-navy">' + escapeHtml(course.price) + '</span>'
-          : '<span></span>';
-
-        return (
-          '<a href="/courses/' + encodeURIComponent(course.slug) + '" ' +
-          'class="group h-full flex flex-col rounded-2xl border border-muted-border bg-white p-4 sm:p-[18px] shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/60 hover:shadow-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">' +
-            '<div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-ice-blue mb-4">' +
-              '<img src="' + escapeHtml(course.thumbnail_url) + '" alt="' + escapeHtml(course.thumbnail_alt || course.title) + '" ' +
-              'class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" ' +
-              'onerror="this.style.display=\'none\'; var fb=this.nextElementSibling; fb.classList.remove(\'hidden\'); fb.classList.add(\'flex\');">' +
-              '<div class="hidden w-full h-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-ice-blue to-[#D6E8F8] text-brand-blue/75">' +
-                '<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>' +
-                '<span class="text-[11px] font-semibold uppercase tracking-wider">Course Preview</span>' +
-              '</div>' +
-            '</div>' +
-            '<h3 class="font-display text-[18px] font-bold leading-snug text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">' +
-              escapeHtml(course.title) +
-            '</h3>' +
-            '<p class="flex-1 text-[14px] leading-[1.55] text-slate-body mb-4">' +
-              escapeHtml(course.short_description) +
-            '</p>' +
-            '<div class="mt-auto flex items-center justify-between gap-3 border-t border-divider-slate pt-3.5">' +
-              priceMarkup +
-              '<span class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-blue">' +
-                '<span>View Course</span>' +
-                '<svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>' +
-              '</span>' +
-            '</div>' +
-          '</a>'
-        );
-      }
-
-      function setCoursesState(state, records) {
-        if (!gridEl || !loadingEl || !emptyEl || !errorEl) return;
-
-        gridEl.classList.add('hidden');
-        gridEl.classList.remove('grid');
-        loadingEl.classList.add('hidden');
-        loadingEl.classList.remove('grid');
-        emptyEl.classList.add('hidden');
-        errorEl.classList.add('hidden');
-
-        if (state === 'loading') {
-          loadingEl.classList.remove('hidden');
-          loadingEl.classList.add('grid');
-          return;
-        }
-        if (state === 'error') {
-          errorEl.classList.remove('hidden');
-          return;
-        }
-
-        var visibleCourses = (records || [])
-          .filter(function (c) { return c.is_published && !c.is_archived && c.is_featured; })
-          .sort(function (a, b) { return (a.display_order || 0) - (b.display_order || 0); });
-
-        if (state === 'empty' || visibleCourses.length === 0) {
-          emptyEl.classList.remove('hidden');
-          return;
-        }
-
-        gridEl.innerHTML = visibleCourses.map(renderCourseCard).join('');
-        gridEl.classList.remove('hidden');
-        gridEl.classList.add('grid');
-      }
-
-      window.setCoursesState = function (state) {
-        setCoursesState(state, FEATURED_COURSE_PREVIEW_RECORDS);
-      };
-
-      if (retryBtn) {
-        retryBtn.addEventListener('click', function () {
-          setCoursesState('loading');
-          setTimeout(function () {
-            setCoursesState('ready', FEATURED_COURSE_PREVIEW_RECORDS);
-          }, 300);
-        });
-      }
-
-      setCoursesState('ready', FEATURED_COURSE_PREVIEW_RECORDS);
-
-      // 3. Public Sample Lesson Embed Config (YouTube — Public Video Only)
-      // Set youtubeId to the approved public YouTube video ID (e.g. 'abc123XYZ') to render the live iframe player.
-      var APPROVED_SAMPLE_LESSON = {
-        youtubeId: '',
-        title: 'Introduction to Accounting Principles & Standards — Class from the Base',
-        subject: 'Financial Accounting (B.Com / +1 Foundation)',
-        educator: 'Sreedevi Siddarth (CA Inter)'
-      };
-
-      var videoWrapper = document.getElementById('sample-video-wrapper');
-      var lessonTitleEl = document.getElementById('sample-lesson-title');
-      var lessonMetaEl = document.getElementById('sample-lesson-meta');
-
-      if (lessonTitleEl) lessonTitleEl.textContent = APPROVED_SAMPLE_LESSON.title;
-      if (lessonMetaEl) {
-        lessonMetaEl.textContent = APPROVED_SAMPLE_LESSON.subject + ' • Educator: ' + APPROVED_SAMPLE_LESSON.educator;
-      }
-
-      if (videoWrapper) {
-        if (APPROVED_SAMPLE_LESSON.youtubeId) {
-          videoWrapper.innerHTML =
-            '<iframe class="w-full h-full" ' +
-            'src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(APPROVED_SAMPLE_LESSON.youtubeId) + '?rel=0" ' +
-            'title="' + escapeHtml(APPROVED_SAMPLE_LESSON.title) + '" ' +
-            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
-            'allowfullscreen loading="lazy"></iframe>';
-        } else {
-          videoWrapper.innerHTML =
-            '<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue">' +
-              '<div class="w-16 h-16 rounded-full bg-white text-brand-blue flex items-center justify-center shadow-lg mb-3" aria-hidden="true">' +
-                '<svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
-              '</div>' +
-              '<span class="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-badge">Public YouTube Embed Ready</span>' +
-              '<p class="text-[16px] sm:text-[18px] font-bold text-white mt-1 max-w-md">' + escapeHtml(APPROVED_SAMPLE_LESSON.title) + '</p>' +
-              '<p class="text-[13px] text-footer-muted mt-1.5">Configure <code class="px-1.5 py-0.5 rounded bg-white/10 text-sky-blue">APPROVED_SAMPLE_LESSON.youtubeId</code> with the approved public YouTube video ID.</p>' +
-            '</div>';
-        }
-      }
-
-      // 4. Conditional Testimonials (Render ONLY when approved client testimonials exist)
-      var APPROVED_TESTIMONIALS = []; // Populate with approved objects: { quote, author, course }
-      var voicesSection = document.getElementById('student-voices');
-      var testimonialSlot = document.getElementById('approved-testimonial-slot');
-
-      if (voicesSection && testimonialSlot && APPROVED_TESTIMONIALS.length > 0) {
-        var first = APPROVED_TESTIMONIALS[0];
-        testimonialSlot.innerHTML =
-          '<span class="font-serif text-[56px] sm:text-[68px] leading-[0.8] text-sky-blue select-none shrink-0 mt-1" aria-hidden="true">&ldquo;</span>' +
-          '<div>' +
-            '<blockquote class="text-[18px] sm:text-[20px] italic font-medium leading-[1.55] text-brand-navy">&ldquo;' + escapeHtml(first.quote) + '&rdquo;</blockquote>' +
-            (first.author ? '<p class="mt-3 text-[13.5px] font-semibold text-brand-blue">&mdash; ' + escapeHtml(first.author) + (first.course ? ' (' + escapeHtml(first.course) + ')' : '') + '</p>' : '') +
-          '</div>';
-        voicesSection.classList.remove('hidden');
-      }
-    })();
-  </script>
 
 </body>
 </html>
