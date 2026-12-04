@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAIN – The Commerce Institute | 100% Live Online Commerce Tuition (Kerala)</title>
-  <meta name="description" content="Online commerce coaching for +1, +2, B.Com & BBA (Kerala University FYUGP, Calicut & MG Universities) led by Sreedevi Siddarth (CA Inter). Book a free trial class today.">
+  <title>GAIN – The Commerce Institute | Structured Commerce E-Learning Platform</title>
+  <meta name="description" content="Structured commerce courses, expert-led recorded lessons and exam-oriented resources for +1, +2, B.Com & BBA students — all accessible through one learning platform.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
           boxShadow: {
             card: '0 4px 16px rgba(11, 37, 69, 0.05)',
             'card-hover': '0 14px 32px rgba(11, 37, 69, 0.1)',
-            header: '0 2px 10px rgba(11, 37, 69, 0.06)',
+            header: '0 2px 10px rgba(11, 37, 69, 0.05)',
           },
         },
       },
@@ -55,43 +55,39 @@
       min-height: calc(100vh - 110px);
       min-height: calc(100svh - 110px);
     }
-    @keyframes pulse-ring {
-      0% { transform: scale(1); opacity: 0.55; }
-      75%, 100% { transform: scale(1.45); opacity: 0; }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
-    .wa-pulse::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-color: #25D366;
-      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-      z-index: -1;
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #EBF3FA 25%, #F6FAFD 50%, #EBF3FA 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
     }
   </style>
 </head>
-<body class="min-h-screen bg-white text-brand-navy font-sans antialiased flex flex-col pb-[72px] md:pb-0">
+<body class="min-h-screen bg-white text-brand-navy font-sans antialiased flex flex-col">
 
-  <!-- TOP URGENCY ANNOUNCEMENT BAR -->
+  <!-- 1. OPTIONAL ANNOUNCEMENT BAR (Approved Platform Announcements) -->
   <div id="announcement-bar" class="w-full bg-brand-navy text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[12.5px] sm:text-[13px]">
-      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-gold-badge text-brand-navy font-bold text-[11px] uppercase tracking-wider shrink-0">
-        Admissions Open
+      <span class="inline-flex items-center px-2 py-0.5 rounded bg-gold-badge text-brand-navy font-bold text-[11px] uppercase tracking-wider shrink-0">
+        New Batches
       </span>
       <span class="text-white/95 font-medium">
-        Kerala University FYUGP B.Com Exam-Oriented Revision Batches &mdash;
-        <a href="#free-trial-form" class="underline decoration-gold-badge underline-offset-2 font-semibold text-gold-badge hover:text-white transition-colors">
-          Book Your Free Trial Class
+        Structured B.Com (Kerala University FYUGP) &amp; +1 / +2 Commerce Courses Available &mdash;
+        <a href="/courses" class="underline decoration-gold-badge underline-offset-2 font-semibold text-gold-badge hover:text-white transition-colors">
+          Explore Courses
         </a>
       </span>
     </div>
   </div>
 
-  <!-- A. STICKY HEADER & NAVIGATION -->
-  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-divider-slate shadow-header">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-[74px] flex items-center justify-between gap-3">
+  <!-- 2. SHARED PUBLIC NAVIGATION (Normal, Non-Sticky Header) -->
+  <header class="w-full bg-white border-b border-divider-slate shadow-header relative z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-[76px] flex items-center justify-between gap-4">
       <!-- Left: GAIN Brand Lockup -->
-      <a href="#top" class="inline-flex items-center gap-2.5 rounded-md py-1 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="GAIN – The Commerce Institute Home">
+      <a href="/" class="inline-flex items-center gap-2.5 rounded-md py-1 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="GAIN – The Commerce Institute Home">
         <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
           <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#1E88E5"/>
           <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#0B63A3"/>
@@ -107,25 +103,37 @@
         </div>
       </a>
 
-      <!-- Center: Primary Navigation (Desktop) -->
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center lg:gap-5 xl:gap-7 shrink-0">
-        <a href="#courses" class="py-2 whitespace-nowrap text-[14px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">Courses</a>
-        <a href="#pdf-bank" class="py-2 whitespace-nowrap text-[14px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">PDF Question Banks</a>
-        <a href="#free-demo" class="py-2 whitespace-nowrap text-[14px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">Free Demo</a>
-        <a href="#reviews" class="py-2 whitespace-nowrap text-[14px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">Student Reviews</a>
-        <a href="#about-educator" class="py-2 whitespace-nowrap text-[14px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">About Educator</a>
+      <!-- Center: Shared Public Routes -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center lg:gap-6 xl:gap-8 shrink-0">
+        <a href="/" aria-current="page" class="relative py-2 whitespace-nowrap text-[14.5px] font-semibold text-brand-blue after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
+          Home
+        </a>
+        <a href="/about" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
+          About
+        </a>
+        <a href="/courses" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
+          Courses
+        </a>
+        <a href="/contact" class="py-2 whitespace-nowrap text-[14.5px] font-medium text-brand-navy transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue rounded-sm">
+          Contact
+        </a>
       </nav>
 
-      <!-- Right: Primary Header CTAs -->
-      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-        <a href="#free-trial-form" class="inline-flex items-center justify-center h-10 px-4 whitespace-nowrap rounded-lg border-[1.5px] border-brand-navy bg-white text-brand-navy text-[13.5px] font-semibold transition-colors hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-          Free Trial
-        </a>
-        <a href="https://wa.me/917306372226?text=Hi%20GAIN%20TCI%2C%20I%20would%20like%20to%20know%20more%20about%20your%20online%20commerce%20classes." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 whitespace-nowrap rounded-lg bg-wa-green text-white text-[13.5px] font-semibold shadow-sm transition-colors hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
+      <!-- Right: Explore Courses + Auth Actions -->
+      <div class="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+        <a href="/courses" class="group inline-flex items-center justify-center gap-1.5 h-10 px-3.5 xl:px-4 whitespace-nowrap rounded-lg bg-ice-blue text-brand-blue text-[14px] font-semibold transition-colors hover:bg-[#DCEBFA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+          <span>Explore Courses</span>
+          <svg class="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5"/>
           </svg>
-          <span>WhatsApp Us</span>
+        </a>
+
+        <a href="/login" class="inline-flex items-center justify-center h-10 px-4 xl:px-5 whitespace-nowrap rounded-lg border-[1.5px] border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
+          Login
+        </a>
+
+        <a href="/register" class="inline-flex items-center justify-center h-10 px-4 xl:px-5 whitespace-nowrap rounded-lg bg-brand-blue text-white text-[14px] font-semibold shadow-sm transition-colors hover:bg-brand-blue-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+          Sign Up
         </a>
       </div>
 
@@ -143,18 +151,30 @@
     <!-- Mobile / Tablet Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-divider-slate bg-white px-4 sm:px-8 py-4">
       <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-        <a href="#courses" class="mobile-nav-link px-3 py-3 rounded-lg text-[15px] font-semibold text-brand-navy hover:bg-ice-blue">Courses</a>
-        <a href="#pdf-bank" class="mobile-nav-link px-3 py-3 rounded-lg text-[15px] font-semibold text-brand-navy hover:bg-ice-blue">PDF Question Banks (₹149/-)</a>
-        <a href="#free-demo" class="mobile-nav-link px-3 py-3 rounded-lg text-[15px] font-semibold text-brand-navy hover:bg-ice-blue">Free Demo &amp; Trial</a>
-        <a href="#reviews" class="mobile-nav-link px-3 py-3 rounded-lg text-[15px] font-semibold text-brand-navy hover:bg-ice-blue">Student Reviews</a>
-        <a href="#about-educator" class="mobile-nav-link px-3 py-3 rounded-lg text-[15px] font-semibold text-brand-navy hover:bg-ice-blue">About Educator</a>
+        <a href="/" aria-current="page" class="px-3 py-2.5 rounded-lg bg-ice-blue/70 text-[15px] font-semibold text-brand-blue">Home</a>
+        <a href="/about" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">About</a>
+        <a href="/courses" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">Courses</a>
+        <a href="/contact" class="px-3 py-2.5 rounded-lg text-[15px] font-medium text-brand-navy hover:bg-ice-blue/60">Contact</a>
+
+        <div class="mt-3 pt-4 border-t border-divider-slate flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <a href="/courses" class="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-lg bg-ice-blue text-brand-blue text-[14px] font-semibold">
+            <span>Explore Courses</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </a>
+          <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:ml-auto">
+            <a href="/login" class="inline-flex items-center justify-center h-11 px-5 rounded-lg border-[1.5px] border-brand-navy bg-white text-brand-navy text-[14px] font-semibold">Login</a>
+            <a href="/register" class="inline-flex items-center justify-center h-11 px-5 rounded-lg bg-brand-blue text-white text-[14px] font-semibold">Sign Up</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="flex-1">
+  <main class="flex-1">
 
-    <!-- B. FULL-SCREEN HERO SECTION -->
+    <!-- 3. FULL-SCREEN HERO SECTION (Commerce E-Learning Platform) -->
     <section class="hero-full-screen relative w-full flex items-center overflow-hidden bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FC] to-[#E3EFFA]">
       <!-- Subtle ambient radial light -->
       <div class="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-sky-blue/[0.12] blur-3xl" aria-hidden="true"></div>
@@ -163,12 +183,12 @@
       <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
 
-          <!-- Left: Large Editorial Hero Copy & CTAs -->
+          <!-- Left: Large Editorial Hero Copy & Platform CTAs -->
           <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy text-white text-[11.5px] font-bold tracking-[0.08em] uppercase">
                 <span class="w-2 h-2 rounded-full bg-sky-blue"></span>
-                Only Online Classes
+                Commerce E-Learning Platform
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full bg-gold-badge/95 text-brand-navy font-ml text-[12.5px] font-bold shadow-sm">
                 Accounting ഇനി എളുപ്പം!
@@ -176,27 +196,24 @@
             </div>
 
             <h1 class="font-display text-[36px] sm:text-[48px] lg:text-[56px] xl:text-[62px] font-bold leading-[1.09] tracking-[-0.025em] text-brand-navy">
-              Your Path to <span class="text-brand-blue">Commerce Excellence</span> &mdash; 100% Live Online Commerce Tuition
+              Build Your <span class="text-brand-blue">Commerce Knowledge.</span> Learn Beyond the Classroom.
             </h1>
 
             <p class="text-[16px] sm:text-[18px] leading-[1.6] text-slate-body max-w-[600px]">
-              Expert coaching for <strong class="font-semibold text-brand-navy">+1, +2, B.Com &amp; BBA</strong> (Kerala, Calicut &amp; MG Universities) led by <strong class="font-semibold text-brand-navy">Sreedevi Siddarth (CA Inter)</strong>. Concept clarity, step-by-step problem solving, and exam-oriented revision.
+              Structured commerce courses, expert-led recorded lessons and exam-oriented resources &mdash; all accessible through one learning platform.
             </p>
 
-            <!-- Primary & Secondary Hero CTAs -->
+            <!-- Primary & Secondary Platform CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-              <a href="#free-trial-form" class="group inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl bg-brand-blue text-white text-[15.5px] font-semibold shadow-[0_10px_24px_rgba(11,99,163,0.24)] transition-all duration-150 hover:bg-brand-blue-hover hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-                <span>Book a Free Trial Class</span>
+              <a href="/courses" class="group inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl bg-brand-blue text-white text-[15.5px] font-semibold shadow-[0_10px_24px_rgba(11,99,163,0.24)] transition-all duration-150 hover:bg-brand-blue-hover hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+                <span>Explore Courses</span>
                 <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12M11 5l5 5-5 5"/>
                 </svg>
               </a>
 
-              <a href="https://wa.me/917306372226?text=Hi%20Sreedevi%20Ma%27am%2C%20I%20would%20like%20to%20enquire%20about%20GAIN%20online%20commerce%20tuition%20classes." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl border-[1.5px] border-brand-navy/80 bg-white text-brand-navy text-[15.5px] font-semibold shadow-sm transition-all duration-150 hover:bg-ice-blue hover:border-brand-navy hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-                <svg class="w-5 h-5 text-wa-green shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
-                </svg>
-                <span>Enquire on WhatsApp</span>
+              <a href="#how-it-works" class="inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl border-[1.5px] border-brand-navy/80 bg-white text-brand-navy text-[15.5px] font-semibold shadow-sm transition-all duration-150 hover:bg-ice-blue hover:border-brand-navy hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
+                <span>How It Works</span>
               </a>
             </div>
 
@@ -204,11 +221,11 @@
             <div class="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-slate-body">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-                Kerala State &amp; CBSE (+1, +2)
+                +1 &amp; +2 Commerce (Kerala State &amp; CBSE)
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-                Kerala Univ FYUGP, Calicut &amp; MG
+                B.Com &amp; BBA (Kerala FYUGP, Calicut &amp; MG)
               </span>
               <span class="inline-flex items-center gap-1.5 font-semibold text-brand-navy">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-accent"></span>
@@ -217,44 +234,42 @@
             </div>
           </div>
 
-          <!-- Right: Sreedevi Siddarth Portrait Frame & Floating Trust Badges -->
+          <!-- Right: Approved Educator Visual Card -->
           <div class="lg:col-span-5">
             <div class="relative mx-auto max-w-[440px] lg:max-w-none">
-              <!-- Portrait Frame Card (Drop-in <img> slot + polished fallback) -->
               <div class="relative rounded-3xl border-2 border-white bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue p-6 sm:p-7 text-white shadow-[0_24px_56px_rgba(11,37,69,0.18)] overflow-hidden">
-                <!-- Decorative background rings -->
                 <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-sky-blue/15" aria-hidden="true"></div>
                 <div class="pointer-events-none absolute -bottom-14 -left-10 w-40 h-40 rounded-full bg-white/5" aria-hidden="true"></div>
 
-                <!-- Portrait Slot: Replace src with approved portrait photo of Sreedevi Siddarth -->
+                <!-- Approved Educator Portrait Slot -->
                 <div class="relative aspect-[4/4.2] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-white/10 to-white/5 border border-white/15 flex flex-col items-center justify-center text-center p-6">
-                  <!-- Optional real photo slot (uncomment / add src when photo file is placed in project)
-                  <img src="assets/sreedevi-siddarth.jpg" alt="Sreedevi Siddarth, CA Inter Commerce Faculty at GAIN" class="absolute inset-0 w-full h-full object-cover object-top">
+                  <!-- Drop approved educator photo at assets/sreedevi-siddarth.jpg when available
+                  <img src="assets/sreedevi-siddarth.jpg" alt="Sreedevi Siddarth, Commerce Faculty (CA Inter) at GAIN" class="absolute inset-0 w-full h-full object-cover object-top">
                   -->
                   <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border-2 border-sky-blue/60 flex items-center justify-center mb-4">
                     <span class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">SS</span>
                   </div>
-                  <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-sky-blue mb-1">Lead Educator &amp; Mentor</p>
+                  <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-sky-blue mb-1">Lead Educator &amp; Course Author</p>
                   <h2 class="font-display text-[22px] sm:text-[24px] font-bold text-white leading-tight">Sreedevi Siddarth</h2>
                   <p class="text-[14px] font-medium text-white/85 mt-1">Commerce Faculty &mdash; CA Inter</p>
                   <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] text-white/90">
-                    <span>Portrait Placeholder (4:4.2)</span>
+                    <span>Approved Educator Photo Slot</span>
                   </div>
                 </div>
 
-                <!-- Trust Badges Strip inside Hero Visual -->
+                <!-- Platform Highlights inside Hero Visual -->
                 <div class="relative mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                    <p class="text-[12px] font-bold text-gold-badge">100% Online</p>
-                    <p class="text-[11px] text-white/85">Live Tuition</p>
+                    <p class="text-[12px] font-bold text-gold-badge">Structured</p>
+                    <p class="text-[11px] text-white/85">Commerce Courses</p>
                   </div>
                   <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
                     <p class="text-[12px] font-bold text-sky-blue">CA Inter</p>
                     <p class="text-[11px] text-white/85">Qualified Faculty</p>
                   </div>
                   <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                    <p class="text-[12px] font-bold text-white">FYUGP</p>
-                    <p class="text-[11px] text-white/85">KU Specialists</p>
+                    <p class="text-[12px] font-bold text-white">Self-Paced</p>
+                    <p class="text-[11px] text-white/85">Lessons &amp; Notes</p>
                   </div>
                 </div>
               </div>
@@ -265,167 +280,176 @@
       </div>
     </section>
 
-    <!-- INTRODUCTION STRIP -->
-    <section class="w-full bg-white border-b border-divider-slate">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-10">
+    <!-- 4. HOW GAIN WORKS (Discover → Enrol → Learn) -->
+    <section id="how-it-works" class="w-full bg-white border-b border-divider-slate scroll-mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-10 mb-10">
           <div class="md:col-span-5 md:border-r md:border-divider-slate md:pr-8 lg:pr-12">
             <div class="flex items-stretch gap-4">
               <span class="w-[3.5px] shrink-0 rounded-full bg-brand-blue" aria-hidden="true"></span>
-              <h2 class="font-display text-[26px] sm:text-[32px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-                A focused learning journey in <span class="text-brand-blue">commerce.</span>
-              </h2>
+              <div>
+                <span class="block text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue mb-1.5">HOW GAIN WORKS</span>
+                <h2 class="font-display text-[26px] sm:text-[32px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
+                  From discovery to structured <span class="text-brand-blue">learning.</span>
+                </h2>
+              </div>
             </div>
           </div>
           <div class="md:col-span-7 flex flex-col items-start gap-3">
             <p class="text-[15.5px] leading-[1.65] text-slate-body">
-              Based in Kerala, <strong class="text-brand-navy font-semibold">GAIN &ndash; The Commerce Institute</strong> delivers 100% online live tuition built on two guiding promises: <em>&ldquo;Your Path to Commerce Excellence&rdquo;</em> and <em>&ldquo;Future Beyond Books.&rdquo;</em> From foundational accounting to university-level taxation, every class focuses on crystal-clear concepts and exam readiness.
+              GAIN gives commerce students a clear, end-to-end learning platform &mdash; explore syllabus-aligned courses, enrol securely online, and access recorded lessons and study documents directly inside your student dashboard.
             </p>
-            <a href="#free-trial-form" class="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue hover:text-brand-blue-hover transition-colors">
-              <span>Experience a Free Trial Class</span>
+            <a href="/courses" class="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue hover:text-brand-blue-hover transition-colors">
+              <span>Browse the Course Catalogue</span>
               <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5"/>
               </svg>
             </a>
           </div>
         </div>
+
+        <!-- 3-Step Platform Journey Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-navy text-white font-display text-[15px] font-bold">01</span>
+              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 1</span>
+            </div>
+            <h3 class="font-display text-[20px] font-bold text-brand-navy">Discover</h3>
+            <p class="text-[14.5px] leading-[1.6] text-slate-body">
+              Browse structured +1, +2, B.Com and BBA courses in the <a href="/courses" class="text-brand-blue font-semibold hover:underline">Course Catalogue</a>, review module breakdowns, and watch a free public sample lesson.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-blue text-white font-display text-[15px] font-bold">02</span>
+              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 2</span>
+            </div>
+            <h3 class="font-display text-[20px] font-bold text-brand-navy">Enrol</h3>
+            <p class="text-[14.5px] leading-[1.6] text-slate-body">
+              Create your student account (<a href="/register" class="text-brand-blue font-semibold hover:underline">Sign Up</a> or <a href="/login" class="text-brand-blue font-semibold hover:underline">Login</a>), choose your course or subject, and complete verified checkout directly via Razorpay.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-muted-border bg-slate-surface p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-navy-mid text-white font-display text-[15px] font-bold">03</span>
+              <span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">Step 3</span>
+            </div>
+            <h3 class="font-display text-[20px] font-bold text-brand-navy">Learn</h3>
+            <p class="text-[14.5px] leading-[1.6] text-slate-body">
+              Unlock your enrolled courses inside the Student Dashboard &mdash; watch structured recorded video lessons and download study documents anytime.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- C. INTERACTIVE COURSE CATALOG (TAB / FILTER SYSTEM) -->
-    <section id="courses" class="w-full bg-slate-surface scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-18 lg:py-20">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div class="max-w-2xl flex flex-col gap-2">
-            <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">LIVE ONLINE BATCHES &bull; KERALA</span>
-            <h2 class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-              Explore Commerce Courses &amp; Batches
+    <!-- 5. FEATURED COURSES SECTION (Dynamically Loaded from Published + Featured Records) -->
+    <section id="featured-courses" class="w-full bg-slate-surface" aria-labelledby="featured-courses-heading">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+          <div class="flex flex-col gap-1.5">
+            <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">FEATURED COURSES</span>
+            <h2 id="featured-courses-heading" class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
+              Explore featured courses
             </h2>
             <p class="text-[15.5px] leading-[1.6] text-slate-body">
-              Select your university or higher secondary stream to view subjects, batch formats, and enquire directly on WhatsApp.
+              Selected published courses from the GAIN catalogue. View details or browse all courses to enrol.
             </p>
           </div>
-          <div class="flex items-center gap-2 text-[13px] font-semibold text-urgency-red bg-red-50 border border-red-200 px-3.5 py-2 rounded-lg shrink-0 w-fit">
-            <span class="w-2 h-2 rounded-full bg-urgency-red animate-pulse"></span>
-            <span>Limited Seats &bull; Join Soon for Exam Batches</span>
-          </div>
+
+          <a href="/courses" class="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-brand-blue transition-colors hover:text-brand-blue-hover shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue rounded-sm">
+            <span>Browse all courses</span>
+            <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5"/>
+            </svg>
+          </a>
         </div>
 
-        <!-- Category Filter Tabs (Horizontally scrollable on small phones, zero page overflow) -->
-        <div role="tablist" aria-label="Course category filters" class="flex items-center gap-2 overflow-x-auto pb-2 mb-8">
-          <button type="button" role="tab" aria-selected="true" data-filter="all" class="course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-brand-navy text-white shadow-sm transition-colors">
-            All Courses
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="ku-fyugp" class="course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-white text-brand-navy border border-muted-border hover:bg-ice-blue transition-colors">
-            Kerala University (FYUGP)
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="calicut-mg" class="course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-white text-brand-navy border border-muted-border hover:bg-ice-blue transition-colors">
-            Calicut &amp; MG University
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="plus-one-two" class="course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-white text-brand-navy border border-muted-border hover:bg-ice-blue transition-colors">
-            +1 &amp; +2 Commerce
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-filter="crash-revision" class="course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-white text-brand-navy border border-muted-border hover:bg-ice-blue transition-colors">
-            Crash &amp; Revision Batches
-          </button>
-        </div>
+        <!-- Dynamic Featured Courses Container (Ready / Loading / Empty / Error States) -->
+        <div id="featured-courses-region" aria-live="polite">
+          <!-- Populated dynamically via platform course records (published, featured, ordered by display_order) -->
+          <div id="featured-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
 
-        <!-- Course Cards Grid -->
-        <div id="course-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
-      </div>
-    </section>
-
-    <!-- D. DIGITAL STUDY STORE — EXAM-ORIENTED PDF QUESTION BANKS -->
-    <section id="pdf-bank" class="w-full bg-white scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="rounded-3xl border border-muted-border bg-gradient-to-br from-ice-blue via-[#F2F7FD] to-white p-6 sm:p-10 lg:p-12 shadow-card">
-          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
-
-            <!-- Left Info -->
-            <div class="lg:col-span-7 flex flex-col gap-4">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="px-3 py-1 rounded-full bg-brand-blue text-white text-[11.5px] font-bold tracking-[0.08em] uppercase">
-                  Digital Study Store
-                </span>
-                <span class="px-3 py-1 rounded-full bg-gold-badge text-brand-navy font-ml text-[12.5px] font-bold">
-                  വിജയം ഉറപ്പ്!
-                </span>
+          <!-- Loading Skeleton State -->
+          <div id="featured-courses-loading" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading featured courses">
+            <div class="rounded-2xl border border-muted-border bg-white p-4 flex flex-col gap-4">
+              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
+              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-full rounded skeleton-shimmer"></div>
+              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
+              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
+                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
+                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
               </div>
+            </div>
+            <div class="rounded-2xl border border-muted-border bg-white p-4 flex flex-col gap-4">
+              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
+              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-full rounded skeleton-shimmer"></div>
+              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
+              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
+                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
+                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+              </div>
+            </div>
+            <div class="hidden lg:flex rounded-2xl border border-muted-border bg-white p-4 flex-col gap-4">
+              <div class="aspect-[16/10] w-full rounded-xl skeleton-shimmer"></div>
+              <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-full rounded skeleton-shimmer"></div>
+              <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
+              <div class="pt-3 border-t border-divider-slate flex justify-between items-center">
+                <div class="h-5 w-16 rounded skeleton-shimmer"></div>
+                <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+              </div>
+            </div>
+          </div>
 
-              <h2 class="font-display text-[26px] sm:text-[34px] font-bold leading-[1.18] tracking-[-0.015em] text-brand-navy">
-                Exam-Oriented PDF Question Banks
-              </h2>
-              <p class="text-[15.5px] font-medium text-brand-blue">
-                Available for B.Com (All Semesters) &amp; +1 / +2 Commerce
+          <!-- Empty State (0 published featured courses) -->
+          <div id="featured-courses-empty" class="hidden rounded-2xl border border-muted-border bg-white px-6 py-12 text-center shadow-card">
+            <div class="max-w-md mx-auto flex flex-col items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-ice-blue text-brand-blue flex items-center justify-center" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+              </div>
+              <h3 class="text-[18px] font-bold text-brand-navy">No featured courses selected right now</h3>
+              <p class="text-[14.5px] text-slate-body">
+                Visit the full course catalogue to view all available commerce programmes and subjects.
               </p>
-
-              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-[14.5px] text-slate-body">
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Covers all units &amp; important topics</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>All cognitive levels: Remember, Understand, Apply, Analyze</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Curated expected exam questions</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Clean &amp; smartly organized revision layout</span>
-                </li>
-              </ul>
+              <a href="/courses" class="mt-2 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
+                <span>Browse All Courses</span>
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </a>
             </div>
+          </div>
 
-            <!-- Right Price & Instant Action Box -->
-            <div class="lg:col-span-5">
-              <div class="rounded-2xl border border-muted-border bg-white p-6 sm:p-7 shadow-card flex flex-col gap-5">
-                <div class="flex items-center justify-between border-b border-divider-slate pb-4">
-                  <div>
-                    <span class="text-[12px] font-bold uppercase tracking-wider text-slate-body">Instant Digital Access</span>
-                    <p class="text-[16px] font-bold text-brand-navy mt-0.5">Subject-Wise PDF Bank</p>
-                  </div>
-                  <div class="px-4 py-2 rounded-xl bg-gold-badge text-brand-navy text-right shadow-sm">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider leading-none">Only</span>
-                    <span class="font-display text-[26px] font-bold leading-tight">₹149/-</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-col gap-3">
-                  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20TCI%2C%20I%20would%20like%20to%20get%20the%20Exam-Oriented%20PDF%20Question%20Bank%20(%E2%82%B9149%2F-).%20Please%20share%20the%20UPI%20payment%20details." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-wa-green text-white text-[15px] font-semibold shadow-sm transition-colors hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
-                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
-                    </svg>
-                    <span>Get PDF via WhatsApp</span>
-                  </a>
-
-                  <button type="button" id="buy-pdf-btn" class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl border-[1.5px] border-brand-navy bg-white text-brand-navy text-[15px] font-semibold transition-colors hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
-                    <span>Buy Now (UPI / Razorpay)</span>
-                  </button>
-                </div>
-
-                <p class="text-[12px] text-center text-slate-body">
-                  Instant PDF delivery via WhatsApp / Email after UPI confirmation.
-                </p>
+          <!-- Error Fallback State -->
+          <div id="featured-courses-error" class="hidden rounded-2xl border border-red-200 bg-red-50/80 px-6 py-10 text-center" role="alert">
+            <div class="max-w-md mx-auto flex flex-col items-center gap-2.5">
+              <h3 class="text-[17px] font-bold text-brand-navy">Unable to load featured courses right now</h3>
+              <p class="text-[14px] text-slate-body">
+                Please retry loading or browse the complete course catalogue directly.
+              </p>
+              <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" id="retry-courses-btn" class="inline-flex items-center justify-center h-10 px-4 rounded-lg border border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue">
+                  Retry
+                </button>
+                <a href="/courses" class="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
+                  Open Course Catalogue
+                </a>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </section>
 
-    <!-- E. WHY CHOOSE GAIN (5 KEY DIFFERENTIATORS GRID) -->
+    <!-- 6. WHY CHOOSE GAIN SECTION (Approved Educational Benefits) -->
     <section id="why-gain" class="w-full bg-ice-blue">
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
         <div class="max-w-2xl mb-10 flex flex-col gap-2">
@@ -434,13 +458,12 @@
             Built for conceptual clarity and exam confidence.
           </h2>
           <p class="text-[15.5px] leading-[1.6] text-slate-body">
-            Every live online batch follows a disciplined, student-friendly methodology designed for top scores.
+            Every course on GAIN is structured to help commerce students master fundamentals, solve problems step by step, and revise effectively.
           </p>
         </div>
 
         <!-- Balanced 6-column grid (3 cards top row + 2 wider cards bottom row) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 items-stretch">
-          <!-- 1. Class from the Base -->
           <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -451,12 +474,11 @@
             <div>
               <h3 class="text-[17px] font-bold text-brand-navy">Class from the Base</h3>
               <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
-                Strong foundation in basic accounting concepts, golden rules, and journal entries before tackling advanced topics.
+                Strong foundation in basic accounting concepts, principles, and journal entries before moving to advanced topics.
               </p>
             </div>
           </article>
 
-          <!-- 2. Step-by-Step Problem Solving -->
           <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -467,27 +489,27 @@
             <div>
               <h3 class="text-[17px] font-bold text-brand-navy">Step-by-Step Problem Solving</h3>
               <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
-                Intensive exam-oriented numerical practice solved live line-by-line so no student gets left behind.
+                Exam-oriented numerical walkthroughs explained line by line in recorded modules for clear understanding.
               </p>
             </div>
           </article>
 
-          <!-- 3. Daily Study Plans & WhatsApp Support -->
           <article class="lg:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <path d="M2 20h20"/>
+                <path d="m10.5 8 4 2.5-4 2.5V8Z" fill="currentColor" stroke="none"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Daily Study Plans &amp; WhatsApp Support</h3>
+              <h3 class="text-[17px] font-bold text-brand-navy">Recorded Lessons &amp; Study Materials</h3>
               <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
-                Structured daily schedules, regular follow-ups, and direct faculty doubt-clearing WhatsApp groups.
+                Structured video lectures and private PDF study documents delivered securely inside your student portal.
               </p>
             </div>
           </article>
 
-          <!-- 4. Previous Year Question Discussions -->
           <article class="lg:col-span-3 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -498,22 +520,21 @@
             <div>
               <h3 class="text-[17px] font-bold text-brand-navy">Previous Year Question Discussions</h3>
               <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
-                Targeted university &amp; board exam pattern analysis, repeated question drills, and high-scoring presentation techniques.
+                University and board exam pattern guidance, repeated question analysis, and structured revision resources.
               </p>
             </div>
           </article>
 
-          <!-- 5. Free Trial Class Available -->
           <article class="lg:col-span-3 md:col-span-2 flex items-start gap-4 rounded-xl border border-muted-border bg-white p-6 shadow-card">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-badge/25 text-brand-navy" aria-hidden="true">
-              <svg class="w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="5 3 19 12 5 21 5 3"/>
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ice-blue text-brand-blue" aria-hidden="true">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>
             </div>
             <div>
-              <h3 class="text-[17px] font-bold text-brand-navy">Free Trial Class Available</h3>
+              <h3 class="text-[17px] font-bold text-brand-navy">Academic Clarity &amp; Student Support</h3>
               <p class="text-[14px] leading-[1.55] text-slate-body mt-1">
-                Attend a live demo session with Sreedevi Siddarth first and experience our teaching clarity before enrolling.
+                Clear module-by-module progression across +1, +2, B.Com and BBA syllabi with support channels for enquiries.
               </p>
             </div>
           </article>
@@ -521,100 +542,84 @@
       </div>
     </section>
 
-    <!-- F. EDUCATOR SPOTLIGHT, DEMO LECTURE & FREE TRIAL LEAD FORM -->
-    <section id="about-educator" class="w-full bg-white scroll-mt-20">
-      <div id="free-demo" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20 scroll-mt-20">
+    <!-- 7. FREE SAMPLE LESSON & 8. EDUCATOR INTRODUCTION -->
+    <section id="sample-lesson" class="w-full bg-white scroll-mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          <!-- Left: Educator Profile & 16:9 Demo Video Placeholder -->
-          <div class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Left: Functioning Public Sample Lesson (YouTube Embed) -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
             <div>
-              <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">ABOUT YOUR EDUCATOR &amp; FREE DEMO</span>
+              <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">FREE SAMPLE LESSON</span>
               <h2 class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy mt-1.5">
-                Learn Directly from Sreedevi Siddarth (CA Inter)
+                Preview a Public Sample Lesson
               </h2>
-              <p class="text-[15.5px] leading-[1.65] text-slate-body mt-3">
-                Known for her student-friendly, approachable teaching style, <strong class="text-brand-navy font-semibold">Sreedevi Siddarth</strong> breaks down complex Accounting, Corporate Law, and Income Tax concepts from the absolute basics &mdash; helping both hesitant learners and top-rank aspirants build lasting clarity.
+              <p class="text-[15.5px] leading-[1.6] text-slate-body mt-2">
+                Watch a free public sample lecture to experience our step-by-step teaching approach before enrolling in a full course.
               </p>
             </div>
 
-            <!-- 16:9 Demo Lecture Video Placeholder -->
+            <!-- Public YouTube Embed Container (Never exposes paid lessons) -->
             <div class="rounded-2xl border border-muted-border bg-brand-navy overflow-hidden shadow-card">
-              <div class="relative aspect-video w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue">
-                <!-- Replace this inner div with YouTube iframe embed when demo URL is finalized -->
-                <button type="button" id="demo-play-btn" class="group flex flex-col items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-xl p-4" aria-label="Watch Corporate Accounting and Income Tax Demo Class">
-                  <span class="w-16 h-16 rounded-full bg-white text-brand-blue flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110">
-                    <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="block text-[11px] font-bold uppercase tracking-[0.12em] text-gold-badge">Sample Demo Lecture (16:9 Embed Slot)</span>
-                    <span class="block text-[17px] sm:text-[19px] font-bold text-white mt-0.5">Corporate Accounting &amp; Income Tax &mdash; Class from the Base</span>
-                  </div>
-                </button>
+              <div id="sample-video-wrapper" class="relative aspect-video w-full bg-brand-navy">
+                <!-- Populated by JS from APPROVED_SAMPLE_LESSON config -->
               </div>
-              <div class="bg-brand-navy/95 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-footer-muted border-t border-white/10">
-                <span>Faculty: <strong class="text-white">Sreedevi Siddarth (CA Inter)</strong></span>
-                <span class="text-sky-blue font-semibold">100% Online Live Class Preview</span>
+              <div class="bg-brand-navy px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/10">
+                <div>
+                  <h3 id="sample-lesson-title" class="text-[15.5px] font-bold text-white"></h3>
+                  <p id="sample-lesson-meta" class="text-[13px] text-footer-muted mt-0.5"></p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-sky-blue text-[12px] font-semibold w-fit shrink-0">
+                  Public Preview
+                </span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Book a Free Trial Class Form (Direct WhatsApp Submission) -->
-          <div id="free-trial-form" class="lg:col-span-5 scroll-mt-24">
-            <div class="rounded-2xl border border-muted-border bg-slate-surface p-6 sm:p-8 shadow-card">
-              <div class="mb-5">
-                <span class="inline-block px-2.5 py-0.5 rounded bg-ice-blue text-brand-blue text-[11px] font-bold uppercase tracking-wider mb-2">Free Trial Class</span>
-                <h3 class="font-display text-[22px] sm:text-[24px] font-bold text-brand-navy leading-tight">
-                  Book Your Free Trial Class
-                </h3>
-                <p class="text-[14px] text-slate-body mt-1">
-                  Fill in your details below &mdash; your request opens directly on our official WhatsApp (<span class="font-semibold text-brand-navy">+91 7306372226</span>).
-                </p>
+          <!-- Right: 8. Educator Introduction (Sreedevi Siddarth) -->
+          <div id="about-educator" class="lg:col-span-5 scroll-mt-10">
+            <div class="rounded-2xl border border-muted-border bg-slate-surface p-6 sm:p-8 shadow-card flex flex-col gap-5">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-navy to-brand-blue text-white flex items-center justify-center font-display text-xl font-bold shrink-0 shadow-sm">
+                  SS
+                </div>
+                <div>
+                  <span class="text-[11.5px] font-bold uppercase tracking-[0.1em] text-brand-blue">Lead Educator</span>
+                  <h3 class="font-display text-[22px] font-bold text-brand-navy leading-tight">Sreedevi Siddarth</h3>
+                  <p class="text-[13.5px] font-semibold text-slate-body">Commerce Faculty &mdash; CA Inter</p>
+                </div>
               </div>
 
-              <form id="trial-booking-form" class="flex flex-col gap-4" novalidate>
-                <div>
-                  <label for="student-name" class="block text-[13.5px] font-semibold text-brand-navy mb-1.5">Student Name <span class="text-urgency-red">*</span></label>
-                  <input type="text" id="student-name" name="studentName" required placeholder="e.g. Anjali Nair" class="w-full h-11 rounded-lg border border-muted-border bg-white px-3.5 text-[14.5px] text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:ring-brand-blue">
-                </div>
+              <p class="text-[15px] leading-[1.65] text-slate-body">
+                Known for her clear, student-friendly approach, <strong class="text-brand-navy font-semibold">Sreedevi Siddarth</strong> teaches Commerce from the absolute basics &mdash; guiding Higher Secondary (+1, +2) and Undergraduate (B.Com, BBA) students through Accounting, Corporate Law, and Income Tax with clarity and structured exam preparation.
+              </p>
 
-                <div>
-                  <label for="student-whatsapp" class="block text-[13.5px] font-semibold text-brand-navy mb-1.5">WhatsApp Number <span class="text-urgency-red">*</span></label>
-                  <input type="tel" id="student-whatsapp" name="whatsappNumber" required placeholder="e.g. 9876543210" class="w-full h-11 rounded-lg border border-muted-border bg-white px-3.5 text-[14.5px] text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:ring-brand-blue">
-                </div>
+              <ul class="flex flex-col gap-2 text-[14px] text-slate-body border-t border-divider-slate pt-4">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+                  <span>Focus on foundational clarity (&ldquo;Class from the Base&rdquo;)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+                  <span>Kerala State, CBSE (+1/+2) &amp; Kerala, Calicut, MG University syllabi</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-blue shrink-0"></span>
+                  <span>Structured recorded lessons and curated study documents</span>
+                </li>
+              </ul>
 
-                <div>
-                  <label for="student-level" class="block text-[13.5px] font-semibold text-brand-navy mb-1.5">Class / University &amp; Semester <span class="text-urgency-red">*</span></label>
-                  <select id="student-level" name="academicLevel" required class="w-full h-11 rounded-lg border border-muted-border bg-white px-3.5 text-[14.5px] text-brand-navy focus:border-brand-blue focus:ring-brand-blue">
-                    <option value="">Select your class or university</option>
-                    <option value="B.Com Kerala University (FYUGP) - Sem 1">B.Com Kerala University (FYUGP) &ndash; Sem 1</option>
-                    <option value="B.Com Kerala University (FYUGP) - Sem 2">B.Com Kerala University (FYUGP) &ndash; Sem 2</option>
-                    <option value="B.Com Kerala University (FYUGP) - Sem 3">B.Com Kerala University (FYUGP) &ndash; Sem 3</option>
-                    <option value="B.Com Kerala University (FYUGP) - Sem 4">B.Com Kerala University (FYUGP) &ndash; Sem 4</option>
-                    <option value="B.Com Kerala University (FYUGP) - Sem 5">B.Com Kerala University (FYUGP) &ndash; Sem 5</option>
-                    <option value="B.Com / BBA - Calicut University">B.Com / BBA &ndash; Calicut University</option>
-                    <option value="B.Com / BBA - MG University">B.Com / BBA &ndash; MG University</option>
-                    <option value="+1 Commerce (Kerala State / CBSE)">+1 Commerce (Kerala State / CBSE)</option>
-                    <option value="+2 Commerce (Kerala State / CBSE)">+2 Commerce (Kerala State / CBSE)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="student-subject" class="block text-[13.5px] font-semibold text-brand-navy mb-1.5">Subject Needed <span class="text-urgency-red">*</span></label>
-                  <input type="text" id="student-subject" name="subject" required placeholder="e.g. Financial Accounting / Income Tax / Accountancy" class="w-full h-11 rounded-lg border border-muted-border bg-white px-3.5 text-[14.5px] text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:ring-brand-blue">
-                </div>
-
-                <p id="form-error-msg" class="hidden text-[13px] font-medium text-urgency-red"></p>
-
-                <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-wa-green text-white text-[15px] font-semibold shadow-sm transition-colors hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
-                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="/courses" class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-brand-blue text-white text-[14px] font-semibold transition-colors hover:bg-brand-blue-hover">
+                  <span>Explore Her Courses</span>
+                  <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
                   </svg>
-                  <span>Request Free Trial on WhatsApp</span>
-                </button>
-              </form>
+                </a>
+                <a href="/about" class="inline-flex items-center justify-center h-11 px-5 rounded-xl border border-brand-navy bg-white text-brand-navy text-[14px] font-semibold transition-colors hover:bg-ice-blue">
+                  About GAIN
+                </a>
+              </div>
             </div>
           </div>
 
@@ -622,99 +627,70 @@
       </div>
     </section>
 
-    <!-- G. STUDENT FEEDBACK & ACADEMIC PRIDE BANNER -->
-    <section id="reviews" class="w-full bg-slate-surface scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-16 lg:py-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
-          <div class="max-w-2xl flex flex-col gap-1.5">
-            <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">STUDENT VOICES</span>
-            <h2 class="font-display text-[28px] sm:text-[34px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
-              Student Feedback &amp; Learning Experience
+    <!-- 9. STUDENT TESTIMONIALS (Conditional — Render ONLY when genuine client-approved feedback is available) -->
+    <section id="student-voices" data-conditional="approved-testimonials" class="hidden w-full bg-white pb-12 sm:pb-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="rounded-2xl bg-ice-blue px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-11">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+            <div class="lg:col-span-5 lg:border-r lg:border-[#D2E2F1] lg:pr-8 flex flex-col gap-2">
+              <span class="text-[12px] font-bold tracking-[0.1em] uppercase text-brand-blue">STUDENT VOICES</span>
+              <h2 class="font-display text-[26px] sm:text-[30px] font-bold leading-[1.2] tracking-[-0.015em] text-brand-navy">
+                Learning with GAIN
+              </h2>
+              <p class="text-[14.5px] leading-[1.6] text-slate-body">
+                Verified feedback from commerce students learning on the GAIN platform.
+              </p>
+            </div>
+            <div id="approved-testimonial-slot" class="lg:col-span-7 flex items-start gap-4 sm:gap-5 lg:pl-2">
+              <!-- Populated only when approved testimonial records exist -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL EXPLORE COURSES CTA -->
+    <section class="w-full bg-white py-12 sm:py-14 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue px-6 py-9 sm:px-10 sm:py-11 lg:px-12 lg:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <svg class="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 190 C320 95 660 235 1200 70 L1200 260 L0 260 Z" fill="#FFFFFF"/>
+            <path d="M0 230 C440 150 820 250 1200 135 L1200 260 L0 260 Z" fill="#38BDF8"/>
+          </svg>
+
+          <div class="relative flex flex-col gap-1.5">
+            <h2 class="font-display text-[26px] sm:text-[32px] font-bold leading-[1.2] tracking-[-0.015em] text-white">
+              Ready to find your course?
             </h2>
-            <p class="text-[15px] text-slate-body">
-              What learners appreciate most about studying online with Sreedevi Siddarth at GAIN.
+            <p class="text-[15.5px] leading-[1.55] text-[#DCEBFF]">
+              Explore structured commerce courses, enrol online, and start learning at GAIN.
             </p>
           </div>
-          <span class="text-[12px] font-medium text-slate-body bg-white border border-muted-border px-3 py-1.5 rounded-full w-fit">
-            Verified Student Reviews Slot
-          </span>
-        </div>
 
-        <!-- Chat-Bubble Style Review Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <article class="rounded-2xl border border-muted-border bg-white p-6 shadow-card flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-3">
-              <div class="inline-flex items-center gap-1.5 text-amber-accent" aria-hidden="true">
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ice-blue text-brand-blue">Concept Clarity</span>
-              </div>
-              <p class="text-[15px] italic leading-[1.6] text-brand-navy">
-                &ldquo;Starting accounting right from the base made journal entries and adjustments super easy to understand before university exams.&rdquo;
-              </p>
-            </div>
-            <div class="pt-3 border-t border-divider-slate flex items-center justify-between text-[13px]">
-              <span class="font-bold text-brand-navy">B.Com Student</span>
-              <span class="text-slate-body">Kerala University (FYUGP)</span>
-            </div>
-          </article>
-
-          <article class="rounded-2xl border border-muted-border bg-white p-6 shadow-card flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-3">
-              <div class="inline-flex items-center gap-1.5" aria-hidden="true">
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ice-blue text-brand-blue">Exam Confidence</span>
-              </div>
-              <p class="text-[15px] italic leading-[1.6] text-brand-navy">
-                &ldquo;Step-by-step problem solving and previous year question discussions helped me attempt Corporate Accounting with full confidence.&rdquo;
-              </p>
-            </div>
-            <div class="pt-3 border-t border-divider-slate flex items-center justify-between text-[13px]">
-              <span class="font-bold text-brand-navy">B.Com Semester 3</span>
-              <span class="text-slate-body">Revision Batch Learner</span>
-            </div>
-          </article>
-
-          <article class="rounded-2xl border border-muted-border bg-white p-6 shadow-card flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-3">
-              <div class="inline-flex items-center gap-1.5" aria-hidden="true">
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ice-blue text-brand-blue">Daily Support</span>
-              </div>
-              <p class="text-[15px] italic leading-[1.6] text-brand-navy">
-                &ldquo;Having daily study plans and quick WhatsApp doubt-clearing directly from Ma&rsquo;am kept me consistent throughout +2.&rdquo;
-              </p>
-            </div>
-            <div class="pt-3 border-t border-divider-slate flex items-center justify-between text-[13px]">
-              <span class="font-bold text-brand-navy">+2 Commerce Student</span>
-              <span class="text-slate-body">Kerala State Syllabus</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Academic Pride Banner -->
-        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-navy via-brand-navy-mid to-brand-blue px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-white">
-          <div class="max-w-2xl flex flex-col gap-1.5">
-            <span class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-gold-badge">Board &amp; University Exam Guidance</span>
-            <h3 class="font-display text-[24px] sm:text-[28px] font-bold leading-snug">
-              Dedicated Mentorship for +1, +2 Board Exams &amp; Kerala, Calicut &amp; MG University Success
-            </h3>
-            <p class="text-[14.5px] text-white/85">
-              Join our next live online batch or grab our ₹149/- exam-oriented PDF question banks today.
-            </p>
+          <div class="relative flex flex-wrap items-center gap-3 shrink-0">
+            <a href="/courses" class="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-brand-navy text-[15px] font-semibold shadow-sm transition-all hover:bg-ice-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <span>Explore Courses</span>
+              <svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"/>
+              </svg>
+            </a>
+            <a href="/register" class="inline-flex items-center justify-center h-12 px-6 rounded-xl border border-white/40 bg-white/10 text-white text-[15px] font-semibold transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Sign Up
+            </a>
           </div>
-          <a href="https://wa.me/917306372226?text=Hi%20GAIN%20TCI%2C%20I%20would%20like%20to%20join%20the%20upcoming%20online%20commerce%20batch." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-gold-badge text-brand-navy text-[15px] font-bold shrink-0 shadow-sm transition-transform hover:-translate-y-0.5">
-            <span>Join Soon on WhatsApp</span>
-          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- H. FOOTER -->
+  <!-- 11. STANDARD PUBLIC WEBSITE FOOTER -->
   <footer class="w-full bg-brand-navy text-footer-muted">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.85fr_1fr_1fr_1.45fr] gap-8 pb-10 border-b border-white/15">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.85fr_1fr_0.9fr_1.1fr_1.5fr] gap-8 pb-10 border-b border-white/15">
         <!-- Brand Column -->
         <div class="sm:col-span-2 lg:col-span-1 lg:border-r lg:border-white/15 lg:pr-8 flex flex-col gap-4">
-          <a href="#top" class="inline-flex items-center gap-2.5 w-fit rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="GAIN – The Commerce Institute">
+          <a href="/" class="inline-flex items-center gap-2.5 w-fit rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="GAIN – The Commerce Institute">
             <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
               <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#38BDF8"/>
               <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#9DCAFF"/>
@@ -730,43 +706,49 @@
             </div>
           </a>
           <p class="text-[13.5px] leading-[1.6] text-footer-muted/90 max-w-xs">
-            100% Online Live Commerce Tuition for +1, +2, B.Com &amp; BBA across Kerala, Calicut &amp; MG Universities. <em>&ldquo;Future Beyond Books.&rdquo;</em>
+            A structured commerce e-learning platform offering recorded video lessons and curated study materials. <em>&ldquo;Future Beyond Books.&rdquo;</em>
           </p>
         </div>
 
-        <!-- Quick Course Links -->
+        <!-- Quick Links -->
         <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Courses &amp; Study</h3>
+          <h3 class="text-[14px] font-semibold text-white">Quick Links</h3>
           <ul class="flex flex-col gap-2 text-[13.5px]">
-            <li><a href="#courses" class="hover:text-white transition-colors">Kerala University (FYUGP)</a></li>
-            <li><a href="#courses" class="hover:text-white transition-colors">Calicut &amp; MG University</a></li>
-            <li><a href="#courses" class="hover:text-white transition-colors">+1 &amp; +2 Commerce</a></li>
-            <li><a href="#pdf-bank" class="hover:text-white transition-colors">PDF Question Banks (₹149/-)</a></li>
-            <li><a href="#free-trial-form" class="hover:text-white transition-colors">Book Free Trial Class</a></li>
+            <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="/courses" class="hover:text-white transition-colors">Courses</a></li>
+            <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Institute & Policies -->
+        <!-- Account -->
         <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Institute</h3>
+          <h3 class="text-[14px] font-semibold text-white">Account</h3>
           <ul class="flex flex-col gap-2 text-[13.5px]">
-            <li><a href="#about-educator" class="hover:text-white transition-colors">About Sreedevi Siddarth</a></li>
-            <li><a href="#why-gain" class="hover:text-white transition-colors">Why Choose GAIN</a></li>
-            <li><a href="#reviews" class="hover:text-white transition-colors">Student Reviews</a></li>
+            <li><a href="/login" class="hover:text-white transition-colors">Login</a></li>
+            <li><a href="/register" class="hover:text-white transition-colors">Sign Up</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-[14px] font-semibold text-white">Legal</h3>
+          <ul class="flex flex-col gap-2 text-[13.5px]">
             <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-white transition-colors">Terms &amp; Refund Policy</a></li>
+            <li><a href="/terms" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy" class="hover:text-white transition-colors">Refund Policy</a></li>
           </ul>
         </div>
 
-        <!-- Contact & Socials -->
+        <!-- Support & General Enquiries (WhatsApp retained strictly for support/enquiries) -->
         <div class="flex flex-col gap-3">
-          <h3 class="text-[14px] font-semibold text-white">Contact &amp; Socials</h3>
+          <h3 class="text-[14px] font-semibold text-white">Support &amp; Enquiries</h3>
           <ul class="flex flex-col gap-2.5 text-[13.5px]">
             <li class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-sky-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
               </svg>
-              <a href="tel:+917306372226" class="hover:text-white transition-colors">+91 7306372226 (WhatsApp)</a>
+              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+91 7306372226 (WhatsApp)</a>
             </li>
             <li class="flex items-center gap-2.5">
               <svg class="w-4 h-4 shrink-0 text-sky-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -781,12 +763,12 @@
               </svg>
               <a href="mailto:gainthecommerceinstitute@gmail.com" class="break-all hover:text-white transition-colors">gainthecommerceinstitute@gmail.com</a>
             </li>
-            <li class="flex items-center gap-3 pt-1">
-              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-white text-[12.5px] font-medium hover:bg-white/20 transition-colors">
-                <span>Instagram: @gain.tci</span>
+            <li class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 text-white text-[12px] font-medium hover:bg-white/20 transition-colors">
+                Instagram: @gain.tci
               </a>
-              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-white text-[12.5px] font-medium hover:bg-white/20 transition-colors">
-                <span>FB: gaintci_2025</span>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 text-white text-[12px] font-medium hover:bg-white/20 transition-colors">
+                FB: gaintci_2025
               </a>
             </li>
           </ul>
@@ -795,181 +777,89 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12.5px] text-footer-muted/85">
         <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
-        <p>100% Online Live Commerce Tuition</p>
+        <p>Commerce E-Learning Platform</p>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP WIDGET -->
-  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20TCI%2C%20I%20would%20like%20to%20enquire%20about%20courses." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with GAIN TCI" class="wa-pulse fixed bottom-[84px] md:bottom-6 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(22,163,74,0.4)] flex items-center justify-center transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
+  <!-- FLOATING WHATSAPP SUPPORT WIDGET (Strictly for General Enquiries & Student Support) -->
+  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries & Student Support" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-wa-green text-white shadow-[0_8px_24px_rgba(22,163,74,0.35)] flex items-center justify-center transition-transform hover:scale-105 hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">
     <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
     </svg>
   </a>
 
-  <!-- MOBILE STICKY BOTTOM CTA BAR (Optimized for Instagram In-App Mobile Browser) -->
-  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-divider-slate px-3 py-2.5 shadow-[0_-4px_16px_rgba(11,37,69,0.08)]">
-    <div class="grid grid-cols-2 gap-2.5">
-      <a href="#free-trial-form" class="inline-flex items-center justify-center h-11 rounded-lg bg-brand-blue text-white text-[13.5px] font-semibold">
-        Book Free Trial
-      </a>
-      <a href="https://wa.me/917306372226?text=Hi%20GAIN%20TCI%2C%20I%20want%20to%20enquire%20about%20online%20classes." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 h-11 rounded-lg bg-wa-green text-white text-[13.5px] font-semibold">
-        <span>WhatsApp Us</span>
-      </a>
-    </div>
-  </div>
-
   <script>
     (function () {
-      var WHATSAPP_NUMBER = '917306372226';
-
-      function buildWhatsAppUrl(message) {
-        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
-      }
-
-      // 1. Mobile Navigation Drawer
+      // 1. Mobile Navigation Toggle
       var toggle = document.getElementById('mobile-menu-toggle');
       var drawer = document.getElementById('mobile-nav-drawer');
       var openIcon = document.getElementById('icon-menu-open');
       var closeIcon = document.getElementById('icon-menu-close');
 
-      function setDrawerOpen(open) {
-        if (!drawer || !toggle) return;
-        drawer.classList.toggle('hidden', !open);
-        toggle.setAttribute('aria-expanded', String(open));
-        if (openIcon && closeIcon) {
-          openIcon.classList.toggle('hidden', open);
-          closeIcon.classList.toggle('hidden', !open);
-        }
-      }
-
       if (toggle && drawer) {
         toggle.addEventListener('click', function () {
-          setDrawerOpen(drawer.classList.contains('hidden'));
-        });
-        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
-          link.addEventListener('click', function () { setDrawerOpen(false); });
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          if (openIcon && closeIcon) {
+            openIcon.classList.toggle('hidden', !isOpen);
+            closeIcon.classList.toggle('hidden', isOpen);
+          }
         });
       }
 
-      // 2. Interactive Course Catalog Data & Filtering
-      var COURSES = [
+      // 2. Featured Courses Data Loader (Supabase / Next.js Adapter Pattern)
+      // In Next.js + Supabase, replace fetchFeaturedCourses() with a public server/client query:
+      // supabase.from('courses').select('id, slug, title, short_description, thumbnail_url, price, is_published, is_featured, display_order')
+      //   .eq('is_published', true).eq('is_featured', true).order('display_order', { ascending: true })
+      var FEATURED_COURSE_PREVIEW_RECORDS = [
         {
-          id: 'ku-sem1',
-          title: 'B.Com Semester 1 — Accounting Principles & Standards',
-          university: 'Kerala University (FYUGP)',
-          semester: 'Semester 1',
-          format: 'Regular Tuition',
-          categories: ['ku-fyugp'],
-          badge: null,
-          malayalamHook: null,
-          highlights: [
-            'Complete FYUGP syllabus coverage',
-            'Class from the base & journal entries',
-            'Previous year questions & doubt clearing',
-            'WhatsApp study support group'
-          ]
+          id: 'course-1',
+          slug: 'financial-accounting-fundamentals',
+          title: 'Financial Accounting Fundamentals',
+          short_description: 'Build strong fundamentals in double-entry bookkeeping, trial balances, and final accounts with recorded lessons and notes.',
+          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrC_xqaS0nHyBn9pHUpwFfP0Cmy-9I8i4Dl69AnHwHF6EKnnOAzCrGLew9h9d1kjlE-ZtwGMUOvpYEeVbSOG9UihIv1KbjBc2y9RPFBxc-Roxw_Tw3ummwVvoHk7Y8X1h4j2pQuhC38G1F--KTLqhIQVxO_PduZB0xKuPSwtHqLolBevGjZcl4Pd1IUbLj4zMfESPhCy-OxiAc6keoQpPOkddoofBsf9zEPakFCqjai6VXSMHGW0EkV2nO4',
+          thumbnail_alt: 'Commerce textbooks and calculator on a study desk',
+          price: '₹2,499',
+          is_published: true,
+          is_archived: false,
+          is_featured: true,
+          display_order: 1
         },
         {
-          id: 'ku-sem2',
-          title: 'B.Com Semester 2 — Financial Accounting',
-          university: 'Kerala University (FYUGP)',
-          semester: 'Semester 2',
-          format: 'Regular & Exam Revision',
-          categories: ['ku-fyugp', 'crash-revision'],
-          badge: { text: 'Revision Batch ₹500', style: 'gold' },
-          malayalamHook: null,
-          highlights: [
-            'Step-by-step problem solving',
-            'Complete syllabus & final accounts',
-            'Previous year question discussions',
-            'Direct WhatsApp faculty support'
-          ]
+          id: 'course-2',
+          slug: 'corporate-and-business-law',
+          title: 'Corporate & Business Law',
+          short_description: 'Structured, module-by-module recorded lectures covering company law, contracts, and statutory frameworks.',
+          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDtPVR4C9dIL8RI7NjwklQA3LEyRiuKWdJ1wvLLzFjlX7dnbw1DRh5DVsAf0b1o1ErkST3RyZfgo9bg_aARdlzNtlv_hupprPeE-SpyFjK36yJyF6-3d3qRmek47JbLQkESV0UTPOBsBQh5bSjb0sceWBSeRkec9Ukm0iyU9BfX5Yz1eA7c9hxFTmMHcOuhJb85GCkrmS-pBy78KxfnkHfHQrHl3wr0tuZilHsNtOhZhrGSOn9S0zeTm2R-N5Q',
+          thumbnail_alt: 'Open business law textbook on a sunlit desk',
+          price: '₹1,999',
+          is_published: true,
+          is_archived: false,
+          is_featured: true,
+          display_order: 2
         },
         {
-          id: 'ku-sem3',
-          title: 'B.Com Semester 3 — Corporate Accounting',
-          university: 'Kerala University (FYUGP)',
-          semester: 'Semester 3',
-          format: 'Regular & Hybrid Crash',
-          categories: ['ku-fyugp', 'crash-revision'],
-          badge: { text: 'Limited Seats', style: 'red' },
-          malayalamHook: null,
-          highlights: [
-            'Company accounts & valuation solved live',
-            'Daily study plans & revision drills',
-            'Previous year university questions',
-            'Dedicated WhatsApp doubt clearing'
-          ]
-        },
-        {
-          id: 'ku-sem4',
-          title: 'B.Com Semester 4 — Business Statistics & Company Admin',
-          university: 'Kerala University (FYUGP)',
-          semester: 'Semester 4',
-          format: 'Exam-Oriented Revision',
-          categories: ['ku-fyugp', 'crash-revision'],
-          badge: null,
-          malayalamHook: null,
-          highlights: [
-            'Formula clarity & step-by-step numericals',
-            'Company administration key concepts',
-            'Expected exam questions & PYQs',
-            'WhatsApp support until exam day'
-          ]
-        },
-        {
-          id: 'ku-sem5',
-          title: 'B.Com Semester 5 — Fundamentals of Income Tax',
-          university: 'Kerala University (FYUGP)',
-          semester: 'Semester 5',
-          format: 'Last-Minute Exam Class',
-          categories: ['ku-fyugp', 'crash-revision'],
-          badge: { text: 'Join Soon', style: 'red' },
-          malayalamHook: 'നിങ്ങൾക്ക് ടാക്സ് പഠിക്കാനോ?',
-          highlights: [
-            'Class from the base — all 5 heads covered',
-            'Practical computation & tax problem drills',
-            'Previous year question paper walkthroughs',
-            'WhatsApp faculty support'
-          ]
-        },
-        {
-          id: 'core-ug',
-          title: 'B.Com / BBA Core Subjects (Cost, Law, Auditing & FM)',
-          university: 'Kerala, Calicut & MG Universities',
-          semester: 'All Semesters',
-          format: 'Regular & Crash Batches',
-          categories: ['calicut-mg', 'ku-fyugp', 'crash-revision'],
-          badge: null,
-          malayalamHook: null,
-          highlights: [
-            'Cost Accounting & Financial Management',
-            'Corporate / Company Law & Auditing',
-            'University-aligned syllabus & PYQs',
-            'Daily study plan & WhatsApp support'
-          ]
-        },
-        {
-          id: 'plus-1-2',
-          title: 'Plus One & Plus Two (+1 / +2) Commerce Tuition',
-          university: 'Kerala State & CBSE',
-          semester: '+1 & +2 Commerce',
-          format: 'Regular Online Tuition',
-          categories: ['plus-one-two'],
-          badge: { text: 'Free Trial Available', style: 'blue' },
-          malayalamHook: 'Accounting ഇനി എളുപ്പം!',
-          highlights: [
-            'Accountancy (Introduction & Foundation)',
-            'Business Studies & Economics covered',
-            'Board exam focus & PYQ practice',
-            'Regular parent/student progress support'
-          ]
+          id: 'course-3',
+          slug: 'fundamentals-of-income-tax',
+          title: 'Fundamentals of Income Tax',
+          short_description: 'Step-by-step tax computation from the base, covering all five heads of income with exam-oriented practice materials.',
+          thumbnail_url: 'https://lh3.googleusercontent.com/aida/ALJJyrDiwP398xkyetqx80zoVWmFQPhcs-Ffm3AJGd6c3iKsE8Ndpsu6_BsW5tWFDGOJ0aBmGQpYOcIHDzXm-9FMl3VLKyd5cRcwaK6iTb3b8gBmaRamnCIO64G4V44m7Fp0QRBlr1rgvinYJVCkcjaBjtGiux548V0snImKIiXDKYuTPiGCIObfgPnghRUE05M3CFX_JZD0QsL-WBIybdNBVTzLHXO0qwf5T44yb3B79BVcuuf39H2XeEw4x30GTtqOPA',
+          thumbnail_alt: 'Laptop with study notes on a commerce desk',
+          price: '₹2,999',
+          is_published: true,
+          is_archived: false,
+          is_featured: true,
+          display_order: 3
         }
       ];
 
-      var gridEl = document.getElementById('course-catalog-grid');
-      var tabButtons = document.querySelectorAll('.course-tab');
+      var gridEl = document.getElementById('featured-courses-grid');
+      var loadingEl = document.getElementById('featured-courses-loading');
+      var emptyEl = document.getElementById('featured-courses-empty');
+      var errorEl = document.getElementById('featured-courses-error');
+      var retryBtn = document.getElementById('retry-courses-btn');
 
       function escapeHtml(str) {
         return String(str)
@@ -981,133 +871,141 @@
       }
 
       function renderCourseCard(course) {
-        var badgeHtml = '';
-        if (course.badge) {
-          var badgeCls = course.badge.style === 'gold'
-            ? 'bg-gold-badge text-brand-navy'
-            : course.badge.style === 'red'
-              ? 'bg-urgency-red text-white'
-              : 'bg-ice-blue text-brand-blue';
-          badgeHtml = '<span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wide ' + badgeCls + '">' + escapeHtml(course.badge.text) + '</span>';
-        }
-
-        var mlHtml = course.malayalamHook
-          ? '<p class="font-ml text-[13px] font-bold text-brand-blue bg-ice-blue/70 px-3 py-1.5 rounded-lg w-fit">' + escapeHtml(course.malayalamHook) + '</p>'
-          : '';
-
-        var highlightsHtml = course.highlights.map(function (item) {
-          return (
-            '<li class="flex items-start gap-2 text-[13.5px] text-slate-body">' +
-              '<svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>' +
-              '<span>' + escapeHtml(item) + '</span>' +
-            '</li>'
-          );
-        }).join('');
-
-        var waMessage = 'Hi GAIN TCI, I would like to enquire about "' + course.title + '" (' + course.university + '). Please share batch timings and fee details.';
+        var priceMarkup = course.price
+          ? '<span class="text-[16.5px] font-bold tabular-nums text-brand-navy">' + escapeHtml(course.price) + '</span>'
+          : '<span></span>';
 
         return (
-          '<article class="h-full flex flex-col rounded-2xl border border-muted-border bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/60 hover:shadow-card-hover">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
-              '<span class="text-[11.5px] font-bold uppercase tracking-wider text-brand-blue">' + escapeHtml(course.university) + '</span>' +
-              badgeHtml +
+          '<a href="/courses/' + encodeURIComponent(course.slug) + '" ' +
+          'class="group h-full flex flex-col rounded-2xl border border-muted-border bg-white p-4 sm:p-[18px] shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/60 hover:shadow-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">' +
+            '<div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-ice-blue mb-4">' +
+              '<img src="' + escapeHtml(course.thumbnail_url) + '" alt="' + escapeHtml(course.thumbnail_alt || course.title) + '" ' +
+              'class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" ' +
+              'onerror="this.style.display=\'none\'; var fb=this.nextElementSibling; fb.classList.remove(\'hidden\'); fb.classList.add(\'flex\');">' +
+              '<div class="hidden w-full h-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-ice-blue to-[#D6E8F8] text-brand-blue/75">' +
+                '<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>' +
+                '<span class="text-[11px] font-semibold uppercase tracking-wider">Course Preview</span>' +
+              '</div>' +
             '</div>' +
-            '<h3 class="font-display text-[19px] font-bold leading-snug text-brand-navy mb-2">' + escapeHtml(course.title) + '</h3>' +
-            '<div class="flex flex-wrap items-center gap-2 mb-3">' +
-              '<span class="px-2.5 py-0.5 rounded bg-slate-surface border border-divider-slate text-[12px] font-semibold text-brand-navy">' + escapeHtml(course.semester) + '</span>' +
-              '<span class="px-2.5 py-0.5 rounded bg-ice-blue text-[12px] font-semibold text-brand-blue">' + escapeHtml(course.format) + '</span>' +
+            '<h3 class="font-display text-[18px] font-bold leading-snug text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">' +
+              escapeHtml(course.title) +
+            '</h3>' +
+            '<p class="flex-1 text-[14px] leading-[1.55] text-slate-body mb-4">' +
+              escapeHtml(course.short_description) +
+            '</p>' +
+            '<div class="mt-auto flex items-center justify-between gap-3 border-t border-divider-slate pt-3.5">' +
+              priceMarkup +
+              '<span class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-blue">' +
+                '<span>View Course</span>' +
+                '<svg class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>' +
+              '</span>' +
             '</div>' +
-            mlHtml +
-            '<ul class="mt-3 mb-5 flex-1 flex flex-col gap-2">' + highlightsHtml + '</ul>' +
-            '<div class="mt-auto pt-4 border-t border-divider-slate">' +
-              '<a href="' + buildWhatsAppUrl(waMessage) + '" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-wa-green text-white text-[14px] font-semibold transition-colors hover:bg-wa-green-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wa-green">' +
-                '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>' +
-                '<span>Enquire on WhatsApp</span>' +
-              '</a>' +
-            '</div>' +
-          '</article>'
+          '</a>'
         );
       }
 
-      function renderCourses(filterKey) {
-        if (!gridEl) return;
-        var filtered = filterKey === 'all'
-          ? COURSES
-          : COURSES.filter(function (c) { return c.categories.indexOf(filterKey) !== -1; });
+      function setCoursesState(state, records) {
+        if (!gridEl || !loadingEl || !emptyEl || !errorEl) return;
 
-        if (filtered.length === 0) {
-          gridEl.innerHTML = '<div class="col-span-full rounded-2xl border border-muted-border bg-white p-8 text-center text-slate-body">No courses found in this category.</div>';
+        gridEl.classList.add('hidden');
+        gridEl.classList.remove('grid');
+        loadingEl.classList.add('hidden');
+        loadingEl.classList.remove('grid');
+        emptyEl.classList.add('hidden');
+        errorEl.classList.add('hidden');
+
+        if (state === 'loading') {
+          loadingEl.classList.remove('hidden');
+          loadingEl.classList.add('grid');
           return;
         }
-        gridEl.innerHTML = filtered.map(renderCourseCard).join('');
+        if (state === 'error') {
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        var visibleCourses = (records || [])
+          .filter(function (c) { return c.is_published && !c.is_archived && c.is_featured; })
+          .sort(function (a, b) { return (a.display_order || 0) - (b.display_order || 0); });
+
+        if (state === 'empty' || visibleCourses.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        gridEl.innerHTML = visibleCourses.map(renderCourseCard).join('');
+        gridEl.classList.remove('hidden');
+        gridEl.classList.add('grid');
       }
 
-      tabButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var selected = btn.getAttribute('data-filter');
-          tabButtons.forEach(function (b) {
-            var active = b === btn;
-            b.setAttribute('aria-selected', String(active));
-            b.className = active
-              ? 'course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-brand-navy text-white shadow-sm transition-colors'
-              : 'course-tab shrink-0 px-4 py-2.5 rounded-lg text-[13.5px] font-semibold bg-white text-brand-navy border border-muted-border hover:bg-ice-blue transition-colors';
-          });
-          renderCourses(selected);
-        });
-      });
+      window.setCoursesState = function (state) {
+        setCoursesState(state, FEATURED_COURSE_PREVIEW_RECORDS);
+      };
 
-      renderCourses('all');
-
-      // 3. Buy Now (UPI / Razorpay) Placeholder Action -> WhatsApp UPI request
-      var buyPdfBtn = document.getElementById('buy-pdf-btn');
-      if (buyPdfBtn) {
-        buyPdfBtn.addEventListener('click', function () {
-          var msg = 'Hi GAIN TCI, I want to buy the Exam-Oriented PDF Question Bank (₹149/-) via UPI/Razorpay. Please share the payment link or QR.';
-          window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
-        });
-      }
-
-      // 4. Demo Lecture Play Button -> Prompt / Scroll to Trial Form
-      var demoBtn = document.getElementById('demo-play-btn');
-      if (demoBtn) {
-        demoBtn.addEventListener('click', function () {
-          var formSection = document.getElementById('free-trial-form');
-          if (formSection) formSection.scrollIntoView({ behavior: 'smooth' });
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          setCoursesState('loading');
+          setTimeout(function () {
+            setCoursesState('ready', FEATURED_COURSE_PREVIEW_RECORDS);
+          }, 300);
         });
       }
 
-      // 5. Free Trial Class Form -> Direct WhatsApp Deep-Link Submission
-      var trialForm = document.getElementById('trial-booking-form');
-      var errorMsg = document.getElementById('form-error-msg');
+      setCoursesState('ready', FEATURED_COURSE_PREVIEW_RECORDS);
 
-      if (trialForm) {
-        trialForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var name = document.getElementById('student-name').value.trim();
-          var phone = document.getElementById('student-whatsapp').value.trim();
-          var level = document.getElementById('student-level').value.trim();
-          var subject = document.getElementById('student-subject').value.trim();
+      // 3. Public Sample Lesson Embed Config (YouTube — Public Video Only)
+      // Set youtubeId to the approved public YouTube video ID (e.g. 'abc123XYZ') to render the live iframe player.
+      var APPROVED_SAMPLE_LESSON = {
+        youtubeId: '',
+        title: 'Introduction to Accounting Principles & Standards — Class from the Base',
+        subject: 'Financial Accounting (B.Com / +1 Foundation)',
+        educator: 'Sreedevi Siddarth (CA Inter)'
+      };
 
-          if (!name || !phone || !level || !subject) {
-            if (errorMsg) {
-              errorMsg.textContent = 'Please complete all required fields to request your free trial class.';
-              errorMsg.classList.remove('hidden');
-            }
-            return;
-          }
+      var videoWrapper = document.getElementById('sample-video-wrapper');
+      var lessonTitleEl = document.getElementById('sample-lesson-title');
+      var lessonMetaEl = document.getElementById('sample-lesson-meta');
 
-          if (errorMsg) errorMsg.classList.add('hidden');
+      if (lessonTitleEl) lessonTitleEl.textContent = APPROVED_SAMPLE_LESSON.title;
+      if (lessonMetaEl) {
+        lessonMetaEl.textContent = APPROVED_SAMPLE_LESSON.subject + ' • Educator: ' + APPROVED_SAMPLE_LESSON.educator;
+      }
 
-          var formattedMsg =
-            'Hi GAIN TCI (Sreedevi Ma\'am),\n' +
-            'I would like to book a *Free Trial Class*:\n' +
-            '• Student Name: ' + name + '\n' +
-            '• WhatsApp Number: ' + phone + '\n' +
-            '• Class / University: ' + level + '\n' +
-            '• Subject Needed: ' + subject;
+      if (videoWrapper) {
+        if (APPROVED_SAMPLE_LESSON.youtubeId) {
+          videoWrapper.innerHTML =
+            '<iframe class="w-full h-full" ' +
+            'src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(APPROVED_SAMPLE_LESSON.youtubeId) + '?rel=0" ' +
+            'title="' + escapeHtml(APPROVED_SAMPLE_LESSON.title) + '" ' +
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+            'allowfullscreen loading="lazy"></iframe>';
+        } else {
+          videoWrapper.innerHTML =
+            '<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-blue">' +
+              '<div class="w-16 h-16 rounded-full bg-white text-brand-blue flex items-center justify-center shadow-lg mb-3" aria-hidden="true">' +
+                '<svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+              '</div>' +
+              '<span class="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-badge">Public YouTube Embed Ready</span>' +
+              '<p class="text-[16px] sm:text-[18px] font-bold text-white mt-1 max-w-md">' + escapeHtml(APPROVED_SAMPLE_LESSON.title) + '</p>' +
+              '<p class="text-[13px] text-footer-muted mt-1.5">Configure <code class="px-1.5 py-0.5 rounded bg-white/10 text-sky-blue">APPROVED_SAMPLE_LESSON.youtubeId</code> with the approved public YouTube video ID.</p>' +
+            '</div>';
+        }
+      }
 
-          window.open(buildWhatsAppUrl(formattedMsg), '_blank', 'noopener,noreferrer');
-        });
+      // 4. Conditional Testimonials (Render ONLY when approved client testimonials exist)
+      var APPROVED_TESTIMONIALS = []; // Populate with approved objects: { quote, author, course }
+      var voicesSection = document.getElementById('student-voices');
+      var testimonialSlot = document.getElementById('approved-testimonial-slot');
+
+      if (voicesSection && testimonialSlot && APPROVED_TESTIMONIALS.length > 0) {
+        var first = APPROVED_TESTIMONIALS[0];
+        testimonialSlot.innerHTML =
+          '<span class="font-serif text-[56px] sm:text-[68px] leading-[0.8] text-sky-blue select-none shrink-0 mt-1" aria-hidden="true">&ldquo;</span>' +
+          '<div>' +
+            '<blockquote class="text-[18px] sm:text-[20px] italic font-medium leading-[1.55] text-brand-navy">&ldquo;' + escapeHtml(first.quote) + '&rdquo;</blockquote>' +
+            (first.author ? '<p class="mt-3 text-[13.5px] font-semibold text-brand-blue">&mdash; ' + escapeHtml(first.author) + (first.course ? ' (' + escapeHtml(first.course) + ')' : '') + '</p>' : '') +
+          '</div>';
+        voicesSection.classList.remove('hidden');
       }
     })();
   </script>
