@@ -381,4 +381,43 @@
       '</div>';
     voicesSection.classList.remove('is-hidden');
   }
+
+  /* ------------------------------------------------------------------------
+     6. Get In Touch / Enquiry Form Validation & Submission Feedback
+     ------------------------------------------------------------------------ */
+  var enquiryForm = document.getElementById('enquiry-form');
+  var enquiryStatus = document.getElementById('enquiry-status');
+
+  if (enquiryForm && enquiryStatus) {
+    enquiryForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var nameInput = document.getElementById('enquiry-name');
+      var emailInput = document.getElementById('enquiry-email');
+      var messageInput = document.getElementById('enquiry-message');
+
+      var fullName = nameInput ? nameInput.value.trim() : '';
+      var email = emailInput ? emailInput.value.trim() : '';
+      var message = messageInput ? messageInput.value.trim() : '';
+
+      enquiryStatus.classList.remove('is-hidden', 'form-status--error', 'form-status--success');
+
+      if (!fullName || !email || !message) {
+        enquiryStatus.textContent = 'Please fill in your full name, email address, and message.';
+        enquiryStatus.classList.add('form-status--error');
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        enquiryStatus.textContent = 'Please enter a valid email address.';
+        enquiryStatus.classList.add('form-status--error');
+        return;
+      }
+
+      enquiryStatus.textContent =
+        'Thank you, ' + fullName + '! Your enquiry has been received. Our team will respond to ' + email + ' shortly.';
+      enquiryStatus.classList.add('form-status--success');
+      enquiryForm.reset();
+    });
+  }
 })();

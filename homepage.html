@@ -173,7 +173,10 @@
 
           <div class="reels-fade-footer">
             <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="btn-follow-gain">
-              Follow GAIN
+              <svg class="social-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+              </svg>
+              <span>Follow GAIN</span>
             </a>
           </div>
         </div>
@@ -188,20 +191,14 @@
             <span class="eyebrow">FEATURED COURSES</span>
             <h2 id="featured-courses-heading" class="section-heading">Explore featured courses</h2>
             <p class="section-subtitle">
-              Selected published courses from the GAIN catalogue. View details or browse all courses to enrol.
+              Selected published courses from the GAIN catalogue. View details or explore all courses to enrol.
             </p>
           </div>
-
-          <a href="/courses" class="link-arrow">
-            <span>Browse all courses</span>
-            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5"/>
-            </svg>
-          </a>
         </div>
 
         <!-- Dynamic Featured Courses Container (Ready / Loading / Empty / Error States) -->
-        <div id="featured-courses-region" aria-live="polite">
+        <div class="courses-showcase-wrap">
+          <div id="featured-courses-region" aria-live="polite">
           <div id="featured-courses-grid" class="courses-grid"></div>
 
           <!-- Loading Skeleton State -->
@@ -273,6 +270,11 @@
                 <a href="/courses" class="btn btn-primary btn-md">Open Course Catalogue</a>
               </div>
             </div>
+          </div>
+        </div>
+
+          <div class="courses-fade-footer">
+            <a href="/courses" class="btn-follow-gain">Explore Courses</a>
           </div>
         </div>
       </div>
@@ -493,6 +495,117 @@
       </div>
     </section>
 
+    <!-- 11. GET IN TOUCH / ENQUIRY SECTION -->
+    <section id="get-in-touch" class="contact-section" aria-labelledby="contact-heading">
+      <div class="container section-pad">
+        <div class="contact-grid">
+
+          <!-- Left: Contact Details -->
+          <div class="contact-info">
+            <span class="eyebrow">GET IN TOUCH</span>
+            <h2 id="contact-heading" class="section-heading contact-heading">
+              Have a question about GAIN?
+            </h2>
+            <p class="section-subtitle contact-sub">
+              Reach out for course guidance, platform support, or general enquiries.
+            </p>
+
+            <ul class="contact-cards">
+              <li class="contact-item">
+                <div class="contact-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-item-label">Email</span>
+                  <a href="mailto:support@gaintci.in" class="contact-item-value">support@gaintci.in</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-item-label">Phone</span>
+                  <a href="tel:+919876543210" class="contact-item-value">+91 98765 43210</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div class="contact-item-text">
+                  <span class="contact-item-label">Location</span>
+                  <span class="contact-item-value">Kerala, India</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: Enquiry Form Card -->
+          <div class="contact-form-card">
+            <form id="enquiry-form" class="enquiry-form" novalidate>
+              <div class="form-field">
+                <label for="enquiry-name" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="enquiry-name"
+                  name="fullName"
+                  placeholder="Your name"
+                  required
+                  class="form-input"
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="enquiry-email" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  id="enquiry-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                  class="form-input"
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="enquiry-message" class="form-label">Message</label>
+                <textarea
+                  id="enquiry-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell us which commerce subject or course you are interested in..."
+                  required
+                  class="form-textarea"
+                ></textarea>
+              </div>
+
+              <p id="enquiry-status" class="form-status is-hidden" aria-live="polite"></p>
+
+              <button type="submit" class="btn btn-primary btn-submit">
+                <span>Send Enquiry</span>
+                <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"/>
+                  <path d="M22 2 11 13"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- 11. STANDARD PUBLIC WEBSITE FOOTER -->
@@ -567,8 +680,18 @@
               <a href="mailto:gainthecommerceinstitute@gmail.com" class="footer-email focus-ring-white">gainthecommerceinstitute@gmail.com</a>
             </li>
             <li class="footer-socials">
-              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">Instagram: @gain.tci</a>
-              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">FB: gaintci_2025</a>
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <span>Instagram: @gain.tci</span>
+              </a>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z"/>
+                </svg>
+                <span>FB: gaintci_2025</span>
+              </a>
             </li>
           </ul>
         </div>
