@@ -131,16 +131,24 @@
     );
   }
 
+  function attachImageFallback(img, fallbackEl) {
+    if (!img || !fallbackEl) return;
+    function showFallback() {
+      img.classList.add('is-hidden');
+      fallbackEl.classList.remove('is-hidden');
+    }
+    if (img.complete && img.naturalWidth === 0) {
+      showFallback();
+      return;
+    }
+    img.addEventListener('error', showFallback);
+  }
+
   function attachThumbnailFallbacks() {
     if (!gridEl) return;
     var images = gridEl.querySelectorAll('.course-thumb');
     images.forEach(function (img) {
-      img.addEventListener('error', function () {
-        img.classList.add('is-hidden');
-        if (img.nextElementSibling) {
-          img.nextElementSibling.classList.remove('is-hidden');
-        }
-      });
+      attachImageFallback(img, img.nextElementSibling);
     });
   }
 
