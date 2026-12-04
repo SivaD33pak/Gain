@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GAIN – The Commerce Institute | Structured Commerce E-Learning Platform</title>
   <meta name="description" content="Structured commerce courses, expert-led recorded lessons and exam-oriented resources for +1, +2, B.Com &amp; BBA students — all accessible through one learning platform.">
+  <link rel="icon" type="image/png" href="LOGO/Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -24,21 +25,14 @@
     </div>
   </div>
 
-  <!-- 2. SHARED PUBLIC NAVIGATION (Normal, Non-Sticky Header) -->
+  <!-- 2. SHARED PUBLIC NAVIGATION (Pinned at top on scroll) -->
   <header class="site-header">
     <div class="container header-inner">
       <!-- Left: GAIN Brand Lockup -->
       <a href="/" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
-        <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#1E88E5"/>
-          <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#0B63A3"/>
-          <rect x="20" y="11" width="4.5" height="20" rx="1" fill="#38BDF8"/>
-          <rect x="26.5" y="5" width="4.5" height="26" rx="1" fill="#0B63A3"/>
-          <path d="M3.5 29C12.5 32 27 24 37.5 8" stroke="#0B2545" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M32.8 9.4L38.3 6.7L38.9 12.6" stroke="#0B2545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img src="LOGO/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
         <div class="brand-text">
-          <span class="brand-name">GAIN</span>
+          <img src="LOGO/GAIN.png" alt="GAIN" class="brand-wordmark">
           <span class="brand-sub">THE COMMERCE INSTITUTE</span>
           <span class="brand-tagline">Your Path to Commerce Excellence</span>
         </div>
@@ -52,16 +46,16 @@
         <a href="/contact" class="nav-link">Contact</a>
       </nav>
 
-      <!-- Right: Explore Courses + Auth Actions -->
+      <!-- Right: Cart Icon + Get Started -->
       <div class="desktop-actions">
-        <a href="/courses" class="btn btn-header btn-header-soft">
-          <span>Explore Courses</span>
-          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10h12M11 5l5 5-5 5"/>
+        <a href="/cart" class="btn-cart-icon" aria-label="View Cart" title="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
           </svg>
         </a>
-        <a href="/login" class="btn btn-header btn-header-outline">Login</a>
-        <a href="/register" class="btn btn-header btn-header-solid">Sign Up</a>
+        <a href="/register" class="btn btn-header btn-header-solid">Get Started</a>
       </div>
 
       <!-- Mobile / Tablet Menu Toggle -->
@@ -84,16 +78,15 @@
         <a href="/contact" class="mobile-nav-item">Contact</a>
 
         <div class="mobile-drawer-actions">
-          <a href="/courses" class="btn btn-md btn-header-soft">
-            <span>Explore Courses</span>
-            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5"/>
+          <a href="/cart" class="btn btn-md btn-header-soft" aria-label="View Cart">
+            <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
             </svg>
+            <span>Cart</span>
           </a>
-          <div class="mobile-auth-pair">
-            <a href="/login" class="btn btn-md btn-header-outline">Login</a>
-            <a href="/register" class="btn btn-md btn-header-solid">Sign Up</a>
-          </div>
+          <a href="/register" class="btn btn-md btn-header-solid mobile-get-started">Get Started</a>
         </div>
       </nav>
     </div>
@@ -159,69 +152,30 @@
       </div>
     </section>
 
-    <!-- 4. HOW GAIN WORKS (Discover → Enrol → Learn) -->
+    <!-- 4. INSTAGRAM REELS & LEARNING STORIES (Staggered 9:16 Video Showcase) -->
     <section id="how-it-works" class="how-section">
       <div class="container section-pad">
-        <div class="intro-split">
-          <div class="intro-left-wrap">
-            <div class="intro-left">
-              <span class="accent-bar" aria-hidden="true"></span>
-              <div>
-                <span class="eyebrow">HOW GAIN WORKS</span>
-                <h2 class="intro-title">
-                  From discovery to structured <span class="text-accent">learning.</span>
-                </h2>
-              </div>
-            </div>
-          </div>
-
-          <div class="intro-right">
-            <p class="intro-copy">
-              GAIN gives commerce students a clear, end-to-end learning platform &mdash; explore syllabus-aligned courses, enrol securely online, and access recorded lessons and study documents directly inside your student dashboard.
+        <div class="reels-header-row">
+          <div class="reels-title-block">
+            <span class="eyebrow">GAIN ON INSTAGRAM</span>
+            <h2 class="reels-heading">
+              <span class="text-accent">Stories</span> &amp; Reels from GAIN
+            </h2>
+            <p class="section-subtitle reels-sub">
+              Quick commerce lessons, concept breakdowns, and exam tips from <strong>@gain.tci</strong>. Watch how we simplify learning step by step.
             </p>
-            <a href="/courses" class="link-arrow">
-              <span>Browse the Course Catalogue</span>
-              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5"/>
-              </svg>
-            </a>
           </div>
         </div>
 
-        <!-- 3-Step Platform Journey Cards -->
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-card-top">
-              <span class="step-num step-num--navy">01</span>
-              <span class="step-label">Step 1</span>
-            </div>
-            <h3 class="step-title">Discover</h3>
-            <p class="step-copy">
-              Browse structured +1, +2, B.Com and BBA courses in the <a href="/courses" class="inline-link">Course Catalogue</a>, review module breakdowns, and watch a free public sample lesson.
-            </p>
-          </article>
+        <!-- Staggered 9:16 Instagram Reels Grid with Bottom Fade & Follow CTA -->
+        <div class="reels-showcase-wrap">
+          <div id="instagram-reels-grid" class="reels-grid" aria-label="GAIN Instagram Reels and video stories"></div>
 
-          <article class="step-card">
-            <div class="step-card-top">
-              <span class="step-num step-num--blue">02</span>
-              <span class="step-label">Step 2</span>
-            </div>
-            <h3 class="step-title">Enrol</h3>
-            <p class="step-copy">
-              Create your student account (<a href="/register" class="inline-link">Sign Up</a> or <a href="/login" class="inline-link">Login</a>), choose your course or subject, and complete verified checkout directly via Razorpay.
-            </p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-card-top">
-              <span class="step-num step-num--mid">03</span>
-              <span class="step-label">Step 3</span>
-            </div>
-            <h3 class="step-title">Learn</h3>
-            <p class="step-copy">
-              Unlock your enrolled courses inside the Student Dashboard &mdash; watch structured recorded video lessons and download study documents anytime.
-            </p>
-          </article>
+          <div class="reels-fade-footer">
+            <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="btn-follow-gain">
+              Follow GAIN
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -533,7 +487,7 @@
                 <path d="M4 10h12M11 5l5 5-5 5"/>
               </svg>
             </a>
-            <a href="/register" class="btn btn-banner-ghost focus-ring-white">Sign Up</a>
+            <a href="/register" class="btn btn-banner-ghost focus-ring-white">Get Started</a>
           </div>
         </div>
       </div>
@@ -548,16 +502,9 @@
         <!-- Brand Column -->
         <div class="footer-brand-col">
           <a href="/" class="brand-lockup brand-lockup--footer focus-ring-white" aria-label="GAIN – The Commerce Institute">
-            <svg width="42" height="36" viewBox="0 0 44 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="7" y="22" width="4.5" height="9" rx="1" fill="#38BDF8"/>
-              <rect x="13.5" y="17" width="4.5" height="14" rx="1" fill="#9DCAFF"/>
-              <rect x="20" y="11" width="4.5" height="20" rx="1" fill="#38BDF8"/>
-              <rect x="26.5" y="5" width="4.5" height="26" rx="1" fill="#FFFFFF"/>
-              <path d="M3.5 29C12.5 32 27 24 37.5 8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M32.8 9.4L38.3 6.7L38.9 12.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <img src="LOGO/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
             <div class="brand-text">
-              <span class="brand-name">GAIN</span>
+              <img src="LOGO/GAIN.png" alt="GAIN" class="brand-wordmark">
               <span class="brand-sub">THE COMMERCE INSTITUTE</span>
               <span class="brand-tagline">Your Path to Commerce Excellence</span>
             </div>
@@ -582,8 +529,7 @@
         <div class="footer-col">
           <h3 class="footer-col-title">Account</h3>
           <ul class="footer-links">
-            <li><a href="/login" class="focus-ring-white">Login</a></li>
-            <li><a href="/register" class="focus-ring-white">Sign Up</a></li>
+            <li><a href="/register" class="focus-ring-white">Get Started</a></li>
           </ul>
         </div>
 

@@ -249,7 +249,121 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Conditional Testimonials (Render ONLY when approved feedback exists)
+     4. Instagram Reels / Video Stories Grid (9:16 Staggered Cards)
+     ------------------------------------------------------------------------
+     Set either:
+       - embedUrl: 'https://www.instagram.com/reel/<REEL_ID>/embed/'
+       - videoUrl: 'assets/reels/reel-1.mp4' (with optional posterUrl)
+     Leave both empty to render the placeholder card cleanly until ready.
+     ------------------------------------------------------------------------ */
+  var INSTAGRAM_REELS = [
+    {
+      id: 'reel-1',
+      title: 'Accounting Basics',
+      subtitle: 'Golden rules & journal entries simplified in 60 seconds.',
+      tag: 'Reel 01 • +1 / B.Com',
+      overlayText: 'Accounting ഇനി എളുപ്പം!',
+      embedUrl: '',
+      videoUrl: '',
+      posterUrl: '',
+      offsetClass: 'reel-card--offset-1'
+    },
+    {
+      id: 'reel-2',
+      title: 'Financial Accounting',
+      subtitle: 'Step-by-step problem solving for university exams.',
+      tag: 'Reel 02 • FYUGP',
+      overlayText: 'Final Accounts Tips',
+      embedUrl: '',
+      videoUrl: '',
+      posterUrl: '',
+      offsetClass: 'reel-card--offset-2'
+    },
+    {
+      id: 'reel-3',
+      title: 'Income Tax Prep',
+      subtitle: 'How to approach all 5 heads of income from the base.',
+      tag: 'Reel 03 • Sem 5',
+      overlayText: 'നിങ്ങൾക്ക് ടാക്സ് പഠിക്കാനോ?',
+      embedUrl: '',
+      videoUrl: '',
+      posterUrl: '',
+      offsetClass: 'reel-card--offset-3'
+    },
+    {
+      id: 'reel-4',
+      title: 'Corporate Law',
+      subtitle: 'Key provisions & exam-oriented answer writing.',
+      tag: 'Reel 04 • B.Com / BBA',
+      overlayText: 'Quick Revision Reel',
+      embedUrl: '',
+      videoUrl: '',
+      posterUrl: '',
+      offsetClass: 'reel-card--offset-4'
+    },
+    {
+      id: 'reel-5',
+      title: 'Student Stories',
+      subtitle: 'How structured lessons help build lasting clarity.',
+      tag: 'Reel 05 • @gain.tci',
+      overlayText: 'GAIN Learning Experience',
+      embedUrl: '',
+      videoUrl: '',
+      posterUrl: '',
+      offsetClass: 'reel-card--offset-5'
+    }
+  ];
+
+  var reelsGridEl = document.getElementById('instagram-reels-grid');
+
+  function renderReelMedia(reel) {
+    if (reel.embedUrl) {
+      return (
+        '<iframe src="' + escapeHtml(reel.embedUrl) + '" ' +
+        'title="' + escapeHtml(reel.title) + '" ' +
+        'loading="lazy" allowtransparency="true" allowfullscreen></iframe>'
+      );
+    }
+
+    if (reel.videoUrl) {
+      var posterAttr = reel.posterUrl ? ' poster="' + escapeHtml(reel.posterUrl) + '"' : '';
+      return (
+        '<video controls playsinline preload="metadata"' + posterAttr + '>' +
+          '<source src="' + escapeHtml(reel.videoUrl) + '" type="video/mp4">' +
+        '</video>'
+      );
+    }
+
+    return (
+      '<div class="reel-placeholder">' +
+        '<span class="reel-top-badge">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>' +
+          '<span>' + escapeHtml(reel.tag) + '</span>' +
+        '</span>' +
+        '<button type="button" class="reel-play-btn" aria-label="Instagram Reel placeholder: ' + escapeHtml(reel.title) + '" title="Add embedUrl or videoUrl in script.js">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+        '</button>' +
+        '<span class="reel-overlay-caption">' + escapeHtml(reel.overlayText) + '</span>' +
+      '</div>'
+    );
+  }
+
+  if (reelsGridEl) {
+    reelsGridEl.innerHTML = INSTAGRAM_REELS.map(function (reel) {
+      return (
+        '<article class="reel-card ' + escapeHtml(reel.offsetClass || '') + '">' +
+          '<div class="reel-media-frame">' + renderReelMedia(reel) + '</div>' +
+          '<div class="reel-card-body">' +
+            '<h3 class="reel-card-title">' + escapeHtml(reel.title) + '</h3>' +
+            '<p class="reel-card-sub">' + escapeHtml(reel.subtitle) + '</p>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Conditional Testimonials (Render ONLY when approved feedback exists)
      ------------------------------------------------------------------------ */
   var APPROVED_TESTIMONIALS = []; // Example item: { quote: '...', author: '...', course: '...' }
   var voicesSection = document.getElementById('student-voices');
