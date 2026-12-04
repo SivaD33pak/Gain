@@ -580,39 +580,34 @@ main {
   z-index: 1;
 }
 
-/* Mobile & Tablet: image flows seamlessly beneath the hero copy with a top feather */
+/* Mobile & Tablet: image flows seamlessly beneath the hero copy with a subtle top feather */
 .hero-bg-media {
   position: relative;
   order: 2;
   width: 100%;
-  height: 320px;
+  aspect-ratio: 3 / 2;
+  max-height: 440px;
   pointer-events: none;
   user-select: none;
   overflow: hidden;
-}
-
-@media (min-width: 640px) {
-  .hero-bg-media {
-    height: 400px;
-  }
 }
 
 .hero-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 56% 16%;
+  object-position: 100% 16%;
   -webkit-mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.72) 18%,
-    #000000 40%
+    rgba(0, 0, 0, 0.78) 12%,
+    #000000 26%
   );
   mask-image: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.72) 18%,
-    #000000 40%
+    rgba(0, 0, 0, 0.78) 12%,
+    #000000 26%
   );
 }
 
@@ -621,10 +616,9 @@ main {
   inset: 0;
   background: linear-gradient(
     180deg,
-    #EEF5FC 0%,
-    rgba(238, 245, 252, 0.75) 18%,
-    rgba(238, 245, 252, 0.2) 38%,
-    rgba(238, 245, 252, 0) 62%
+    rgba(238, 245, 252, 0.65) 0%,
+    rgba(238, 245, 252, 0.2) 16%,
+    rgba(238, 245, 252, 0) 32%
   );
 }
 
@@ -632,14 +626,14 @@ main {
   position: relative;
   z-index: 10;
   order: 1;
-  padding-top: 32px;
-  padding-bottom: 24px;
+  padding-top: 28px;
+  padding-bottom: 20px;
 }
 
 @media (min-width: 640px) {
   .hero-container {
-    padding-top: 44px;
-    padding-bottom: 28px;
+    padding-top: 40px;
+    padding-bottom: 24px;
   }
 }
 
@@ -655,26 +649,26 @@ main {
     top: 0;
     right: 0;
     bottom: 0;
-    width: 60%;
+    width: 63%;
     height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
     z-index: 2;
   }
 
   .hero-bg-img {
-    object-position: 60% 18%;
+    object-position: 100% 18%;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 12%,
-      rgba(0, 0, 0, 0.92) 26%,
-      #000000 38%
+      rgba(0, 0, 0, 0.7) 10%,
+      #000000 22%
     );
     mask-image: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 12%,
-      rgba(0, 0, 0, 0.92) 26%,
-      #000000 38%
+      rgba(0, 0, 0, 0.7) 10%,
+      #000000 22%
     );
   }
 
@@ -682,35 +676,37 @@ main {
     background:
       linear-gradient(
         90deg,
-        #F0F6FC 0%,
-        rgba(240, 246, 252, 0.92) 8%,
-        rgba(240, 246, 252, 0.52) 21%,
-        rgba(240, 246, 252, 0.12) 34%,
-        rgba(240, 246, 252, 0) 48%
+        rgba(241, 246, 252, 0.72) 0%,
+        rgba(241, 246, 252, 0.22) 11%,
+        rgba(241, 246, 252, 0) 24%
       ),
       linear-gradient(
         180deg,
-        rgba(240, 246, 252, 0.2) 0%,
-        rgba(240, 246, 252, 0) 14%,
-        rgba(240, 246, 252, 0) 84%,
-        rgba(240, 246, 252, 0.35) 100%
+        rgba(241, 246, 252, 0) 88%,
+        rgba(241, 246, 252, 0.16) 100%
       );
   }
 
   .hero-container {
+    max-width: 1400px;
     padding-top: 56px;
     padding-bottom: 56px;
+    padding-left: 24px;
   }
 }
 
 @media (min-width: 1280px) {
   .hero-bg-media {
-    width: 62%;
+    width: 65%;
+  }
+
+  .hero-container {
+    padding-left: 28px;
   }
 }
 
 .hero-copy {
-  max-width: 580px;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -718,7 +714,7 @@ main {
 
 @media (min-width: 1280px) {
   .hero-copy {
-    max-width: 640px;
+    max-width: 600px;
   }
 }
 
