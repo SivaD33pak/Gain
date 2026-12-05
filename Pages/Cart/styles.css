@@ -1,0 +1,166 @@
+/* ==========================================================================
+   GAIN – The Commerce Institute | Cart Page Stylesheet
+   ========================================================================== */
+
+.btn-cart-icon--active {
+  background-color: var(--brand-blue);
+  color: var(--white);
+}
+
+.cart-section {
+  padding-top: 32px;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cart-layout {
+    grid-template-columns: 1.65fr 1fr;
+    gap: 32px;
+  }
+}
+
+.cart-items-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-table-card {
+  background-color: var(--white);
+  border: 1px solid var(--divider-slate);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.cart-table th {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--divider-slate);
+  background-color: var(--slate-surface);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-body);
+}
+
+.cart-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--divider-slate);
+  vertical-align: middle;
+  color: var(--brand-navy);
+}
+
+.cart-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cart-item-link {
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.cart-item-link:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cart-item-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--slate-body);
+}
+
+.cart-type-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background-color: var(--ice-blue);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cart-price-cell {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cart-remove-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-slate);
+  background-color: var(--white);
+  color: var(--urgency-red);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cart-remove-btn:hover {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+}
+
+.cart-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.checkout-panel {
+  background-color: var(--white);
+  border: 1px solid var(--muted-border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-panel--error {
+  border-color: #FECACA;
+  background-color: #FEF2F2;
+}
+
+.checkout-panel--success {
+  border-color: #BBF7D0;
+  background-color: #F0FDF4;
+}
+
+.checkout-panel-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.checkout-panel-copy {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--slate-body);
+}
+
+.checkout-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}

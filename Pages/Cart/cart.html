@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | GAIN – The Commerce Institute</title>
+  <meta name="description" content="Review your selected commerce subjects and modules before checkout at GAIN – The Commerce Institute.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="../Courses/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/navigation.js" defer></script>
+  <script src="../Courses/store.js" defer></script>
+  <script src="cart.js" defer></script>
+</head>
+<body>
+
+  <!-- Shared Public Header (Simple & Non-Sticky) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="../Home/homepage.html" class="nav-link">Home</a>
+        <a href="../About/about.html" class="nav-link">About</a>
+        <a href="../Courses/courses.html" class="nav-link">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="desktop-actions">
+        <a href="cart.html" aria-current="page" class="btn-cart-icon btn-cart-icon--active" aria-label="View Cart" title="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+          </svg>
+          <span class="cart-count-badge is-hidden" data-cart-badge>0</span>
+        </a>
+        <a href="/register" class="btn btn-header btn-header-solid">Get Started</a>
+      </div>
+
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="../Home/homepage.html" class="mobile-nav-item">Home</a>
+        <a href="../About/about.html" class="mobile-nav-item">About</a>
+        <a href="../Courses/courses.html" class="mobile-nav-item">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="mobile-nav-item">Contact</a>
+
+        <div class="mobile-drawer-actions">
+          <a href="cart.html" aria-current="page" class="btn btn-md btn-header-soft" aria-label="View Cart">
+            <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+            </svg>
+            <span>Cart</span>
+            <span class="cart-count-inline is-hidden" data-cart-badge>0</span>
+          </a>
+          <a href="/register" class="btn btn-md btn-header-solid mobile-get-started">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-main">
+    <section class="course-page-header" aria-labelledby="cart-heading">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="../Home/homepage.html" class="breadcrumb-link">Home</a></li>
+            <li class="breadcrumb-sep" aria-hidden="true">/</li>
+            <li><a href="../Courses/courses.html" class="breadcrumb-link">Courses</a></li>
+            <li class="breadcrumb-sep" aria-hidden="true">/</li>
+            <li class="breadcrumb-current" aria-current="page">Cart</li>
+          </ol>
+        </nav>
+        <h1 id="cart-heading" class="page-title">Your Cart</h1>
+        <p class="page-subtitle">Review your selected subjects and modules before proceeding to checkout.</p>
+      </div>
+    </section>
+
+    <section class="cart-section" aria-label="Cart items and checkout">
+      <div class="container">
+        <!-- Empty Cart State -->
+        <div id="cart-empty" class="state-box state-box--empty is-hidden" role="status">
+          <div class="state-inner">
+            <h2 class="state-title">Your cart is empty</h2>
+            <p class="state-copy">Browse published commerce programmes and select a subject or module to get started.</p>
+            <div class="state-actions">
+              <a href="../Courses/courses.html" class="btn btn-primary btn-md-pad">Explore Courses</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Populated Cart Layout -->
+        <div id="cart-layout" class="cart-layout is-hidden">
+          <div class="cart-items-col">
+            <div class="cart-table-card">
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Price</th>
+                    <th scope="col"><span class="sr-only">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-table-body">
+                  <!-- Populated by cart.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cart-secondary-actions">
+              <a href="../Courses/courses.html" class="breadcrumb-link">&larr; Browse more courses</a>
+              <button id="clear-cart-btn" type="button" class="clear-filters-btn">Clear cart</button>
+            </div>
+
+            <!-- Checkout / Auth Handoff Status Panel (No popups) -->
+            <div id="checkout-status-panel" class="checkout-panel is-hidden" aria-live="polite">
+              <!-- Populated by cart.js for logged-out prompt, payment pending, failed, or verified states -->
+            </div>
+          </div>
+
+          <aside class="purchase-summary-card" aria-labelledby="cart-summary-heading">
+            <h2 id="cart-summary-heading" class="summary-heading">Order Summary</h2>
+            <div class="summary-list">
+              <div class="summary-item">
+                <span>Selected items</span>
+                <span id="cart-summary-count" class="summary-item-price">0</span>
+              </div>
+            </div>
+            <div class="summary-divider">
+              <span class="summary-total-label">Total</span>
+              <span id="cart-summary-total" class="summary-total-price">&#8377;0</span>
+            </div>
+            <p class="summary-helper">
+              Final item prices are verified server-side during checkout before granting course access.
+            </p>
+            <button id="proceed-checkout-btn" type="button" class="btn btn-primary btn-full">
+              Proceed to Checkout
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Public Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="../Home/homepage.html" class="brand-lockup brand-lockup--footer focus-ring-white" aria-label="GAIN – The Commerce Institute">
+            <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+            <div class="brand-text">
+              <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+              <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+              <span class="brand-tagline">Your Path to Commerce Excellence</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            A structured commerce e-learning platform offering recorded video lessons and curated study materials. <em>&ldquo;Future Beyond Books.&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="../Home/homepage.html" class="focus-ring-white">Home</a></li>
+            <li><a href="../About/about.html" class="focus-ring-white">About</a></li>
+            <li><a href="../Courses/courses.html" class="focus-ring-white">Courses</a></li>
+            <li><a href="../Home/homepage.html#get-in-touch" class="focus-ring-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links">
+            <li><a href="/register" class="focus-ring-white">Get Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy-policy" class="focus-ring-white">Privacy Policy</a></li>
+            <li><a href="/terms" class="focus-ring-white">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy" class="focus-ring-white">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support &amp; Enquiries</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="focus-ring-white">+91 7306372226 (WhatsApp)</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="tel:+919074350114" class="focus-ring-white">+91 9074350114</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:gainthecommerceinstitute@gmail.com" class="footer-email focus-ring-white">gainthecommerceinstitute@gmail.com</a>
+            </li>
+            <li class="footer-socials">
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <span>Instagram: @gain.tci</span>
+              </a>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z"/>
+                </svg>
+                <span>FB: gaintci_2025</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
+        <p>Commerce E-Learning Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Support Widget -->
+  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries &amp; Student Support" class="floating-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
+    </svg>
+  </a>
+
+</body>
+</html>

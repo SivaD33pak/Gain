@@ -85,7 +85,7 @@
       : '<span></span>';
 
     return (
-      '<a href="/courses/' + encodeURIComponent(course.slug) + '" class="course-card">' +
+      '<a href="../Courses/subject.html?programme=bcom-kerala-university-fyugp&amp;subject=' + encodeURIComponent(course.slug) + '" class="course-card">' +
         '<div class="course-thumb-wrap">' +
           '<img src="' + escapeHtml(course.thumbnail_url) + '" alt="' + escapeHtml(course.thumbnail_alt || course.title) + '" class="course-thumb">' +
           '<div class="course-thumb-fallback is-hidden">' +
