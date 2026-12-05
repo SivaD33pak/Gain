@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About GAIN | GAIN – The Commerce Institute</title>
+  <meta name="description" content="Learn about GAIN – The Commerce Institute, our Class from the Base teaching philosophy, Lead Educator Sreedevi Siddarth (CA Inter), and structured commerce e-learning programmes for +1, +2, B.Com &amp; BBA students.">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/navigation.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. OPTIONAL ANNOUNCEMENT BAR (Approved Platform Announcements) -->
+  <div id="announcement-bar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">New Batches</span>
+      <span class="announcement-text">
+        Structured B.Com (Kerala University FYUGP) &amp; +1 / +2 Commerce Courses Available &mdash;
+        <a href="../Courses/courses.html" class="announcement-link">Explore Courses</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- 2. SHARED PUBLIC NAVIGATION (Pinned at top on scroll) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Left: GAIN Brand Lockup -->
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
+        </div>
+      </a>
+
+      <!-- Center: Shared Public Routes -->
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="../Home/homepage.html" class="nav-link">Home</a>
+        <a href="about.html" aria-current="page" class="nav-link nav-link--active">About</a>
+        <a href="../Courses/courses.html" class="nav-link">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Right: Cart Icon + Get Started -->
+      <div class="desktop-actions">
+        <a href="/cart" class="btn-cart-icon" aria-label="View Cart" title="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+          </svg>
+        </a>
+        <a href="/register" class="btn btn-header btn-header-solid">Get Started</a>
+      </div>
+
+      <!-- Mobile / Tablet Menu Toggle -->
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="../Home/homepage.html" class="mobile-nav-item">Home</a>
+        <a href="about.html" aria-current="page" class="mobile-nav-item mobile-nav-item--active">About</a>
+        <a href="../Courses/courses.html" class="mobile-nav-item">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="mobile-nav-item">Contact</a>
+
+        <div class="mobile-drawer-actions">
+          <a href="/cart" class="btn btn-md btn-header-soft" aria-label="View Cart">
+            <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+            </svg>
+            <span>Cart</span>
+          </a>
+          <a href="/register" class="btn btn-md btn-header-solid mobile-get-started">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 3. ABOUT HERO / PAGE INTRODUCTION -->
+    <section class="about-hero">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="container about-hero-inner">
+        <div class="about-hero-copy">
+          <span class="eyebrow">ABOUT GAIN</span>
+          <h1 class="about-hero-title">
+            Structured Commerce Education, <span class="text-accent">Built from the Base.</span>
+          </h1>
+          <p class="about-hero-lead">
+            <strong>GAIN &ndash; The Commerce Institute</strong> is a dedicated commerce e-learning platform built to make Accounting, Corporate Law, and Income Tax clear, approachable, and exam-ready for Higher Secondary and Undergraduate students.
+          </p>
+          <div class="about-hero-actions">
+            <a href="../Courses/courses.html" class="btn btn-primary btn-hero">
+              <span>Explore Courses</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"/>
+              </svg>
+            </a>
+            <a href="../Home/homepage.html#get-in-touch" class="btn btn-secondary btn-hero">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHO WE ARE & MISSION / VISION -->
+    <section class="about-mission-section">
+      <div class="container section-pad">
+        <div class="about-mission-grid">
+          <div class="about-purpose-copy">
+            <span class="eyebrow">OUR PURPOSE</span>
+            <h2 class="section-heading about-accent-heading">
+              A focused learning journey in <span class="text-accent">commerce.</span>
+            </h2>
+            <div class="about-body-stack">
+              <p>
+                Many students find commerce subjects challenging not because the concepts are impossible, but because the fundamentals were rushed. At GAIN, we believe lasting confidence starts when every journal entry, statutory provision, and tax computation is explained from first principles.
+              </p>
+              <p>
+                Guided by our motto, <em>&ldquo;Future Beyond Books,&rdquo;</em> GAIN brings structured recorded video modules, step-by-step numerical walkthroughs, and curated study PDFs together inside one organised student learning platform.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-pillar-cards">
+            <article class="pillar-card">
+              <div class="why-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <circle cx="12" cy="12" r="6"/>
+                  <circle cx="12" cy="12" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Our Mission</h3>
+                <p class="pillar-copy">
+                  To simplify core commerce subjects through structured, base-level teaching, clear problem-solving, and accessible recorded lessons that empower students to learn at their own pace.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="why-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="pillar-title">Our Vision</h3>
+                <p class="pillar-copy">
+                  To build an academic foundation in commerce that prepares learners not just to score well in +1, +2, B.Com, and BBA examinations, but to carry genuine conceptual clarity into higher studies and careers.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEACHING METHODOLOGY ("CLASS FROM THE BASE") -->
+    <section id="methodology" class="about-method-section">
+      <div class="container section-pad">
+        <div class="about-section-header">
+          <span class="eyebrow">HOW WE TEACH</span>
+          <h2 class="section-heading">The &ldquo;Class from the Base&rdquo; Methodology</h2>
+          <p class="section-subtitle">
+            Every course on GAIN follows a deliberate four-part learning structure designed to remove confusion and build steady exam readiness.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-step">01 &bull; FOUNDATION</span>
+            <h3 class="method-title">Concepts from Scratch</h3>
+            <p class="method-copy">
+              Every chapter begins with core terminology, accounting rules, and underlying logic before introducing complex adjustments or exam problems.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <span class="method-step">02 &bull; PRACTICE</span>
+            <h3 class="method-title">Line-by-Line Problem Solving</h3>
+            <p class="method-copy">
+              Numerical questions in Accounting and Income Tax are worked out step by step in recorded modules so students follow every calculation clearly.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <span class="method-step">03 &bull; RESOURCES</span>
+            <h3 class="method-title">Curated Study Documents</h3>
+            <p class="method-copy">
+              Each enrolled course pairs recorded video lessons with structured PDF notes and study materials inside your authenticated student portal.
+            </p>
+          </article>
+
+          <article class="method-card">
+            <span class="method-step">04 &bull; REVISION</span>
+            <h3 class="method-title">Previous Year Question Focus</h3>
+            <p class="method-copy">
+              Targeted discussions of repeated board and university questions help learners understand exam patterns and present answers effectively.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LEAD EDUCATOR SPOTLIGHT -->
+    <section id="lead-educator" class="about-educator-section">
+      <div class="container section-pad">
+        <div class="educator-spotlight">
+          <div class="educator-profile-panel">
+            <div class="educator-portrait-frame">
+              <img
+                id="educator-portrait-img"
+                src="../../Assets/Educator/sreedevi-siddarth.jpg"
+                alt="Sreedevi Siddarth, Lead Educator and Commerce Faculty (CA Inter) at GAIN"
+                class="educator-portrait-img"
+              >
+              <div id="educator-portrait-fallback" class="educator-portrait-fallback is-hidden">
+                <div class="educator-avatar educator-avatar--lg" aria-hidden="true">SS</div>
+                <span class="educator-portrait-note">Educator Portrait</span>
+                <span class="educator-portrait-path">Assets/Educator/sreedevi-siddarth.jpg</span>
+              </div>
+            </div>
+
+            <div class="educator-identity">
+              <span class="educator-kicker">Lead Educator</span>
+              <h2 class="educator-name">Sreedevi Siddarth</h2>
+              <p class="educator-role">Commerce Faculty &mdash; CA Inter</p>
+            </div>
+
+            <div class="educator-tags" aria-label="Core teaching areas">
+              <span class="educator-tag">Financial Accounting</span>
+              <span class="educator-tag">Corporate &amp; Business Law</span>
+              <span class="educator-tag">Income Tax</span>
+            </div>
+          </div>
+
+          <div class="educator-story">
+            <span class="eyebrow">MEET YOUR EDUCATOR</span>
+            <h3 class="educator-story-heading">Making Commerce Clear, Logical, and Approachable.</h3>
+            <p class="educator-story-copy">
+              <strong>Sreedevi Siddarth</strong> (Commerce Faculty &mdash; CA Inter) leads instruction at GAIN with a teaching style centered on student comfort and foundational clarity. Rather than skipping basic steps, she breaks down Accounting principles, statutory provisions in Corporate Law, and Income Tax computations from the ground up.
+            </p>
+            <p class="educator-story-copy">
+              Whether a student is encountering double-entry bookkeeping for the first time in +1 Commerce or preparing for semester-level university papers under FYUGP, Calicut, or MG University syllabi, her lessons focus on building steady confidence &mdash; turning intimidating topics into manageable, step-by-step learning.
+            </p>
+
+            <ul class="educator-list">
+              <li>
+                <span class="dot-bullet"></span>
+                <span>&ldquo;Class from the Base&rdquo; instructional approach</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Higher Secondary (+1, +2) &amp; UG (B.Com, BBA)</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Bilingual clarity &amp; exam-oriented preparation</span>
+              </li>
+            </ul>
+
+            <div class="educator-actions">
+              <a href="../Courses/courses.html" class="btn btn-primary btn-md">
+                <span>Explore Her Courses</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ACADEMIC STREAMS & SYLLABI SUPPORTED -->
+    <section class="about-streams-section">
+      <div class="container section-pad">
+        <div class="about-section-header">
+          <span class="eyebrow">WHO GAIN IS FOR</span>
+          <h2 class="section-heading">Programmes &amp; Syllabi We Support</h2>
+          <p class="section-subtitle">
+            Courses on GAIN are structured to match the exact academic progression of Kerala&rsquo;s commerce students across school and university levels.
+          </p>
+        </div>
+
+        <div class="streams-grid">
+          <article class="stream-card">
+            <div class="stream-header">
+              <div class="why-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stream-level">Higher Secondary</span>
+                <h3 class="stream-title">+1 &amp; +2 Commerce</h3>
+              </div>
+            </div>
+            <p class="stream-copy">
+              Designed for students entering commerce who need strong fundamentals in Accountancy and core business subjects alongside board exam preparation.
+            </p>
+            <ul class="stream-list">
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Kerala State Board (SCERT) Syllabus</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>CBSE Commerce Syllabus</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Base-to-board numerical practice &amp; revision notes</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="stream-card">
+            <div class="stream-header">
+              <div class="why-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+              </div>
+              <div>
+                <span class="stream-level">Undergraduate</span>
+                <h3 class="stream-title">B.Com &amp; BBA Programmes</h3>
+              </div>
+            </div>
+            <p class="stream-copy">
+              Module-by-module semester courses covering Accounting, Corporate &amp; Business Law, and Income Tax tailored to Kerala&rsquo;s university frameworks.
+            </p>
+            <ul class="stream-list">
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Kerala University (FYUGP)</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Calicut University &amp; Mahatma Gandhi (MG) University</span>
+              </li>
+              <li>
+                <span class="dot-bullet"></span>
+                <span>Previous year university question discussions</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="platform-flow-strip" aria-label="How learning on GAIN works">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <div>
+              <h4 class="flow-title">Browse &amp; Enrol Online</h4>
+              <p class="flow-desc">Explore courses by syllabus, add subjects to your cart, and enrol securely.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <div>
+              <h4 class="flow-title">Watch Recorded Modules</h4>
+              <p class="flow-desc">Access structured video lessons anytime inside your student dashboard.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">3</span>
+            <div>
+              <h4 class="flow-title">Revise with Study PDFs</h4>
+              <p class="flow-desc">Download curated study materials and revise step-by-step before exams.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LARGE GAIN BRAND SHOWCASE -->
+    <section class="about-brand-section" aria-label="GAIN – The Commerce Institute brand showcase">
+      <div class="container">
+        <div class="about-brand-banner">
+          <svg class="about-brand-waves" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 190 C320 95 660 235 1200 70 L1200 260 L0 260 Z" fill="#0B63A3"/>
+            <path d="M0 230 C440 150 820 250 1200 135 L1200 260 L0 260 Z" fill="#38BDF8"/>
+          </svg>
+
+          <div class="about-brand-lockup">
+            <img
+              src="../../Assets/Logo/Logo.png"
+              alt="GAIN – The Commerce Institute emblem"
+              class="about-brand-mark"
+            >
+            <div class="about-brand-copy">
+              <img
+                src="../../Assets/Logo/GAIN.png"
+                alt="GAIN"
+                class="about-brand-wordmark"
+              >
+              <span class="about-brand-sub">THE COMMERCE INSTITUTE</span>
+              <span class="about-brand-tagline">Your Path to Commerce Excellence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. STANDARD PUBLIC WEBSITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <a href="../Home/homepage.html" class="brand-lockup brand-lockup--footer focus-ring-white" aria-label="GAIN – The Commerce Institute">
+            <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+            <div class="brand-text">
+              <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+              <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+              <span class="brand-tagline">Your Path to Commerce Excellence</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            A structured commerce e-learning platform offering recorded video lessons and curated study materials. <em>&ldquo;Future Beyond Books.&rdquo;</em>
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="../Home/homepage.html" class="focus-ring-white">Home</a></li>
+            <li><a href="about.html" class="focus-ring-white">About</a></li>
+            <li><a href="../Courses/courses.html" class="focus-ring-white">Courses</a></li>
+            <li><a href="../Home/homepage.html#get-in-touch" class="focus-ring-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Account -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links">
+            <li><a href="/register" class="focus-ring-white">Get Started</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy-policy" class="focus-ring-white">Privacy Policy</a></li>
+            <li><a href="/terms" class="focus-ring-white">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy" class="focus-ring-white">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Support & General Enquiries -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support &amp; Enquiries</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="focus-ring-white">+91 7306372226 (WhatsApp)</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="tel:+919074350114" class="focus-ring-white">+91 9074350114</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:gainthecommerceinstitute@gmail.com" class="footer-email focus-ring-white">gainthecommerceinstitute@gmail.com</a>
+            </li>
+            <li class="footer-socials">
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <span>Instagram: @gain.tci</span>
+              </a>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z"/>
+                </svg>
+                <span>FB: gaintci_2025</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
+        <p>Commerce E-Learning Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP SUPPORT WIDGET (Strictly for General Enquiries & Student Support) -->
+  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries &amp; Student Support" class="floating-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
+    </svg>
+  </a>
+
+</body>
+</html>

@@ -1249,6 +1249,7 @@ main {
 .courses-section {
   width: 100%;
   background: linear-gradient(180deg, #FFFFFF 0%, #F6FAFE 52%, #EDF4FC 100%);
+  scroll-margin-top: 84px;
 }
 
 .section-header-row {
@@ -2553,4 +2554,59 @@ a.contact-item-value:hover {
 .floating-wa svg {
   width: 28px;
   height: 28px;
+}
+
+/* Shared Prototype Navigation Toast */
+.nav-toast {
+  position: fixed;
+  left: 16px;
+  right: 88px;
+  bottom: 24px;
+  z-index: 50;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background-color: var(--brand-navy);
+  color: var(--white);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.28);
+}
+
+@media (min-width: 640px) {
+  .nav-toast {
+    left: 24px;
+    right: auto;
+  }
+}
+
+.nav-toast-close {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease;
+}
+
+.nav-toast-close:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

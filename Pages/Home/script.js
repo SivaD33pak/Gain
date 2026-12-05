@@ -15,28 +15,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Mobile Navigation Toggle
-     ------------------------------------------------------------------------ */
-  var toggleBtn = document.getElementById('mobile-menu-toggle');
-  var drawer = document.getElementById('mobile-nav-drawer');
-  var openIcon = document.getElementById('icon-menu-open');
-  var closeIcon = document.getElementById('icon-menu-close');
-
-  if (toggleBtn && drawer) {
-    toggleBtn.addEventListener('click', function () {
-      var isOpen = !drawer.classList.contains('is-hidden');
-      drawer.classList.toggle('is-hidden');
-      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
-
-      if (openIcon && closeIcon) {
-        openIcon.classList.toggle('is-hidden', !isOpen);
-        closeIcon.classList.toggle('is-hidden', isOpen);
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Featured Courses Data Loader (Supabase / Platform Schema Adapter)
+     1. Featured Courses Data Loader (Supabase / Platform Schema Adapter)
      ------------------------------------------------------------------------
      In production (Next.js + Supabase), replace this preview dataset with:
        supabase
@@ -253,7 +232,7 @@
      ------------------------------------------------------------------------
      Set either:
        - embedUrl: 'https://www.instagram.com/reel/<REEL_ID>/embed/'
-       - videoUrl: 'assets/reels/reel-1.mp4' (with optional posterUrl)
+       - videoUrl: '../../Assets/reels/reel-1.mp4' (with optional posterUrl)
      Leave both empty to render the placeholder card cleanly until ready.
      ------------------------------------------------------------------------ */
   var INSTAGRAM_REELS = [

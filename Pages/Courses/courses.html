@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | GAIN – The Commerce Institute</title>
+  <meta name="description" content="Explore published commerce programmes for +1, +2, B.Com and BBA at GAIN – The Commerce Institute. Browse the academic hierarchy, filter by category, and view Subject, Module and Chapter purchase options.">
+  <link rel="canonical" href="/courses">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Noto+Sans+Malayalam:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/navigation.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. OPTIONAL ANNOUNCEMENT BAR -->
+  <div id="announcement-bar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">New Batches</span>
+      <span class="announcement-text">
+        Structured B.Com (Kerala University FYUGP) &amp; +1 / +2 Commerce Courses Available &mdash;
+        <a href="#catalogue-browser" class="announcement-link">Browse Catalogue</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- 2. SHARED PUBLIC NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="../Home/homepage.html" class="nav-link">Home</a>
+        <a href="../About/about.html" class="nav-link">About</a>
+        <a href="courses.html" aria-current="page" class="nav-link nav-link--active">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="desktop-actions">
+        <a href="/cart" class="btn-cart-icon" aria-label="View Cart" title="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+          </svg>
+        </a>
+        <a href="/register" class="btn btn-header btn-header-solid">Get Started</a>
+      </div>
+
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="../Home/homepage.html" class="mobile-nav-item">Home</a>
+        <a href="../About/about.html" class="mobile-nav-item">About</a>
+        <a href="courses.html" aria-current="page" class="mobile-nav-item mobile-nav-item--active">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="mobile-nav-item">Contact</a>
+
+        <div class="mobile-drawer-actions">
+          <a href="/cart" class="btn btn-md btn-header-soft" aria-label="View Cart">
+            <svg class="cart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5"/>
+              <circle cx="18" cy="20" r="1.5"/>
+              <path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>
+            </svg>
+            <span>Cart</span>
+          </a>
+          <a href="/register" class="btn btn-md btn-header-solid mobile-get-started">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 3. SEARCH, CATEGORY FILTER & PROGRAMME CATALOGUE -->
+    <section id="catalogue-browser" class="catalogue-section" aria-labelledby="catalogue-grid-heading">
+      <div class="container section-pad">
+
+        <div class="catalogue-top-bar">
+          <div>
+            <span class="eyebrow">PUBLISHED PROGRAMMES</span>
+            <h1 id="catalogue-grid-heading" class="section-heading">Explore Academic Programmes</h1>
+          </div>
+          <p id="catalogue-result-summary" class="catalogue-result-summary" role="status" aria-live="polite">
+            Loading published programmes&hellip;
+          </p>
+        </div>
+
+        <!-- Search & Admin-Managed Category Toolbar (No price filter / no price sort) -->
+        <div class="catalogue-toolbar" role="search" aria-label="Search and filter programmes">
+          <div class="search-field-wrap">
+            <label for="catalogue-search-input" class="sr-only">Search programmes by title or description</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="catalogue-search-input"
+              type="search"
+              class="catalogue-search-input"
+              placeholder="Search programmes by title or description (e.g. Accounting, B.Com, Income Tax)..."
+              autocomplete="off"
+            >
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="search-clear-btn is-hidden"
+              aria-label="Clear search query"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="category-filter-row">
+            <span class="filter-label" id="category-filter-label">Categories:</span>
+            <div id="category-filter-list" class="category-pills" role="group" aria-labelledby="category-filter-label">
+              <!-- Populated dynamically from platform category records -->
+            </div>
+            <button id="clear-all-filters-btn" type="button" class="clear-filters-btn is-hidden">
+              Clear all filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State (Skeleton Cards) -->
+        <div id="catalogue-loading" class="catalogue-grid is-hidden" aria-busy="true" aria-label="Loading programmes">
+          <div class="skeleton-card">
+            <div class="skeleton-shimmer skeleton-thumb"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--full"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-footer">
+              <div class="skeleton-shimmer skeleton-line skeleton-line--price"></div>
+              <div class="skeleton-shimmer skeleton-line skeleton-line--cta"></div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-shimmer skeleton-thumb"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--full"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-footer">
+              <div class="skeleton-shimmer skeleton-line skeleton-line--price"></div>
+              <div class="skeleton-shimmer skeleton-line skeleton-line--cta"></div>
+            </div>
+          </div>
+          <div class="skeleton-card skeleton-card--desktop-only">
+            <div class="skeleton-shimmer skeleton-thumb"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--title"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--full"></div>
+            <div class="skeleton-shimmer skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-footer">
+              <div class="skeleton-shimmer skeleton-line skeleton-line--price"></div>
+              <div class="skeleton-shimmer skeleton-line skeleton-line--cta"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (No Published Programmes OR No Search/Filter Matches) -->
+        <div id="catalogue-empty" class="state-box state-box--empty is-hidden" role="status">
+          <div class="state-inner">
+            <div class="state-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </div>
+            <h3 id="empty-state-title" class="state-title">No matching programmes found</h3>
+            <p id="empty-state-copy" class="state-copy">
+              No published programmes matched your current search or selected category. Try clearing your filters to view all available programmes.
+            </p>
+            <div class="state-actions">
+              <button id="empty-reset-btn" type="button" class="btn btn-primary btn-md-pad">
+                Reset Search &amp; Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="catalogue-error" class="state-box state-box--error is-hidden" role="alert">
+          <div class="state-inner">
+            <div class="state-icon state-icon--error" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4M12 16h.01"/>
+              </svg>
+            </div>
+            <h3 class="state-title">Unable to load course catalogue</h3>
+            <p class="state-copy">
+              We encountered an issue retrieving published programmes. Please retry or contact GAIN support if the problem persists.
+            </p>
+            <div class="state-actions">
+              <button id="retry-catalogue-btn" type="button" class="btn btn-primary btn-md-pad">
+                Retry Loading
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready State: Published Programme Cards Grid -->
+        <div id="catalogue-grid" class="catalogue-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. PURCHASE MODEL CLARITY -->
+    <section class="purchase-model-section" aria-labelledby="purchase-model-heading">
+      <div class="container section-pad">
+        <div class="model-header">
+          <span class="eyebrow">FLEXIBLE ENROLMENT MODEL</span>
+          <h2 id="purchase-model-heading" class="section-heading">Learn by Subject, Module, or Chapter</h2>
+          <p class="section-subtitle model-subtitle">
+            Every purchasable item has its own configured INR price. Unlock a complete Subject, focus on selected Modules, or start with individual Chapters inside a course.
+          </p>
+        </div>
+
+        <div class="model-grid">
+          <article class="model-card">
+            <div class="model-badge">Subject Level</div>
+            <h3 class="model-card-title">Complete Subject Access</h3>
+            <p class="model-card-copy">
+              Purchasing a Subject automatically grants access to every Module and Chapter within that Subject &mdash; ideal for full-semester or full-paper preparation.
+            </p>
+          </article>
+
+          <article class="model-card">
+            <div class="model-badge">Module Level</div>
+            <h3 class="model-card-title">Targeted Module Units</h3>
+            <p class="model-card-copy">
+              Need help with specific units only? Purchase one or more Modules within the same Subject and unlock all Chapters inside those Modules.
+            </p>
+          </article>
+
+          <article class="model-card">
+            <div class="model-badge">Chapter Level</div>
+            <h3 class="model-card-title">Focused Chapter Topics</h3>
+            <p class="model-card-copy">
+              Purchase individual Chapters within a Module to access their recorded video lessons and curated study PDFs without paying for topics you already know.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CTA BANNER -->
+    <section class="final-cta-section courses-final-cta">
+      <div class="container">
+        <div class="final-cta-banner">
+          <svg class="banner-waves" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 190 C320 95 660 235 1200 70 L1200 260 L0 260 Z" fill="#FFFFFF"/>
+            <path d="M0 230 C440 150 820 250 1200 135 L1200 260 L0 260 Z" fill="#38BDF8"/>
+          </svg>
+
+          <div class="banner-copy">
+            <h2 class="banner-title">Not sure which Subject or Module fits your syllabus?</h2>
+            <p class="banner-sub">
+              Create your free student account to track enrolments, or reach out to our academic team for guidance.
+            </p>
+          </div>
+
+          <div class="banner-actions">
+            <a href="/register" class="btn btn-banner-white focus-ring-white">
+              <span>Get Started</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"/>
+              </svg>
+            </a>
+            <a href="../Home/homepage.html#get-in-touch" class="btn btn-banner-ghost focus-ring-white">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. ACADEMIC HIERARCHY EXPLORER DRAWER (Public Preview: Programme -> Year -> Subject -> Module) -->
+  <div id="hierarchy-modal-backdrop" class="hierarchy-backdrop is-hidden" aria-hidden="true">
+    <div
+      id="hierarchy-dialog"
+      class="hierarchy-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hierarchy-dialog-title"
+      tabindex="-1"
+    >
+      <div class="hierarchy-dialog-header">
+        <div>
+          <span id="hierarchy-dialog-category" class="hierarchy-dialog-eyebrow">PROGRAMME STRUCTURE</span>
+          <h2 id="hierarchy-dialog-title" class="hierarchy-dialog-title">Programme Title</h2>
+        </div>
+        <button
+          id="hierarchy-dialog-close"
+          type="button"
+          class="hierarchy-close-btn"
+          aria-label="Close programme structure"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="hierarchy-dialog-body">
+        <p id="hierarchy-dialog-desc" class="hierarchy-dialog-desc"></p>
+        <div class="hierarchy-notice" role="note">
+          <strong>Organizational vs. Purchasable:</strong> Programmes and Years organize the curriculum and carry no price. Select a <strong>Subject</strong> or <strong>Module</strong> below, or open the programme details page to view Chapter purchase options. Individual Chapter titles and lesson materials are protected until enrolled.
+        </div>
+        <div id="hierarchy-tree-container" class="hierarchy-tree">
+          <!-- Populated dynamically when a visitor inspects a programme -->
+        </div>
+      </div>
+
+      <div class="hierarchy-dialog-footer">
+        <button id="hierarchy-dialog-done" type="button" class="btn btn-secondary btn-md-pad">Close</button>
+        <a id="hierarchy-dialog-cta" href="/courses" class="btn btn-primary btn-md-pad">
+          <span>Open Programme Details</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. STANDARD PUBLIC WEBSITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="../Home/homepage.html" class="brand-lockup brand-lockup--footer focus-ring-white" aria-label="GAIN – The Commerce Institute">
+            <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+            <div class="brand-text">
+              <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+              <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+              <span class="brand-tagline">Your Path to Commerce Excellence</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            A structured commerce e-learning platform offering recorded video lessons and curated study materials. <em>&ldquo;Future Beyond Books.&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="../Home/homepage.html" class="focus-ring-white">Home</a></li>
+            <li><a href="../About/about.html" class="focus-ring-white">About</a></li>
+            <li><a href="courses.html" class="focus-ring-white">Courses</a></li>
+            <li><a href="../Home/homepage.html#get-in-touch" class="focus-ring-white">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links">
+            <li><a href="/register" class="focus-ring-white">Get Started</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="/privacy-policy" class="focus-ring-white">Privacy Policy</a></li>
+            <li><a href="/terms" class="focus-ring-white">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy" class="focus-ring-white">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support &amp; Enquiries</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20a%20general%20enquiry." target="_blank" rel="noopener noreferrer" class="focus-ring-white">+91 7306372226 (WhatsApp)</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+              </svg>
+              <a href="tel:+919074350114" class="focus-ring-white">+91 9074350114</a>
+            </li>
+            <li class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:gainthecommerceinstitute@gmail.com" class="footer-email focus-ring-white">gainthecommerceinstitute@gmail.com</a>
+            </li>
+            <li class="footer-socials">
+              <a href="https://www.instagram.com/gain.tci" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <span>Instagram: @gain.tci</span>
+              </a>
+              <a href="https://www.facebook.com/gaintci_2025" target="_blank" rel="noopener noreferrer" class="social-pill focus-ring-white">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z"/>
+                </svg>
+                <span>FB: gaintci_2025</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
+        <p>Commerce E-Learning Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP SUPPORT WIDGET -->
+  <a href="https://wa.me/917306372226?text=Hi%20GAIN%20Support%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Contact GAIN Student Support on WhatsApp" title="General Enquiries &amp; Student Support" class="floating-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.71.81 2 .95.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
