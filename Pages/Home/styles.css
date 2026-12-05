@@ -202,6 +202,7 @@ button:focus-visible {
 }
 
 .btn-cart-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -212,6 +213,43 @@ button:focus-visible {
   background-color: var(--ice-blue);
   color: var(--brand-navy);
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.cart-count-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background-color: var(--brand-blue);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.cart-count-inline {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background-color: var(--brand-blue);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.nav-verify-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--amber-accent);
+  flex-shrink: 0;
 }
 
 .btn-cart-icon:hover {

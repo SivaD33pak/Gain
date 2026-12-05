@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="../Courses/styles.css">
+  <link rel="stylesheet" href="../Auth/auth.css">
+  <link rel="stylesheet" href="../Student/styles.css">
+  <script src="../Courses/store.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+
+  <header class="auth-topbar">
+    <div class="container auth-topbar-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">ADMINISTRATOR PORTAL</span>
+        </div>
+      </a>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="../Courses/courses.html" class="auth-back-link">Public Site</a>
+        <button id="admin-logout-btn" type="button" class="btn btn-header btn-header-outline is-hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="container">
+      <!-- Access Denied State (Shown when a Student or unverified user attempts admin route) -->
+      <div id="admin-access-denied" class="locked-gate-card is-hidden" role="alert">
+        <div class="locked-icon-circle locked-icon-circle--error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m15 9-6 6M9 9l6 6"/>
+          </svg>
+        </div>
+        <span class="status-badge status-badge--failed" style="width:fit-content;">Access Denied &bull; 403</span>
+        <h1 class="auth-title">You are not authorized to access the Administrator Portal</h1>
+        <p class="auth-subtitle">
+          Admin routes require a backend-assigned Administrator role and completed MFA verification. Student accounts cannot access admin data or management controls.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="../Student/dashboard.html" class="btn btn-primary btn-md-pad">Go to Student Dashboard</a>
+          <a href="../Home/homepage.html" class="btn btn-secondary btn-md-pad">Return to Homepage</a>
+        </div>
+      </div>
+
+      <!-- Authorized Admin Dashboard Entry State (Rendered ONLY after trusted Admin + MFA check) -->
+      <div id="admin-dashboard-content" class="is-hidden">
+        <div style="margin-bottom:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="auth-kicker auth-kicker--admin">Admin MFA Verified</span>
+            <h1 class="page-title">Admin Dashboard</h1>
+            <p id="admin-welcome-sub" class="page-subtitle">Signed in as authorized administrator.</p>
+          </div>
+          <span class="status-badge status-badge--verified">Trusted Admin Session</span>
+        </div>
+
+        <div class="learning-grid">
+          <article class="learning-card">
+            <span class="learning-type-badge">A3 / A4</span>
+            <h2 class="learning-card-title">Programmes, Modules &amp; Lessons</h2>
+            <p class="learning-card-meta">Manage published programmes, academic years, subjects, free-preview flags, and chapter materials.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-type-badge">A5</span>
+            <h2 class="learning-card-title">Pricing &amp; Configuration</h2>
+            <p class="learning-card-meta">Configure server-validated INR prices (paise) for purchasable Subjects, Modules, and Chapters.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-type-badge">A7</span>
+            <h2 class="learning-card-title">Student &amp; Enrolment Audit</h2>
+            <p class="learning-card-meta">Inspect verified mobile status, active entitlements, and order fulfillment records.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-type-badge">A8 / A10</span>
+            <h2 class="learning-card-title">Orders, Payments &amp; Security Logs</h2>
+            <p class="learning-card-meta">Review Razorpay webhook verification logs and security audit trails.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-footer-note">
+    &copy; GAIN &ndash; The Commerce Institute &bull; Protected Administrator Area
+  </footer>
+
+</body>
+</html>

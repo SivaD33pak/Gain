@@ -1,10 +1,10 @@
 /* ==========================================================================
-   GAIN – The Commerce Institute | Shared Course Store & Cart Adapter
+   GAIN – The Commerce Institute | Shared Course, Auth & Entitlement Store
    Single source of truth for:
-   - Published programmes, years, subjects, modules, and lessons
-   - Category metadata
-   - Persistent Cart (localStorage) with Complete-Subject deduplication
-   - Simulated Auth & Ownership state for frontend UX verification
+   - Published programmes, years, subjects, modules, and chapters/lessons
+   - Persistent Cart (localStorage) with Complete-Subject & Module deduplication
+   - Authenticated session state (Guest, Student unverified, Student verified, Admin)
+   - Hierarchy-aware entitlements (Subject > Module > Chapter, downward only)
    ========================================================================== */
 
 (function (global) {
@@ -13,6 +13,7 @@
   var CART_STORAGE_KEY = 'gaintci_cart_v1';
   var AUTH_STORAGE_KEY = 'gaintci_auth_v1';
   var OWNED_STORAGE_KEY = 'gaintci_owned_v1';
+  var PENDING_OTP_KEY = 'gaintci_pending_otp_v1';
 
   function escapeHtml(str) {
     return String(str)
@@ -79,22 +80,28 @@
                       id: 'les-p1-acc-1-1',
                       title: 'Part 1 — Meaning, Objectives & Accounting Terms',
                       duration: '12:30',
+                      pricePaise: 19900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Double-entry overview, assets, liabilities, capital, and core accounting terminology.'
                     },
                     {
                       id: 'les-p1-acc-1-2',
                       title: 'Part 2 — Qualitative Characteristics & Users of Accounting',
                       duration: '18:45',
+                      pricePaise: 19900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Reliability, relevance, understandability, and internal vs. external users.'
                     },
                     {
                       id: 'les-p1-acc-1-3',
                       title: 'Part 3 — Basic Accounting Equation Walkthrough',
                       duration: '15:20',
+                      pricePaise: 19900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Step-by-step transaction impact on Assets = Liabilities + Capital.'
                     }
                   ]
                 },
@@ -108,15 +115,19 @@
                       id: 'les-p1-acc-2-1',
                       title: 'Part 1 — GAAP, Entity & Money Measurement Concepts',
                       duration: '16:10',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Business entity, going concern, and money measurement conventions.'
                     },
                     {
                       id: 'les-p1-acc-2-2',
                       title: 'Part 2 — Accrual, Matching & Conservatism Principles',
                       duration: '19:05',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Accrual recognition, expense matching, and prudence in financial reporting.'
                     }
                   ]
                 },
@@ -130,22 +141,28 @@
                       id: 'les-p1-acc-3-1',
                       title: 'Part 1 — Golden Rules & Journalising Transactions',
                       duration: '21:15',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Personal, real, and nominal account rules with solved journal entries.'
                     },
                     {
                       id: 'les-p1-acc-3-2',
                       title: 'Part 2 — Posting to Ledger Accounts & Balancing',
                       duration: '17:50',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Ledger folio posting, balancing brought-down and carried-down figures.'
                     },
                     {
                       id: 'les-p1-acc-3-3',
                       title: 'Part 3 — Preparing an Error-Free Trial Balance',
                       duration: '14:40',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Verifying arithmetical accuracy and spotting common ledger errors.'
                     }
                   ]
                 }
@@ -170,15 +187,19 @@
                       id: 'les-p1-bs-1-1',
                       title: 'Part 1 — Business, Profession & Employment Compared',
                       duration: '11:45',
+                      pricePaise: 19900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Economic vs. non-economic activities and characteristics of business.'
                     },
                     {
                       id: 'les-p1-bs-1-2',
                       title: 'Part 2 — Classification of Business Activities',
                       duration: '15:10',
+                      pricePaise: 19900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Industry, commerce, trade, and auxiliaries to trade.'
                     }
                   ]
                 },
@@ -192,15 +213,19 @@
                       id: 'les-p1-bs-2-1',
                       title: 'Part 1 — Sole Proprietorship & Partnership Essentials',
                       duration: '18:00',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Liability, registration, partnership deed, and types of partners.'
                     },
                     {
                       id: 'les-p1-bs-2-2',
                       title: 'Part 2 — Joint Stock Companies & Cooperative Societies',
                       duration: '20:25',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Private vs. public companies and cooperative principles.'
                     }
                   ]
                 },
@@ -214,8 +239,10 @@
                       id: 'les-p1-bs-3-1',
                       title: 'Part 1 — Banking, Insurance & Warehousing',
                       duration: '16:30',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Principles of insurance, e-banking services, and logistics.'
                     }
                   ]
                 }
@@ -240,15 +267,19 @@
                       id: 'les-p1-eco-1-1',
                       title: 'Part 1 — Primary vs. Secondary Data & Sampling',
                       duration: '13:15',
+                      pricePaise: 19900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Census vs. sample methods and questionnaire design.'
                     },
                     {
                       id: 'les-p1-eco-1-2',
                       title: 'Part 2 — Frequency Distributions & Diagrams',
                       duration: '17:20',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Bar charts, histograms, ogives, and pie diagrams.'
                     }
                   ]
                 },
@@ -262,15 +293,19 @@
                       id: 'les-p1-eco-2-1',
                       title: 'Part 1 — Mean, Median & Mode Problem Solving',
                       duration: '22:10',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Grouped and ungrouped series calculations.'
                     },
                     {
                       id: 'les-p1-eco-2-2',
                       title: 'Part 2 — Standard Deviation & Correlation Basics',
                       duration: '19:40',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Karl Pearson and Spearman rank correlation.'
                     }
                   ]
                 }
@@ -295,15 +330,19 @@
                       id: 'les-p1-math-1-1',
                       title: 'Part 1 — Set Operations & Venn Diagrams',
                       duration: '14:05',
+                      pricePaise: 19900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Union, intersection, complements, and De Morgan laws.'
                     },
                     {
                       id: 'les-p1-math-1-2',
                       title: 'Part 2 — Domain, Range & Real Functions',
                       duration: '18:30',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Linear, quadratic, and modulus function graphs.'
                     }
                   ]
                 },
@@ -317,8 +356,10 @@
                       id: 'les-p1-math-2-1',
                       title: 'Part 1 — Arithmetic & Geometric Progressions',
                       duration: '20:15',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'nth term, sum of n terms, and compound growth applications.'
                     }
                   ]
                 }
@@ -366,15 +407,19 @@
                       id: 'les-p2-acc-1-1',
                       title: 'Part 1 — Profit & Loss Appropriation Account',
                       duration: '15:40',
+                      pricePaise: 24900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Interest on capital, drawings, and partner salary adjustments.'
                     },
                     {
                       id: 'les-p2-acc-1-2',
                       title: 'Part 2 — Valuation & Treatment of Goodwill',
                       duration: '19:15',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Average profit, super profit, and capitalisation methods.'
                     }
                   ]
                 },
@@ -388,8 +433,10 @@
                       id: 'les-p2-acc-2-1',
                       title: 'Part 1 — Revaluation Account & Capital Adjustments',
                       duration: '23:10',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Sacrificing ratio, gaining ratio, and realisation entries.'
                     }
                   ]
                 },
@@ -403,8 +450,10 @@
                       id: 'les-p2-acc-3-1',
                       title: 'Part 1 — Issue & Forfeiture of Shares',
                       duration: '21:05',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Pro-rata allotment, calls-in-arrears, and reissue entries.'
                     }
                   ]
                 }
@@ -429,8 +478,10 @@
                       id: 'les-p2-bs-1-1',
                       title: 'Part 1 — 14 Principles of Management Explained',
                       duration: '14:25',
+                      pricePaise: 19900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Unity of command, scalar chain, and scientific management.'
                     }
                   ]
                 },
@@ -444,8 +495,10 @@
                       id: 'les-p2-bs-2-1',
                       title: 'Part 1 — Capital Structure & Working Capital Decisions',
                       duration: '18:10',
+                      pricePaise: 24900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Trading on equity, dividend policy, and marketing mix.'
                     }
                   ]
                 }
@@ -493,15 +546,19 @@
                       id: 'les-bcom-fa-1-1',
                       title: 'Part 1 — Conceptual Framework & Accounting Standards',
                       duration: '16:20',
+                      pricePaise: 29900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Ind AS overview, accounting cycle, and GAAP principles.'
                     },
                     {
                       id: 'les-bcom-fa-1-2',
                       title: 'Part 2 — Journal, Ledger & Subsidiary Books',
                       duration: '20:45',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Cash book, purchase daybook, and ledger posting exercises.'
                     }
                   ]
                 },
@@ -515,8 +572,10 @@
                       id: 'les-bcom-fa-2-1',
                       title: 'Part 1 — Straight Line vs. Written Down Value Methods',
                       duration: '19:30',
+                      pricePaise: 34900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Asset disposal account and change in depreciation method.'
                     }
                   ]
                 },
@@ -530,8 +589,10 @@
                       id: 'les-bcom-fa-3-1',
                       title: 'Part 1 — Trading, P&L Account & Balance Sheet Problems',
                       duration: '24:50',
+                      pricePaise: 34900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Outstanding expenses, prepaid items, and bad debts reserve.'
                     }
                   ]
                 }
@@ -556,15 +617,19 @@
                       id: 'les-bcom-cl-1-1',
                       title: 'Part 1 — Offer, Acceptance & Valid Consideration',
                       duration: '15:10',
+                      pricePaise: 24900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Essentials of a valid contract under Section 10.'
                     },
                     {
                       id: 'les-bcom-cl-1-2',
                       title: 'Part 2 — Free Consent, Void Agreements & Remedies',
                       duration: '18:55',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Coercion, undue influence, breach, and damages.'
                     }
                   ]
                 },
@@ -578,8 +643,10 @@
                       id: 'les-bcom-cl-2-1',
                       title: 'Part 1 — Incorporation, MOA, AOA & Share Capital',
                       duration: '22:00',
+                      pricePaise: 34900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Doctrine of ultra vires, prospectus, and board meetings.'
                     }
                   ]
                 }
@@ -610,15 +677,19 @@
                       id: 'les-bcom-it-1-1',
                       title: 'Part 1 — Assessment Year, Previous Year & Scope of Income',
                       duration: '17:00',
+                      pricePaise: 34900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Assessee definitions and incidence of tax by residential status.'
                     },
                     {
                       id: 'les-bcom-it-1-2',
                       title: 'Part 2 — Determining Residential Status Problems',
                       duration: '21:30',
+                      pricePaise: 34900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Basic and additional conditions with solved FYUGP questions.'
                     }
                   ]
                 },
@@ -632,15 +703,19 @@
                       id: 'les-bcom-it-2-1',
                       title: 'Part 1 — Income from Salary & House Property',
                       duration: '25:15',
+                      pricePaise: 39900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'HRA, perquisites, GAV, NAV, and Section 24 deductions.'
                     },
                     {
                       id: 'les-bcom-it-2-2',
                       title: 'Part 2 — PGBP, Capital Gains & Other Sources',
                       duration: '26:40',
+                      pricePaise: 39900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Indexed cost of acquisition and gross total income.'
                     }
                   ]
                 }
@@ -688,8 +763,10 @@
                       id: 'les-bba-cost-1-1',
                       title: 'Part 1 — Elements of Cost & Cost Sheet Format',
                       duration: '14:50',
+                      pricePaise: 29900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Prime cost, works cost, cost of production, and tenders.'
                     }
                   ]
                 },
@@ -703,8 +780,10 @@
                       id: 'les-bba-cost-2-1',
                       title: 'Part 1 — P/V Ratio, BEP & Margin of Safety',
                       duration: '20:10',
+                      pricePaise: 34900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'CVP analysis and profit planning formulas.'
                     }
                   ]
                 }
@@ -735,8 +814,10 @@
                       id: 'les-bba-reg-1-1',
                       title: 'Part 1 — Conditions, Warranties & Unpaid Seller',
                       duration: '16:15',
+                      pricePaise: 29900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Caveat emptor, transfer of property, and consumer rights.'
                     }
                   ]
                 }
@@ -784,8 +865,10 @@
                       id: 'les-bca-acc-1-1',
                       title: 'Part 1 — Accounting Cycle & Ledger Overview',
                       duration: '13:45',
+                      pricePaise: 24900,
                       isFreePreview: true,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Journalizing, posting, and trial balance checks.'
                     }
                   ]
                 },
@@ -799,8 +882,10 @@
                       id: 'les-bca-acc-2-1',
                       title: 'Part 1 — Vouchers, Trial Balance & Reports',
                       duration: '17:30',
+                      pricePaise: 29900,
                       isFreePreview: false,
-                      youtubeId: ''
+                      youtubeId: '',
+                      notesSummary: 'Ledgers, voucher types, and automated financial reports.'
                     }
                   ]
                 }
@@ -827,7 +912,7 @@
   ];
 
   /* ------------------------------------------------------------------------
-     Query Helpers
+     Catalogue Query Helpers
      ------------------------------------------------------------------------ */
   function getPublishedProgrammes() {
     return PROGRAMMES
@@ -854,6 +939,74 @@
     return null;
   }
 
+  function findChapterHierarchy(programmeSlug, subjectSlug, moduleId, chapterId) {
+    var prog = programmeSlug ? getProgrammeBySlug(programmeSlug) : getPublishedProgrammes()[0];
+    if (!prog) return null;
+    var found = subjectSlug
+      ? getSubjectInProgramme(prog, subjectSlug)
+      : (prog.years && prog.years[0] && prog.years[0].subjects[0]
+          ? { year: prog.years[0], subject: prog.years[0].subjects[0] }
+          : null);
+    if (!found || !found.subject) return null;
+
+    var modules = found.subject.modules || [];
+    var mod = null;
+    var lesson = null;
+    for (var i = 0; i < modules.length; i += 1) {
+      if (!moduleId || modules[i].id === moduleId) {
+        var lessons = modules[i].lessons || [];
+        for (var j = 0; j < lessons.length; j += 1) {
+          if (!chapterId || lessons[j].id === chapterId) {
+            mod = modules[i];
+            lesson = lessons[j];
+            break;
+          }
+        }
+      }
+      if (lesson) break;
+    }
+
+    if (!mod || !lesson) return null;
+    return {
+      programme: prog,
+      year: found.year,
+      subject: found.subject,
+      module: mod,
+      chapter: lesson
+    };
+  }
+
+  function findItemById(itemId) {
+    var progs = getPublishedProgrammes();
+    for (var p = 0; p < progs.length; p += 1) {
+      var prog = progs[p];
+      var years = prog.years || [];
+      for (var y = 0; y < years.length; y += 1) {
+        var subs = years[y].subjects || [];
+        for (var s = 0; s < subs.length; s += 1) {
+          var sub = subs[s];
+          if (sub.id === itemId) {
+            return { type: 'subject', programme: prog, year: years[y], subject: sub };
+          }
+          var mods = sub.modules || [];
+          for (var m = 0; m < mods.length; m += 1) {
+            var mod = mods[m];
+            if (mod.id === itemId) {
+              return { type: 'module', programme: prog, year: years[y], subject: sub, module: mod };
+            }
+            var less = mod.lessons || [];
+            for (var l = 0; l < less.length; l += 1) {
+              if (less[l].id === itemId) {
+                return { type: 'chapter', programme: prog, year: years[y], subject: sub, module: mod, chapter: less[l] };
+              }
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   function countProgrammeSubjects(programme) {
     var total = 0;
     (programme.years || []).forEach(function (y) {
@@ -871,7 +1024,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Cart, Auth & Ownership Persistence (Safe localStorage Wrapper)
+     Storage Helpers
      ------------------------------------------------------------------------ */
   function readJson(key, fallback) {
     try {
@@ -886,10 +1039,186 @@
     try {
       global.localStorage.setItem(key, JSON.stringify(val));
     } catch (e) {
-      // Ignore storage quota / privacy mode errors cleanly
+      // Ignore storage errors cleanly
     }
   }
 
+  /* ------------------------------------------------------------------------
+     Auth, Verification, Role & Redirect Management
+     ------------------------------------------------------------------------ */
+  var DEFAULT_AUTH = {
+    isLoggedIn: false,
+    role: 'guest', // 'guest' | 'student' | 'admin'
+    name: '',
+    email: '',
+    phone: '',
+    mobileVerified: false,
+    verificationStatus: 'not_verified', // 'not_verified' | 'verification_required' | 'in_progress' | 'verified' | 'failed'
+    accountStatus: 'active', // 'active' | 'disabled'
+    mfaVerified: false,
+    sessionExpired: false,
+    authMethod: ''
+  };
+
+  function getAuthState() {
+    var stored = readJson(AUTH_STORAGE_KEY, null);
+    if (!stored || typeof stored !== 'object') {
+      return Object.assign({}, DEFAULT_AUTH);
+    }
+    return Object.assign({}, DEFAULT_AUTH, stored);
+  }
+
+  function saveAuthState(next) {
+    var merged = Object.assign({}, DEFAULT_AUTH, next || {});
+    if (!merged.isLoggedIn) {
+      merged.role = 'guest';
+      merged.mfaVerified = false;
+    }
+    writeJson(AUTH_STORAGE_KEY, merged);
+    if (global.GainNav && typeof global.GainNav.syncHeader === 'function') {
+      global.GainNav.syncHeader();
+    }
+    return merged;
+  }
+
+  function setAuthState(isLoggedIn, name, extra) {
+    var current = getAuthState();
+    return saveAuthState(
+      Object.assign(
+        {},
+        current,
+        {
+          isLoggedIn: Boolean(isLoggedIn),
+          role: isLoggedIn ? (extra && extra.role) || (current.role === 'admin' ? 'admin' : 'student') : 'guest',
+          name: name || current.name || 'Student',
+          sessionExpired: false
+        },
+        extra || {}
+      )
+    );
+  }
+
+  function logout() {
+    saveAuthState(Object.assign({}, DEFAULT_AUTH));
+  }
+
+  function sanitizeRedirect(rawUrl, fallback) {
+    var safeFallback = fallback || '../Student/dashboard.html';
+    if (!rawUrl || typeof rawUrl !== 'string') return safeFallback;
+    var trimmed = rawUrl.trim();
+    // Allow only relative local paths inside Pages/ (block protocol/external URLs)
+    if (/^(https?:|javascript:|data:|\/\/)/i.test(trimmed)) {
+      return safeFallback;
+    }
+    if (trimmed.indexOf('..') === 0 || trimmed.indexOf('/') === 0 || /^[a-z0-9_.-]+\.html/i.test(trimmed)) {
+      return trimmed;
+    }
+    return safeFallback;
+  }
+
+  function buildRelativeReturnUrl() {
+    var path = global.location.pathname || '';
+    var search = global.location.search || '';
+    var match = path.match(/\/Pages\/([^/]+\/[^/]+)$/i);
+    if (match && match[1]) {
+      return '../' + match[1] + search;
+    }
+    var file = path.split('/').pop() || 'courses.html';
+    return '../Courses/' + file + search;
+  }
+
+  function buildAuthUrl(authFile, redirectTarget) {
+    var target = redirectTarget || buildRelativeReturnUrl();
+    return '../Auth/' + authFile + '?redirect=' + encodeURIComponent(target);
+  }
+
+  function setPendingOtp(payload) {
+    writeJson(PENDING_OTP_KEY, payload);
+  }
+
+  function getPendingOtp() {
+    return readJson(PENDING_OTP_KEY, null);
+  }
+
+  function clearPendingOtp() {
+    try {
+      global.localStorage.removeItem(PENDING_OTP_KEY);
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  function maskDestination(value, channel) {
+    var str = String(value || '').trim();
+    if (!str) return '';
+    if (channel === 'phone') {
+      var digits = str.replace(/\D/g, '');
+      if (digits.length >= 4) {
+        return '+91 ******' + digits.slice(-4);
+      }
+      return '******';
+    }
+    var parts = str.split('@');
+    if (parts.length !== 2) return str;
+    var local = parts[0];
+    var shown = local.slice(0, Math.min(2, local.length));
+    return shown + '***@' + parts[1];
+  }
+
+  /* ------------------------------------------------------------------------
+     Entitlements (Strict Hierarchy: Subject > Module > Chapter, No Upward)
+     ------------------------------------------------------------------------ */
+  function getOwnedIds() {
+    var list = readJson(OWNED_STORAGE_KEY, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function setOwnedIds(ids) {
+    writeJson(OWNED_STORAGE_KEY, Array.isArray(ids) ? ids : []);
+  }
+
+  function grantEntitlements(ids) {
+    var current = getOwnedIds().slice();
+    (ids || []).forEach(function (id) {
+      if (id && current.indexOf(id) === -1) {
+        current.push(id);
+      }
+    });
+    setOwnedIds(current);
+    return current;
+  }
+
+  /**
+   * Checks entitlement strictly downward:
+   * - Owning subjectId unlocks subject, all modules, and all chapters.
+   * - Owning moduleId unlocks that module and its chapters (NOT subject).
+   * - Owning chapterId unlocks ONLY that chapter (NOT module or subject).
+   */
+  function isItemOwned(itemId, subjectId, moduleId) {
+    var owned = getOwnedIds();
+    if (itemId && owned.indexOf(itemId) !== -1) return true;
+    if (moduleId && owned.indexOf(moduleId) !== -1) return true;
+    if (subjectId && owned.indexOf(subjectId) !== -1) return true;
+    return false;
+  }
+
+  function hasChapterAccess(subjectId, moduleId, chapterId) {
+    var auth = getAuthState();
+    if (!auth.isLoggedIn || auth.sessionExpired || auth.accountStatus === 'disabled') {
+      return { allowed: false, reason: 'unauthenticated' };
+    }
+    if (!auth.mobileVerified) {
+      return { allowed: false, reason: 'mobile_unverified' };
+    }
+    if (!isItemOwned(chapterId, subjectId, moduleId)) {
+      return { allowed: false, reason: 'not_entitled' };
+    }
+    return { allowed: true, reason: 'entitled' };
+  }
+
+  /* ------------------------------------------------------------------------
+     Cart Management
+     ------------------------------------------------------------------------ */
   function getCart() {
     var list = readJson(CART_STORAGE_KEY, []);
     return Array.isArray(list) ? list : [];
@@ -900,41 +1229,6 @@
     syncCartBadges();
   }
 
-  function getOwnedIds() {
-    var list = readJson(OWNED_STORAGE_KEY, []);
-    return Array.isArray(list) ? list : [];
-  }
-
-  function setOwnedIds(ids) {
-    writeJson(OWNED_STORAGE_KEY, Array.isArray(ids) ? ids : []);
-  }
-
-  function isItemOwned(itemId, subjectId) {
-    var owned = getOwnedIds();
-    return owned.indexOf(itemId) !== -1 || (subjectId && owned.indexOf(subjectId) !== -1);
-  }
-
-  function getAuthState() {
-    var state = readJson(AUTH_STORAGE_KEY, { isLoggedIn: false, name: 'Student' });
-    return state && typeof state.isLoggedIn === 'boolean'
-      ? state
-      : { isLoggedIn: false, name: 'Student' };
-  }
-
-  function setAuthState(isLoggedIn, name) {
-    writeJson(AUTH_STORAGE_KEY, {
-      isLoggedIn: Boolean(isLoggedIn),
-      name: name || 'Student'
-    });
-  }
-
-  /**
-   * Adds selected items to cart while enforcing GAINTCI deduplication:
-   * - Prevents duplicate entries
-   * - Adding a complete subject automatically removes any previously added
-   *   modules belonging to that subject
-   * - Skips modules if their complete subject is already in the cart
-   */
   function addItemsToCart(newItems) {
     var cart = getCart().slice();
     var replacedModulesCount = 0;
@@ -945,7 +1239,8 @@
       if (incoming.type === 'subject') {
         var beforeLen = cart.length;
         cart = cart.filter(function (existing) {
-          return !(existing.type === 'module' && existing.subjectId === incoming.subjectId);
+          return !(existing.type === 'module' && existing.subjectId === incoming.subjectId) &&
+                 !(existing.type === 'chapter' && existing.subjectId === incoming.subjectId);
         });
         replacedModulesCount += beforeLen - cart.length;
       }
@@ -954,9 +1249,20 @@
         var parentSubjectInCart = cart.some(function (existing) {
           return existing.type === 'subject' && existing.subjectId === incoming.subjectId;
         });
-        if (parentSubjectInCart) {
-          return;
-        }
+        if (parentSubjectInCart) return;
+        cart = cart.filter(function (existing) {
+          return !(existing.type === 'chapter' && existing.moduleId === incoming.itemId);
+        });
+      }
+
+      if (incoming.type === 'chapter') {
+        var parentOwnedOrInCart = cart.some(function (existing) {
+          return (
+            (existing.type === 'subject' && existing.subjectId === incoming.subjectId) ||
+            (existing.type === 'module' && existing.itemId === incoming.moduleId)
+          );
+        });
+        if (parentOwnedOrInCart) return;
       }
 
       var alreadyExists = cart.some(function (existing) {
@@ -1004,6 +1310,8 @@
     getPublishedProgrammes: getPublishedProgrammes,
     getProgrammeBySlug: getProgrammeBySlug,
     getSubjectInProgramme: getSubjectInProgramme,
+    findChapterHierarchy: findChapterHierarchy,
+    findItemById: findItemById,
     countProgrammeSubjects: countProgrammeSubjects,
     getCategoriesForPublished: getCategoriesForPublished,
     getCart: getCart,
@@ -1013,9 +1321,20 @@
     clearCart: clearCart,
     getOwnedIds: getOwnedIds,
     setOwnedIds: setOwnedIds,
+    grantEntitlements: grantEntitlements,
     isItemOwned: isItemOwned,
+    hasChapterAccess: hasChapterAccess,
     getAuthState: getAuthState,
+    saveAuthState: saveAuthState,
     setAuthState: setAuthState,
+    logout: logout,
+    sanitizeRedirect: sanitizeRedirect,
+    buildRelativeReturnUrl: buildRelativeReturnUrl,
+    buildAuthUrl: buildAuthUrl,
+    setPendingOtp: setPendingOtp,
+    getPendingOtp: getPendingOtp,
+    clearPendingOtp: clearPendingOtp,
+    maskDestination: maskDestination,
     syncCartBadges: syncCartBadges
   };
 })(window);

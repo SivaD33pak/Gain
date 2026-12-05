@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Mobile Number | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="../Courses/store.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body class="auth-body" data-auth-page="mobile-verify">
+
+  <header class="auth-topbar">
+    <div class="container auth-topbar-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+        </div>
+      </a>
+      <a id="mv-skip-link" href="../Student/dashboard.html" class="auth-back-link">Student Dashboard &rarr;</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+          <span class="auth-kicker" style="margin-bottom:0;">Mobile Verification</span>
+          <span id="mv-status-badge" class="status-badge status-badge--verification_required">Verification required</span>
+        </div>
+        <h1 class="auth-title">Verify your mobile number</h1>
+        <p class="auth-subtitle">
+          Verify your mobile number to continue to checkout and access protected paid learning content.
+        </p>
+      </div>
+
+      <div id="mv-alert" class="auth-alert is-hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Step 1: Enter Mobile Number -->
+      <form id="mv-phone-form" class="auth-form" novalidate>
+        <div class="auth-field">
+          <label for="mv-phone-input" class="auth-label">Mobile Number</label>
+          <input id="mv-phone-input" type="tel" class="auth-input" placeholder="Enter 10-digit mobile number" autocomplete="tel" required>
+          <span class="auth-hint">Mobile verification confirms your student contact number and is separate from course purchase entitlements.</span>
+        </div>
+        <button id="mv-send-otp-btn" type="submit" class="btn btn-primary auth-submit-btn">Send Verification OTP</button>
+      </form>
+
+      <!-- Step 2: Enter Mobile OTP -->
+      <form id="mv-otp-form" class="auth-form is-hidden" novalidate>
+        <div class="auth-field">
+          <div class="auth-label-row">
+            <label for="mv-otp-input" class="auth-label">OTP for <span id="mv-target-phone"></span></label>
+            <button id="mv-change-phone-btn" type="button" class="resend-btn">Change number</button>
+          </div>
+          <input
+            id="mv-otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            class="auth-input auth-input--otp"
+            placeholder="------"
+            required
+          >
+          <span class="auth-hint">Enter any 6 digits to verify (<code>000000</code> tests verification failure).</span>
+        </div>
+        <button id="mv-verify-btn" type="submit" class="btn btn-primary auth-submit-btn">Verify Mobile Number</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="auth-footer-note">
+    &copy; GAIN &ndash; The Commerce Institute &bull; Student Mobile Verification
+  </footer>
+
+</body>
+</html>

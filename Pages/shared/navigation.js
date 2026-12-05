@@ -1,17 +1,20 @@
 /* ==========================================================================
-   GAIN – The Commerce Institute | Shared Navigation & UX Controller
+   GAIN – The Commerce Institute | Shared Navigation, Auth Header & UX Controller
    Handles:
    1. Accessible mobile drawer (toggle, Escape, outside click, link click, resize)
-   2. Smooth anchor scrolling with sticky-header clearance
-   3. Hover/focus prefetching of sibling pages over HTTP(S)
-   4. Graceful fallback toast for unbuilt prototype routes (/cart, /register, etc.)
+   2. Dynamic header auth/cart state (Guest: Login & Sign Up; Student: My Learning; Admin: Admin Portal)
+   3. Smooth anchor scrolling with sticky-header clearance
+   4. Hover/focus prefetching of sibling pages over HTTP(S)
+   5. Route handling for /login, /register, and unbuilt legal prototype routes
    ========================================================================== */
 
-(function () {
+(function (global) {
   'use strict';
 
   var DESKTOP_BREAKPOINT = 1024;
   var HEADER_OFFSET = 84;
+  var AUTH_STORAGE_KEY = 'gaintci_auth_v1';
+  var CART_STORAGE_KEY = 'gaintci_cart_v1';
 
   /* ------------------------------------------------------------------------
      1. Mobile Navigation Drawer
@@ -39,7 +42,7 @@
     });
 
     drawer.addEventListener('click', function (event) {
-      if (event.target.closest('a')) {
+      if (event.target.closest('a, button')) {
         setDrawerState(false);
       }
     });
@@ -69,7 +72,142 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Hover / Focus Page Prefetching (HTTP/HTTPS only)
+     2. Shared Header Auth & Cart Sync
+     ------------------------------------------------------------------------ */
+  function readJson(key, fallback) {
+    try {
+      var raw = global.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function getRelativeReturnUrl() {
+    var path = global.location.pathname || '';
+    var search = global.location.search || '';
+    var match = path.match(/\/Pages\/([^/]+\/[^/]+)$/i);
+    if (match && match[1]) {
+      return '../' + match[1] + search;
+    }
+    return '../Home/homepage.html';
+  }
+
+  function cartSvgMarkup(cls) {
+    return (
+      '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="9" cy="20" r="1.5"/>' +
+        '<circle cx="18" cy="20" r="1.5"/>' +
+        '<path d="M2.5 3.5h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.8a1.5 1.5 0 0 0 1.45-1.15L21.5 7.5H6"/>' +
+      '</svg>'
+    );
+  }
+
+  function performLogout() {
+    if (global.GainStore && typeof global.GainStore.logout === 'function') {
+      global.GainStore.logout();
+    } else {
+      try {
+        global.localStorage.setItem(
+          AUTH_STORAGE_KEY,
+          JSON.stringify({ isLoggedIn: false, role: 'guest', mobileVerified: false })
+        );
+      } catch (e) {
+        // Ignore
+      }
+    }
+    var path = global.location.pathname || '';
+    if (/\/Pages\/(Student|Admin)\//i.test(path)) {
+      global.location.href = '../Auth/login.html';
+    } else {
+      syncHeader();
+    }
+  }
+
+  function syncHeader() {
+    var auth = readJson(AUTH_STORAGE_KEY, { isLoggedIn: false, role: 'guest' });
+    var cart = readJson(CART_STORAGE_KEY, []);
+    var cartCount = Array.isArray(cart) ? cart.length : 0;
+
+    var isSignedIn =
+      Boolean(auth && auth.isLoggedIn) &&
+      !auth.sessionExpired &&
+      auth.accountStatus !== 'disabled';
+    var isAdmin = isSignedIn && auth.role === 'admin' && auth.mfaVerified === true;
+
+    var path = global.location.pathname || '';
+    var isPublicCourseOrCart = /\/Pages\/(Courses|Cart)\//i.test(path);
+    var redirectSuffix = isPublicCourseOrCart
+      ? '?redirect=' + encodeURIComponent(getRelativeReturnUrl())
+      : '';
+
+    var desktopActions = document.querySelector('.site-header .desktop-actions');
+    var mobileActions = document.querySelector('.site-header .mobile-drawer-actions');
+    var isCartPage = /\/Pages\/Cart\//i.test(path);
+    var cartActiveClass = isCartPage ? ' btn-cart-icon--active' : '';
+
+    if (desktopActions && !desktopActions.hasAttribute('data-static-header')) {
+      var cartBtn =
+        '<a href="../Cart/cart.html" class="btn-cart-icon' + cartActiveClass + '" aria-label="View Cart" title="Cart">' +
+          cartSvgMarkup('') +
+          '<span class="cart-count-badge' + (cartCount === 0 ? ' is-hidden' : '') + '" data-cart-badge>' + cartCount + '</span>' +
+        '</a>';
+
+      if (isAdmin) {
+        desktopActions.innerHTML =
+          '<a href="../Admin/dashboard.html" class="btn btn-header btn-header-soft">Admin Portal</a>' +
+          '<button type="button" class="btn btn-header btn-header-outline" data-nav-logout>Logout</button>';
+      } else if (isSignedIn) {
+        var unverifiedDot = auth.mobileVerified
+          ? ''
+          : '<span class="nav-verify-dot" title="Mobile verification required" aria-hidden="true"></span>';
+        desktopActions.innerHTML =
+          cartBtn +
+          '<a href="../Student/dashboard.html" class="btn btn-header btn-header-soft">' +
+            '<span>My Learning</span>' +
+            unverifiedDot +
+          '</a>' +
+          '<button type="button" class="btn btn-header btn-header-outline" data-nav-logout>Logout</button>';
+      } else {
+        desktopActions.innerHTML =
+          cartBtn +
+          '<a href="../Auth/login.html' + redirectSuffix + '" class="btn btn-header btn-header-outline">Login</a>' +
+          '<a href="../Auth/signup.html' + redirectSuffix + '" class="btn btn-header btn-header-solid">Sign Up</a>';
+      }
+    }
+
+    if (mobileActions && !mobileActions.hasAttribute('data-static-header')) {
+      var mobileCart =
+        '<a href="../Cart/cart.html" class="btn btn-md btn-header-soft" aria-label="View Cart">' +
+          cartSvgMarkup('cart-svg') +
+          '<span>Cart</span>' +
+          '<span class="cart-count-inline' + (cartCount === 0 ? ' is-hidden' : '') + '" data-cart-badge>' + cartCount + '</span>' +
+        '</a>';
+
+      if (isAdmin) {
+        mobileActions.innerHTML =
+          '<a href="../Admin/dashboard.html" class="btn btn-md btn-header-soft">Admin Portal</a>' +
+          '<button type="button" class="btn btn-md btn-header-outline" data-nav-logout>Logout</button>';
+      } else if (isSignedIn) {
+        mobileActions.innerHTML =
+          mobileCart +
+          '<a href="../Student/dashboard.html" class="btn btn-md btn-header-solid">My Learning</a>' +
+          '<button type="button" class="btn btn-md btn-header-outline" data-nav-logout>Logout</button>';
+      } else {
+        mobileActions.innerHTML =
+          mobileCart +
+          '<a href="../Auth/login.html' + redirectSuffix + '" class="btn btn-md btn-header-outline">Login</a>' +
+          '<a href="../Auth/signup.html' + redirectSuffix + '" class="btn btn-md btn-header-solid mobile-get-started">Sign Up</a>';
+      }
+    }
+
+    document.querySelectorAll('[data-nav-logout]').forEach(function (btn) {
+      btn.addEventListener('click', performLogout);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Hover / Focus Page Prefetching (HTTP/HTTPS only)
      ------------------------------------------------------------------------ */
   var prefetched = {};
 
@@ -110,7 +248,7 @@
   );
 
   /* ------------------------------------------------------------------------
-     3. Prototype Route Notice Toast (for upcoming pages not yet created)
+     4. Prototype Route Notice Toast & Auth/Hash Link Handling
      ------------------------------------------------------------------------ */
   var toastEl = null;
   var toastTimer = null;
@@ -155,6 +293,18 @@
     var href = anchor.getAttribute('href');
     if (!href) return;
 
+    if (href === '/register') {
+      event.preventDefault();
+      global.location.href = '../Auth/signup.html';
+      return;
+    }
+
+    if (href === '/login') {
+      event.preventDefault();
+      global.location.href = '../Auth/login.html';
+      return;
+    }
+
     /* Smooth scroll for same-page hash links with sticky header offset */
     if (href.charAt(0) === '#' && href.length > 1) {
       var target = document.getElementById(href.slice(1));
@@ -186,4 +336,15 @@
       showRouteToast(label, href);
     }
   });
-})();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncHeader);
+  } else {
+    syncHeader();
+  }
+
+  global.GainNav = {
+    syncHeader: syncHeader,
+    logout: performLogout
+  };
+})(window);

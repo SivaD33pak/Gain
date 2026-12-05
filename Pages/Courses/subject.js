@@ -224,27 +224,40 @@
 
         var lessonsMarkup = lessons
           .map(function (les) {
-            var unlocked = modOwned || les.isFreePreview === true;
+            var chapterHref =
+              '../Student/learn.html?programme=' +
+              encodeURIComponent(programme.slug) +
+              '&subject=' +
+              encodeURIComponent(subject.slug) +
+              '&module=' +
+              encodeURIComponent(mod.id) +
+              '&chapter=' +
+              encodeURIComponent(les.id);
+            var unlocked = modOwned || store.isItemOwned(les.id, subject.id, mod.id) || les.isFreePreview === true;
             var statusIcon = unlocked
               ? '<svg class="lesson-status-icon lesson-status-icon--preview" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
               : '<svg class="lesson-status-icon lesson-status-icon--locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
             var statusControl = '';
-            if (modOwned) {
-              statusControl = '<span class="lesson-tag-preview">Unlocked</span>';
+            if (modOwned || store.isItemOwned(les.id, subject.id, mod.id)) {
+              statusControl =
+                '<span class="lesson-tag-preview">Unlocked</span>' +
+                '<a href="' + chapterHref + '" class="lesson-preview-btn">Open</a>';
             } else if (les.isFreePreview) {
               statusControl =
                 '<span class="lesson-tag-preview">Free preview</span>' +
                 '<button type="button" class="lesson-preview-btn" data-play-preview="true">Watch</button>';
             } else {
-              statusControl = '<span class="lesson-tag-locked">Locked</span>';
+              statusControl =
+                '<span class="lesson-tag-locked">Locked</span>' +
+                '<a href="' + chapterHref + '" class="lesson-preview-btn">Open Chapter</a>';
             }
 
             return (
               '<li class="lesson-row">' +
                 '<div class="lesson-left">' +
                   statusIcon +
-                  '<span class="lesson-title">' + store.escapeHtml(les.title) + '</span>' +
+                  '<a href="' + chapterHref + '" class="lesson-title" style="text-decoration:none;">' + store.escapeHtml(les.title) + '</a>' +
                 '</div>' +
                 '<div class="lesson-right">' +
                   (les.duration ? '<span class="lesson-duration">' + store.escapeHtml(les.duration) + '</span>' : '') +
@@ -435,7 +448,15 @@
 
   function handleContinueToCart() {
     if (isSubjectOwned()) {
-      window.location.href = '../Cart/cart.html';
+      var firstMod = modules[0];
+      var firstCh = firstMod && firstMod.lessons && firstMod.lessons[0];
+      window.location.href =
+        '../Student/learn.html?programme=' +
+        encodeURIComponent(programme.slug) +
+        '&subject=' +
+        encodeURIComponent(subject.slug) +
+        (firstMod ? '&module=' + encodeURIComponent(firstMod.id) : '') +
+        (firstCh ? '&chapter=' + encodeURIComponent(firstCh.id) : '');
       return;
     }
     var selected = getSelectedPurchaseItems();

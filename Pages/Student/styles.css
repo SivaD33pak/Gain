@@ -1,0 +1,327 @@
+/* ==========================================================================
+   GAIN – The Commerce Institute | Student Portal & Chapter Learning Styles
+   ========================================================================== */
+
+.portal-main {
+  flex: 1;
+  background-color: var(--slate-surface);
+  padding: 28px 0 64px;
+}
+
+.portal-header-bar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--divider-slate);
+  padding: 24px 0;
+}
+
+.portal-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portal-tabs {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portal-tab {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--muted-border);
+  background-color: var(--white);
+  color: var(--brand-navy);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.portal-tab[aria-selected="true"] {
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: var(--white);
+}
+
+.verify-banner {
+  margin-bottom: 24px;
+  border-radius: 14px;
+  border: 1px solid #FDE68A;
+  background-color: #FFFBEB;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.verify-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 680px;
+}
+
+.verify-banner-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #78350F;
+}
+
+.verify-banner-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #92400E;
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .learning-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.learning-card {
+  background-color: var(--white);
+  border: 1px solid var(--divider-slate);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.learning-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.learning-type-badge {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background-color: var(--ice-blue);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.learning-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.learning-card-meta {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--slate-body);
+}
+
+.learning-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-slate);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Profile Overview Card */
+.profile-card {
+  background-color: var(--white);
+  border: 1px solid var(--divider-slate);
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .profile-rows {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.profile-field {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--slate-surface);
+  border: 1px solid var(--divider-slate);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-body);
+}
+
+.profile-field-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--brand-navy);
+}
+
+/* Protected Chapter Learning Layout */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .learn-grid {
+    grid-template-columns: 1.65fr 1fr;
+    gap: 28px;
+  }
+}
+
+.learn-player-card,
+.learn-sidebar-card,
+.locked-gate-card {
+  background-color: var(--white);
+  border: 1px solid var(--divider-slate);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.learn-player-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.learn-doc-box {
+  border-radius: 12px;
+  border: 1px solid var(--muted-border);
+  background-color: var(--slate-surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.learn-sidebar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-module-group {
+  border-top: 1px solid var(--divider-slate);
+  padding-top: 12px;
+}
+
+.sidebar-module-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 8px;
+}
+
+.sidebar-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-chapter-link {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-slate);
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--brand-navy);
+}
+
+.sidebar-chapter-link:hover {
+  background-color: var(--ice-blue);
+}
+
+.sidebar-chapter-link.is-active {
+  border-color: var(--brand-blue);
+  background-color: #EFF6FF;
+  font-weight: 600;
+}
+
+.locked-gate-card {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.locked-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--ice-blue);
+  color: var(--brand-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locked-icon-circle--warn {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.locked-icon-circle--error {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.locked-icon-circle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.unlock-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unlock-option-row {
+  border-radius: 12px;
+  border: 1px solid var(--muted-border);
+  background-color: var(--slate-surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

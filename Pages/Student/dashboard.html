@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard &amp; My Learning | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="../Courses/styles.css">
+  <link rel="stylesheet" href="../Auth/auth.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/navigation.js" defer></script>
+  <script src="../Courses/store.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="../Home/homepage.html" class="nav-link">Home</a>
+        <a href="../About/about.html" class="nav-link">About</a>
+        <a href="../Courses/courses.html" class="nav-link">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="desktop-actions">
+        <!-- Synced dynamically by navigation.js -->
+      </div>
+
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="../Home/homepage.html" class="mobile-nav-item">Home</a>
+        <a href="../About/about.html" class="mobile-nav-item">About</a>
+        <a href="../Courses/courses.html" class="mobile-nav-item">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="mobile-nav-item">Contact</a>
+        <div class="mobile-drawer-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="portal-header-bar">
+    <div class="container">
+      <div class="portal-header-flex">
+        <div>
+          <h1 id="student-greeting" class="page-title">Student Dashboard</h1>
+          <p class="page-subtitle">Manage your purchased subjects, modules, and mobile verification status.</p>
+        </div>
+        <span id="header-verify-badge" class="status-badge status-badge--not_verified">Not verified</span>
+      </div>
+
+      <div class="portal-tabs" role="tablist" aria-label="Student account sections">
+        <button type="button" class="portal-tab" role="tab" aria-selected="true" data-student-tab="learning">My Learning</button>
+        <button type="button" class="portal-tab" role="tab" aria-selected="false" data-student-tab="account">Account &amp; Verification</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="portal-main">
+    <div class="container">
+      <!-- Session Expired / Disabled Gate (shown instead of protected data if invalid) -->
+      <div id="student-session-gate" class="locked-gate-card is-hidden" role="alert">
+        <div class="locked-icon-circle locked-icon-circle--warn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h2 id="session-gate-title" class="auth-title">Session expired</h2>
+        <p id="session-gate-copy" class="auth-subtitle">Your session has expired. Please sign in again to continue.</p>
+        <div>
+          <a href="../Auth/login.html?reason=session_expired&redirect=../Student/dashboard.html" class="btn btn-primary btn-md-pad">Sign In Again</a>
+        </div>
+      </div>
+
+      <!-- Protected Dashboard Body -->
+      <div id="student-dashboard-body" class="is-hidden">
+        <!-- Mobile Verification Prompt -->
+        <div id="mobile-verify-banner" class="verify-banner is-hidden" role="region" aria-label="Mobile verification status">
+          <div class="verify-banner-copy">
+            <h2 class="verify-banner-title">Mobile verification required for checkout &amp; paid lessons</h2>
+            <p class="verify-banner-desc">
+              Verify your mobile number to continue to checkout and unlock protected paid learning content.
+            </p>
+          </div>
+          <a href="../Auth/mobile-verify.html?redirect=../Student/dashboard.html" class="btn btn-primary btn-md-pad">Verify Mobile</a>
+        </div>
+
+        <!-- Tab 1: My Learning -->
+        <section id="tab-panel-learning" aria-label="My Learning">
+          <div id="purchased-empty" class="state-box state-box--empty is-hidden">
+            <div class="state-inner">
+              <h2 class="state-title">No purchased courses yet</h2>
+              <p class="state-copy">Browse our commerce programmes and unlock a complete subject, module, or individual chapter.</p>
+              <div class="state-actions">
+                <a href="../Courses/courses.html" class="btn btn-primary btn-md-pad">Explore Courses</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="purchased-grid" class="learning-grid">
+            <!-- Populated by dashboard.js -->
+          </div>
+        </section>
+
+        <!-- Tab 2: Account & Verification -->
+        <section id="tab-panel-account" class="is-hidden" aria-label="Account profile and verification">
+          <div class="profile-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <h2 class="curriculum-heading">Account Overview</h2>
+              <span id="profile-verify-badge" class="status-badge status-badge--not_verified">Not verified</span>
+            </div>
+
+            <div class="profile-rows">
+              <div class="profile-field">
+                <span class="profile-field-label">Full Name</span>
+                <span id="profile-name" class="profile-field-value">&mdash;</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label">Email Address</span>
+                <span id="profile-email" class="profile-field-value">&mdash;</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label">Mobile Number</span>
+                <span id="profile-phone" class="profile-field-value">&mdash;</span>
+              </div>
+              <div class="profile-field">
+                <span class="profile-field-label">Account Role</span>
+                <span class="profile-field-value">Student (Backend Assigned)</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="profile-verify-cta" href="../Auth/mobile-verify.html?redirect=../Student/dashboard.html" class="btn btn-primary btn-md-pad">Verify Mobile Number</a>
+              <button id="profile-logout-btn" type="button" class="btn btn-secondary btn-md-pad">Logout</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prototype Flow Tester -->
+        <details class="demo-bar demo-bar--wide">
+          <summary>Prototype Authorization &amp; Entitlement Tester</summary>
+          <div class="demo-bar-actions">
+            <button type="button" class="demo-chip-btn" data-demo-student="toggle-mobile">Toggle Mobile Verified / Unverified</button>
+            <button type="button" class="demo-chip-btn" data-demo-student="grant-module">Grant Sample Module (Module 1)</button>
+            <button type="button" class="demo-chip-btn" data-demo-student="grant-chapter">Grant Single Chapter (Part 2)</button>
+            <button type="button" class="demo-chip-btn" data-demo-student="clear-owned">Clear Purchases</button>
+            <button type="button" class="demo-chip-btn" data-demo-student="expire-session">Simulate Session Expired</button>
+            <a href="../Admin/dashboard.html" class="demo-chip-btn">Test Student &rarr; Admin Access Denied</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="border-top:0; padding-top:0;">
+        <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
+        <p>Student Learning Portal</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

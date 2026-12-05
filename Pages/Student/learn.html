@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protected Chapter Learning | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="../Courses/styles.css">
+  <link rel="stylesheet" href="../Auth/auth.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../shared/navigation.js" defer></script>
+  <script src="../Courses/store.js" defer></script>
+  <script src="learn.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+          <span class="brand-tagline">Your Path to Commerce Excellence</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="desktop-nav">
+        <a href="../Home/homepage.html" class="nav-link">Home</a>
+        <a href="../About/about.html" class="nav-link">About</a>
+        <a href="../Courses/courses.html" class="nav-link">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="desktop-actions"></div>
+
+      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="mobile-menu-toggle">
+        <svg id="icon-menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icon-menu-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer is-hidden">
+      <nav aria-label="Mobile navigation" class="mobile-nav-list">
+        <a href="../Home/homepage.html" class="mobile-nav-item">Home</a>
+        <a href="../About/about.html" class="mobile-nav-item">About</a>
+        <a href="../Courses/courses.html" class="mobile-nav-item">Courses</a>
+        <a href="../Home/homepage.html#get-in-touch" class="mobile-nav-item">Contact</a>
+        <div class="mobile-drawer-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="course-page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="../Home/homepage.html" class="breadcrumb-link">Home</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li><a href="dashboard.html" class="breadcrumb-link">My Learning</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li><a id="learn-subject-crumb" href="../Courses/subject.html" class="breadcrumb-link">Subject</a></li>
+          <li class="breadcrumb-sep" aria-hidden="true">/</li>
+          <li id="learn-chapter-crumb" class="breadcrumb-current" aria-current="page">Chapter</li>
+        </ol>
+      </nav>
+      <h1 id="learn-title" class="page-title">Loading lesson&hellip;</h1>
+      <p id="learn-subtitle" class="page-subtitle"></p>
+    </div>
+  </section>
+
+  <main class="portal-main">
+    <div class="container">
+      <!-- Gate State: Session Expired / Mobile Unverified / Locked Content / Not Found -->
+      <div id="learn-gate-container" class="is-hidden"></div>
+
+      <!-- Authorized Protected Chapter Learning View -->
+      <div id="learn-authorized-view" class="learn-grid is-hidden">
+        <div class="learn-player-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <span id="learn-access-badge" class="status-badge status-badge--verified">Authorized</span>
+            <span id="learn-duration-label" class="subject-count-text"></span>
+          </div>
+
+          <div class="preview-player-frame" aria-label="Protected lesson video">
+            <div class="preview-ready-card">
+              <span class="preview-badge">Protected Lesson Unlocked</span>
+              <p id="learn-player-title" class="preview-player-title"></p>
+              <p id="learn-player-notes" class="preview-player-note"></p>
+            </div>
+          </div>
+
+          <div class="learn-doc-box">
+            <div>
+              <strong style="display:block; font-size:14.5px; color:var(--brand-navy);">Protected Study Notes (PDF)</strong>
+              <span style="font-size:13px; color:var(--slate-body);">Delivered via short-lived signed URL after server-side entitlement verification.</span>
+            </div>
+            <button id="learn-pdf-btn" type="button" class="btn btn-secondary btn-md-pad">Download Study PDF</button>
+          </div>
+        </div>
+
+        <aside class="learn-sidebar-card" aria-label="Subject curriculum">
+          <h2 class="summary-heading">Course Chapters</h2>
+          <p class="auth-hint" style="margin-top:-6px;">
+            Access follows purchase hierarchy: Subject unlocks all chapters; Module unlocks its chapters; Chapter unlocks only itself.
+          </p>
+          <div id="learn-sidebar-tree"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-bottom" style="border-top:0; padding-top:0;">
+        <p>&copy; GAIN &ndash; The Commerce Institute. All rights reserved. Kerala, India.</p>
+        <p>Protected Learning Interface</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

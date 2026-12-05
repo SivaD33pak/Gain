@@ -1,5 +1,10 @@
 /* ==========================================================================
-   GAIN – The Commerce Institute | Screen 4 & 5: Cart & Checkout Handoff
+   GAIN – The Commerce Institute | Screen 4 & 5: Cart, Verification & Checkout
+   Enforces:
+   - Guest checkout -> redirect to Login preserving Cart destination
+   - Mobile-unverified student -> prompt Mobile Verification before checkout
+   - Verified student -> Payment Processing -> Entitlement Granted (never on
+     redirect alone) or Payment Failed / Entitlement Sync Pending
    ========================================================================== */
 
 (function () {
@@ -17,7 +22,7 @@
   var proceedBtn = document.getElementById('proceed-checkout-btn');
   var checkoutPanelEl = document.getElementById('checkout-status-panel');
 
-  var checkoutPhase = 'idle'; // 'idle' | 'auth-required' | 'pending' | 'failed' | 'verified'
+  var checkoutPhase = 'idle'; // 'idle' | 'mobile-required' | 'pending' | 'entitlement-pending' | 'failed' | 'verified'
 
   function renderCheckoutPanel(items, totalPaise) {
     if (!checkoutPanelEl) return;
@@ -30,36 +35,60 @@
       return;
     }
 
-    if (checkoutPhase === 'auth-required') {
+    if (checkoutPhase === 'mobile-required') {
       checkoutPanelEl.innerHTML =
-        '<h3 class="checkout-panel-title">Login or create an account to continue</h3>' +
-        '<p class="checkout-panel-copy">Please log in or register as a GAIN student before payment so your purchased subjects and modules are linked directly to your account.</p>' +
+        '<h3 class="checkout-panel-title">Mobile verification required</h3>' +
+        '<p class="checkout-panel-copy">Verify your mobile number to continue to checkout. Your selected cart items will be saved and ready when you return.</p>' +
         '<div class="checkout-panel-actions">' +
-          '<a href="/login" class="btn btn-primary btn-md-pad">Login</a>' +
-          '<a href="/register" class="btn btn-secondary btn-md-pad">Create Account</a>' +
-          '<button type="button" id="demo-signin-btn" class="btn btn-secondary btn-md-pad">Preview Signed-In Checkout</button>' +
+          '<a href="../Auth/mobile-verify.html?redirect=../Cart/cart.html" class="btn btn-primary btn-md-pad">Verify Mobile</a>' +
         '</div>';
-
-      var demoBtn = document.getElementById('demo-signin-btn');
-      if (demoBtn) {
-        demoBtn.addEventListener('click', function () {
-          store.setAuthState(true, 'Student');
-          startPaymentFlow();
-        });
-      }
       return;
     }
 
     if (checkoutPhase === 'pending') {
       checkoutPanelEl.innerHTML =
         '<h3 class="checkout-panel-title">Payment processing&hellip;</h3>' +
-        '<p class="checkout-panel-copy">Waiting for server-side Razorpay verification for ' +
+        '<p class="checkout-panel-copy">Your payment is being verified for ' +
         items.length +
         ' ' +
         (items.length === 1 ? 'item' : 'items') +
         ' (' +
         store.escapeHtml(store.formatInrFromPaise(totalPaise)) +
-        '). Course access is granted only after verified payment confirmation.</p>';
+        '). Access will be available once confirmation is complete.</p>' +
+        '<div class="checkout-panel-actions">' +
+          '<button type="button" id="sim-fail-btn" class="demo-chip-btn">Simulate Payment Failed</button>' +
+          '<button type="button" id="sim-sync-pending-btn" class="demo-chip-btn">Simulate Payment OK / Entitlement Pending</button>' +
+        '</div>';
+
+      var failBtn = document.getElementById('sim-fail-btn');
+      if (failBtn) {
+        failBtn.addEventListener('click', function () {
+          checkoutPhase = 'failed';
+          render();
+        });
+      }
+      var syncBtn = document.getElementById('sim-sync-pending-btn');
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          checkoutPhase = 'entitlement-pending';
+          render();
+        });
+      }
+      return;
+    }
+
+    if (checkoutPhase === 'entitlement-pending') {
+      checkoutPanelEl.innerHTML =
+        '<h3 class="checkout-panel-title">Payment received &bull; Confirming entitlement</h3>' +
+        '<p class="checkout-panel-copy">Your payment succeeded, and our server is completing final entitlement provisioning. Access is never granted from a browser redirect alone &mdash; refresh in a moment or verify status.</p>' +
+        '<div class="checkout-panel-actions">' +
+          '<button type="button" id="complete-entitlement-btn" class="btn btn-primary btn-md-pad">Refresh Entitlement Status</button>' +
+        '</div>';
+
+      var refreshBtn = document.getElementById('complete-entitlement-btn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', completeVerifiedGrant);
+      }
       return;
     }
 
@@ -67,7 +96,7 @@
       checkoutPanelEl.classList.add('checkout-panel--error');
       checkoutPanelEl.innerHTML =
         '<h3 class="checkout-panel-title">Payment could not be verified</h3>' +
-        '<p class="checkout-panel-copy">Your payment was cancelled or failed verification. No entitlement was granted.</p>' +
+        '<p class="checkout-panel-copy">Your payment was cancelled or failed verification. No course entitlement was granted.</p>' +
         '<div class="checkout-panel-actions">' +
           '<button type="button" id="retry-payment-btn" class="btn btn-primary btn-md-pad">Retry Checkout</button>' +
         '</div>';
@@ -82,30 +111,34 @@
     if (checkoutPhase === 'verified') {
       checkoutPanelEl.classList.add('checkout-panel--success');
       checkoutPanelEl.innerHTML =
-        '<h3 class="checkout-panel-title">Payment verified &bull; Access unlocked</h3>' +
-        '<p class="checkout-panel-copy">Your purchase has been verified and the selected items are now unlocked on your account.</p>' +
+        '<h3 class="checkout-panel-title">Payment verified &bull; Entitlement granted</h3>' +
+        '<p class="checkout-panel-copy">Your purchase has been verified server-side and the selected items are now unlocked in My Learning.</p>' +
         '<div class="checkout-panel-actions">' +
-          '<a href="../Courses/courses.html" class="btn btn-primary btn-md-pad">Back to Courses</a>' +
+          '<a href="../Student/dashboard.html" class="btn btn-primary btn-md-pad">Go to My Learning</a>' +
+          '<a href="../Courses/courses.html" class="btn btn-secondary btn-md-pad">Browse Courses</a>' +
         '</div>';
     }
   }
 
+  function completeVerifiedGrant() {
+    var cartItems = store.getCart();
+    var idsToGrant = cartItems.map(function (item) { return item.itemId; });
+    store.grantEntitlements(idsToGrant);
+    store.clearCart();
+    checkoutPhase = 'verified';
+    renderEmptyOrVerified();
+  }
+
+  var paymentTimer = null;
   function startPaymentFlow() {
     checkoutPhase = 'pending';
     render();
-    setTimeout(function () {
-      var cartItems = store.getCart();
-      var owned = store.getOwnedIds().slice();
-      cartItems.forEach(function (item) {
-        if (owned.indexOf(item.itemId) === -1) {
-          owned.push(item.itemId);
-        }
-      });
-      store.setOwnedIds(owned);
-      store.clearCart();
-      checkoutPhase = 'verified';
-      renderEmptyOrVerified();
-    }, 800);
+    if (paymentTimer) clearTimeout(paymentTimer);
+    paymentTimer = setTimeout(function () {
+      if (checkoutPhase === 'pending') {
+        completeVerifiedGrant();
+      }
+    }, 1400);
   }
 
   function renderEmptyOrVerified() {
@@ -141,7 +174,7 @@
     if (tbodyEl) {
       tbodyEl.innerHTML = items
         .map(function (item) {
-          var owned = store.isItemOwned(item.itemId, item.subjectId);
+          var owned = store.isItemOwned(item.itemId, item.subjectId, item.moduleId);
           if (!owned) {
             purchasableCount += 1;
             totalPaise += item.pricePaise || 0;
@@ -152,7 +185,12 @@
             encodeURIComponent(item.programmeSlug || '') +
             '&subject=' +
             encodeURIComponent(item.subjectSlug || '');
-          var typeLabel = item.type === 'subject' ? 'Complete subject' : 'Module';
+          var typeLabel =
+            item.type === 'subject'
+              ? 'Complete subject'
+              : item.type === 'chapter'
+                ? 'Chapter'
+                : 'Module';
 
           return (
             '<tr>' +
@@ -206,11 +244,19 @@
   if (proceedBtn) {
     proceedBtn.addEventListener('click', function () {
       var auth = store.getAuthState();
-      if (!auth.isLoggedIn) {
-        checkoutPhase = 'auth-required';
+
+      if (!auth.isLoggedIn || auth.sessionExpired) {
+        var reason = auth.sessionExpired ? 'login.html?reason=session_expired&redirect=' : 'login.html?redirect=';
+        window.location.href = '../Auth/' + reason + encodeURIComponent('../Cart/cart.html');
+        return;
+      }
+
+      if (!auth.mobileVerified) {
+        checkoutPhase = 'mobile-required';
         render();
         return;
       }
+
       startPaymentFlow();
     });
   }

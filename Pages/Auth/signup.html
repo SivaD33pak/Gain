@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Sign Up | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="../Courses/store.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body class="auth-body" data-auth-page="signup">
+
+  <header class="auth-topbar">
+    <div class="container auth-topbar-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">THE COMMERCE INSTITUTE</span>
+        </div>
+      </a>
+      <a href="../Courses/courses.html" class="auth-back-link">&larr; Browse Courses</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-kicker">Student Registration</span>
+        <h1 class="auth-title">Create your student account</h1>
+        <p class="auth-subtitle">Register to purchase subjects or modules and track your learning progress.</p>
+      </div>
+
+      <div id="signup-alert" class="auth-alert is-hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Focused Registration Method Selector (Public registration always assigns Student role) -->
+      <div class="method-tabs" role="tablist" aria-label="Choose registration method">
+        <button type="button" class="method-tab" role="tab" aria-selected="true" data-signup-tab="email-password">Email + Password</button>
+        <button type="button" class="method-tab" role="tab" aria-selected="false" data-signup-tab="email-otp">Email OTP</button>
+        <button type="button" class="method-tab" role="tab" aria-selected="false" data-signup-tab="phone-otp">Phone + OTP</button>
+      </div>
+
+      <label class="auth-checkbox-row" style="margin-bottom: 18px;">
+        <input id="signup-terms" type="checkbox" checked>
+        <span>I agree to GAIN&rsquo;s <a href="/terms" class="auth-inline-link">Terms &amp; Conditions</a> and <a href="/privacy-policy" class="auth-inline-link">Privacy Policy</a>.</span>
+      </label>
+
+      <!-- Method 1: Email + Password -->
+      <form id="signup-password-form" class="auth-form" data-signup-panel="email-password" novalidate>
+        <div class="auth-field">
+          <label for="signup-name" class="auth-label">Full Name</label>
+          <input id="signup-name" type="text" class="auth-input" placeholder="Your full name" autocomplete="name" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="signup-email" class="auth-label">Email Address</label>
+          <input id="signup-email" type="email" class="auth-input" placeholder="student@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="signup-password" class="auth-label">Password</label>
+          <div class="auth-input-wrap">
+            <input id="signup-password" type="password" class="auth-input auth-input--with-toggle" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+            <button type="button" class="password-toggle-btn" data-toggle-password="signup-password" aria-pressed="false">Show</button>
+          </div>
+          <span class="auth-hint">After registering with email, you will be prompted to verify your mobile number.</span>
+        </div>
+
+        <button id="signup-password-submit" type="submit" class="btn btn-primary auth-submit-btn">Create Student Account</button>
+      </form>
+
+      <!-- Method 2: Email OTP -->
+      <form id="signup-email-otp-form" class="auth-form is-hidden" data-signup-panel="email-otp" novalidate>
+        <div class="auth-field">
+          <label for="signup-eotp-name" class="auth-label">Full Name</label>
+          <input id="signup-eotp-name" type="text" class="auth-input" placeholder="Your full name" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="signup-eotp-email" class="auth-label">Email Address</label>
+          <input id="signup-eotp-email" type="email" class="auth-input" placeholder="student@example.com" autocomplete="email" required>
+          <span class="auth-hint">We will send an email verification code, followed by mobile verification.</span>
+        </div>
+        <button id="signup-eotp-submit" type="submit" class="btn btn-primary auth-submit-btn">Continue with Email OTP</button>
+      </form>
+
+      <!-- Method 3: Phone + OTP -->
+      <form id="signup-phone-otp-form" class="auth-form is-hidden" data-signup-panel="phone-otp" novalidate>
+        <div class="auth-field">
+          <label for="signup-potp-name" class="auth-label">Full Name</label>
+          <input id="signup-potp-name" type="text" class="auth-input" placeholder="Your full name" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="signup-potp-phone" class="auth-label">Mobile Number</label>
+          <input id="signup-potp-phone" type="tel" class="auth-input" placeholder="10-digit mobile number" autocomplete="tel" required>
+          <span class="auth-hint">Registering with Phone OTP verifies your mobile number in one step.</span>
+        </div>
+        <button id="signup-potp-submit" type="submit" class="btn btn-primary auth-submit-btn">Send Mobile OTP</button>
+      </form>
+
+      <div class="auth-divider">or</div>
+
+      <button id="signup-google-btn" type="button" class="btn-google">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.5 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.55-5.17 3.55-8.88Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.88-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.26v3.1A12 12 0 0 0 12 24Z"/>
+          <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.28v-3.1H1.26A12 12 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.01-3.1Z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.26 6.62l4.01 3.1C6.22 6.87 8.87 4.76 12 4.76Z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="auth-footer-links">
+        <span>Already have a student account? <a href="login.html" class="auth-inline-link" data-preserve-redirect>Login</a></span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-footer-note">
+    &copy; GAIN &ndash; The Commerce Institute &bull; Student Accounts Only
+  </footer>
+
+</body>
+</html>

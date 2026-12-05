@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Login | GAIN – The Commerce Institute</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../Assets/Logo/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Sans:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Home/styles.css">
+  <link rel="stylesheet" href="../Auth/auth.css">
+  <script src="../Courses/store.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="auth-body" data-admin-page="login">
+
+  <header class="auth-topbar">
+    <div class="container auth-topbar-inner">
+      <a href="../Home/homepage.html" class="brand-lockup" aria-label="GAIN – The Commerce Institute Home">
+        <img src="../../Assets/Logo/Logo.png" alt="" class="brand-logo-mark" aria-hidden="true">
+        <div class="brand-text">
+          <img src="../../Assets/Logo/GAIN.png" alt="GAIN" class="brand-wordmark">
+          <span class="brand-sub">ADMINISTRATOR PORTAL</span>
+        </div>
+      </a>
+      <a href="../Auth/login.html" class="auth-back-link">Student Login &rarr;</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-kicker auth-kicker--admin">Restricted Admin Access</span>
+        <h1 id="admin-login-title" class="auth-title">Administrator Sign In</h1>
+        <p id="admin-login-sub" class="auth-subtitle">
+          Authorized administrators only. Mandatory multi-factor authentication (MFA) is required after sign-in.
+        </p>
+      </div>
+
+      <div id="admin-alert" class="auth-alert is-hidden" role="alert" aria-live="polite"></div>
+
+      <!-- Step 1: Admin Credentials -->
+      <form id="admin-creds-form" class="auth-form" novalidate>
+        <div class="auth-field">
+          <label for="admin-email" class="auth-label">Administrator Email</label>
+          <input id="admin-email" type="email" class="auth-input" placeholder="admin@gaintci.in" autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="admin-password" class="auth-label">Password</label>
+          <div class="auth-input-wrap">
+            <input id="admin-password" type="password" class="auth-input auth-input--with-toggle" placeholder="Enter administrator password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle-btn" data-toggle-password="admin-password" aria-pressed="false">Show</button>
+          </div>
+          <span class="auth-hint">Prototype check: use an <code>@gaintci.in</code> admin email (e.g. <code>admin@gaintci.in</code>) and any password (&ge;6 chars).</span>
+        </div>
+
+        <button id="admin-creds-submit" type="submit" class="btn btn-primary auth-submit-btn">Continue to MFA</button>
+      </form>
+
+      <!-- Step 2: Mandatory Admin MFA Verification -->
+      <form id="admin-mfa-form" class="auth-form is-hidden" novalidate>
+        <div class="auth-field">
+          <label for="admin-mfa-code" class="auth-label">6-Digit Authenticator Code (MFA)</label>
+          <input
+            id="admin-mfa-code"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            class="auth-input auth-input--otp"
+            placeholder="------"
+            required
+          >
+          <span class="auth-hint">Enter any 6 digits from your authenticator app to complete MFA (<code>000000</code> tests invalid MFA).</span>
+        </div>
+
+        <button id="admin-mfa-submit" type="submit" class="btn btn-primary auth-submit-btn">Verify MFA &amp; Open Admin Portal</button>
+      </form>
+
+      <div class="auth-footer-links">
+        <span>Admin accounts are provisioned strictly by the backend team.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-footer-note">
+    &copy; GAIN &ndash; The Commerce Institute &bull; Protected Administrator Entry
+  </footer>
+
+</body>
+</html>
